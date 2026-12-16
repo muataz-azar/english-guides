@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ENG101 Review Hub</title>
+<meta name="claude:search" content="An interactive English revision website for Grade 10 ENG101, Units 1 to 5. Students follow a journey map through each unit, study vocabulary flashcards with audio, practise reading, grammar and writing, play games and earn XP. Bright cobalt design with a colour for every unit.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Nunito:wght@400;600;700;800;900&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ENG101 Review — Mr. Saleh Mahdi */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1420);--soft:light-dark(#f3f5fb,#171e2e);--card:light-dark(#ffffff,#1b2335);
+ --ink:light-dark(#141a2b,#eef1f8);--mute:light-dark(#55607a,#a6b0c6);--line:light-dark(#dfe4ef,#2a344b);
+ --brand:#3355ff;--brand2:light-dark(#1a2f9e,#8ea2ff);--sun:#ffd60a;--ok:#14a06f;--bad:#e2453c;
+ --u1:#ff5a4e;--u2:#00b2ff;--u3:#9b5cff;--u4:#00c48c;--u5:#ffad00;--uc:var(--brand)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito","Tajawal",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2","Nunito",sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,54px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:21px}
+a{color:inherit}
+[dir=rtl],.ar{font-family:"Tajawal","Nunito",sans-serif}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 16px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{background:var(--uc);color:#fff;font-weight:800}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:800;background:var(--soft);color:var(--mute)}
+.star{color:#d99a00;font-weight:900}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900}
+.logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--brand);color:#fff;font:800 17px "Baloo Bhaijaan 2",sans-serif}
+.logo small{display:block;font-weight:700;color:var(--mute);font-size:13px;line-height:1.1}
+.top .sp{flex:1}
+.xp{display:flex;align-items:center;gap:8px;font-weight:900;background:var(--soft);padding:6px 12px;border-radius:99px}
+.xp i{width:22px;height:22px;border-radius:50%;background:var(--sun);display:inline-block;box-shadow:inset 0 -3px 0 #e6b800}
+
+/* home hero */
+.hero{background:var(--brand);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px;align-items:center}
+.hero p{font-size:18px;max-width:34em;opacity:.95}
+.hero .by{font-weight:800;color:var(--sun)}
+.hero .ar{font-size:18px;opacity:.9}
+.journey{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.ucard{position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;border-radius:20px;padding:18px;background:var(--uc);color:#fff;min-height:200px;overflow:hidden;transition:transform .2s}
+.ucard:hover{transform:translateY(-4px)}
+.ucard .n{font:800 15px "Baloo Bhaijaan 2",sans-serif;opacity:.9}
+.ucard h3{font-size:24px;margin:0}
+.ucard .ar{opacity:.9}
+.ucard .bar{margin-top:auto;height:10px;border-radius:9px;background:rgba(255,255,255,.3);overflow:hidden}
+.ucard .bar i{display:block;height:100%;background:#fff;border-radius:9px}
+.ucard .meta{font-size:13px;font-weight:800;opacity:.95}
+.ucard svg{position:absolute;right:-14px;top:-10px;width:110px;height:110px;opacity:.22}
+.ucard.soon{cursor:default}
+.u1{--uc:var(--u1)}.u2{--uc:var(--u2)}.u3{--uc:var(--u3)}.u4{--uc:var(--u4)}.u5{--uc:var(--u5)}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--soft);border-radius:22px;padding:22px}
+.panel.dark{background:#141a2b;color:#fff}
+.panel.dark .mute{color:#b8c1d9}
+.mute{color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:14px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;font-weight:800}
+.steps span{display:block;font-weight:600;color:var(--mute);font-size:14px}
+
+footer{background:#141a2b;color:#dfe4f2;text-align:center;padding:28px 16px}
+footer b{color:var(--sun)}
+.preview{background:var(--sun);color:#141a2b;text-align:center;font-weight:800;padding:6px 12px;font-size:14px}
+
+/* quiz shared */
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.q .stem{font-weight:800;font-size:18px;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;background:var(--soft);color:var(--ink);border:2px solid transparent;font-weight:700}
+.opt:hover{border-color:var(--uc)}
+.opt.ok{background:color-mix(in srgb,var(--ok) 18%,var(--card));border-color:var(--ok)}
+.opt.no{background:color-mix(in srgb,var(--bad) 14%,var(--card));border-color:var(--bad)}
+.fb{margin-top:10px;font-weight:700;display:none}
+.fb.show{display:block}
+.why{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:15px}
+
+/* unit page */
+.uhero{background:var(--uc);color:#fff}
+.uhero .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.uhero .ar{font-size:20px}
+.view{display:none}.view.on{display:block;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* flashcards */
+.deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:20px;align-items:start}
+@media(max-width:760px){.deck{grid-template-columns:minmax(0,1fr)}}
+.flip{perspective:1200px;height:300px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.back .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:22px;gap:8px}
+.face.f{background:var(--uc);color:#fff}
+.face.f .word{font:800 clamp(34px,6vw,50px) "Baloo Bhaijaan 2",sans-serif}
+.face.b{background:var(--card);border:2px solid var(--uc);transform:rotateY(180deg)}
+.face.b .arw{font-size:26px;font-weight:800;color:var(--uc)}
+.face.b .ex{font-style:italic;color:var(--mute)}
+.say{background:rgba(255,255,255,.2);color:#fff;font-weight:800}
+.face.b .say{background:var(--soft);color:var(--ink)}
+.dnav{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.wlist{max-height:360px;overflow:auto;display:grid;gap:6px}
+.wlist button{display:flex;justify-content:space-between;background:var(--soft);color:var(--ink);font-weight:700;text-align:start}
+.wlist button.cur{outline:2px solid var(--uc)}
+.wlist button.known{opacity:.55}
+
+/* reading */
+.read{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.read{grid-template-columns:minmax(0,1fr)}}
+.passage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;position:sticky;top:120px;max-height:calc(100vh - 140px);overflow:auto}
+@media(max-width:860px){.passage{position:static;max-height:none}}
+.passage p{margin:0 0 12px}
+.passage p b.pn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--uc);color:#fff;font-size:13px;margin-inline-end:6px}
+.passage u{text-decoration-thickness:2px}
+.passage .box{border:2px solid var(--ink);padding:0 4px;border-radius:4px}
+mark{background:var(--sun);color:#141a2b;border-radius:4px;padding:0 2px;animation:glow 1.2s ease 2}
+@keyframes glow{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--sun) 45%,transparent)}}
+
+/* grammar */
+.rule{background:var(--card);border:2px solid var(--uc);border-radius:20px;padding:20px;margin-bottom:16px}
+.rule ul{margin:0;padding-inline-start:20px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0}
+.cols div{background:var(--soft);border-radius:14px;padding:12px}
+@media(max-width:600px){.cols{grid-template-columns:minmax(0,1fr)}}
+.mist{display:grid;gap:8px;margin-top:10px}
+.mist div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mist s{color:var(--bad)}.mist em{color:var(--ok);font-style:normal;font-weight:800}
+
+/* writing */
+.plan{display:grid;gap:10px}
+.plan div{border-inline-start:6px solid var(--uc);background:var(--soft);border-radius:12px;padding:12px 14px}
+.lang{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lang span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:700}
+.para{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.para .ar{display:none;margin-top:8px;color:var(--mute)}
+.showar .para .ar{display:block}
+
+.soonbox{border:2px dashed var(--line);border-radius:20px;padding:28px;text-align:center}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:99}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== unit page: mission path ===== */
+.good{color:var(--ok);font-weight:900}.badt{color:var(--bad);font-weight:900}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn.sun{background:var(--sun);color:#141a2b;text-decoration:none;display:inline-flex;align-items:center}
+.btn.big{font-size:19px;padding:14px 28px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:12px}
+.mini{min-height:34px;padding:4px 12px;border-radius:99px;background:var(--soft);color:var(--ink);font-weight:800;font-size:14px;border:1px solid var(--line)}
+.mini.sel{background:var(--uc);color:#fff}
+.pill.lite{background:rgba(255,255,255,.22);color:#fff}
+.uhero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:22px;align-items:end}
+@media(max-width:760px){.uhero .wrap{grid-template-columns:minmax(0,1fr)}}
+.crumb{color:#fff;font-weight:800;text-decoration:none;opacity:.9}
+.kick{margin:10px 0 2px;font-weight:900;opacity:.9}
+.uhero h1{margin:0}.uhero .ar{font-size:20px;opacity:.95}
+.hbar{height:14px;border-radius:9px;background:rgba(255,255,255,.3);overflow:hidden}
+.hbar i{display:block;height:100%;width:0;background:#fff;border-radius:9px;transition:width .6s}
+.hp{margin:8px 0 12px;font-weight:800}
+.unav{position:sticky;top:61px;z-index:15;display:flex;gap:6px;justify-content:center;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.unav a{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;padding:8px 16px;border-radius:12px;color:var(--mute);min-height:44px}
+.unav a[aria-current=page]{background:color-mix(in srgb,var(--uc) 14%,var(--bg));color:var(--uc)}
+.unav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){
+ .unav{position:fixed;top:auto;bottom:0;left:0;right:0;justify-content:space-around;border-top:1px solid var(--line);border-bottom:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+ .unav a{flex-direction:column;gap:2px;font-size:12px;padding:6px 4px;flex:1}
+ .unitpage footer{padding-bottom:90px}
+}
+.vhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}.vhead h2{margin:0}
+.path{display:grid;gap:12px;max-width:620px;margin:0 auto;position:relative}
+.stn{--x:0;display:flex;align-items:center;gap:14px;text-decoration:none;margin-inline-start:calc(var(--x) * 9%);padding:10px 16px 10px 10px;border-radius:20px;background:var(--card);border:2px solid var(--line);transition:transform .2s}
+.stn:hover{transform:translateX(4px)}
+.stn .dot{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font:800 24px "Baloo Bhaijaan 2",sans-serif;color:#fff;background:#c9cfdb;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15)}
+.stn b{display:block;font-size:18px}.stn small{color:var(--mute);font-weight:700}
+.stn.done .dot{background:var(--ok)}
+.stn.now{border-color:var(--uc)}
+.stn.now .dot{background:var(--uc);animation:pulse 1.8s infinite}
+.stn.now b::after{content:"Next";margin-inline-start:8px;font-size:12px;background:var(--sun);color:#141a2b;border-radius:99px;padding:2px 10px;vertical-align:middle}
+@keyframes pulse{0%,100%{box-shadow:inset 0 -6px 0 rgba(0,0,0,.15),0 0 0 0 color-mix(in srgb,var(--uc) 50%,transparent)}50%{box-shadow:inset 0 -6px 0 rgba(0,0,0,.15),0 0 0 10px transparent}}
+@media(max-width:600px){.stn{margin-inline-start:calc(var(--x) * 6%)}.stn .dot{width:50px;height:50px;font-size:20px}}
+.dots{display:flex;gap:5px;margin-bottom:12px}.dots i{flex:1;height:8px;border-radius:9px;background:var(--line)}
+.dots i.c{background:var(--uc)}.dots i.y{background:var(--ok)}.dots i.n{background:var(--bad)}
+.q{animation:rise .3s ease}
+.end{text-align:center;background:var(--soft);border-radius:22px;padding:28px 18px}
+.end .big{font:800 clamp(34px,6vw,52px) "Baloo Bhaijaan 2",sans-serif;color:var(--uc)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:22px;padding:16px 18px;border-radius:18px;background:color-mix(in srgb,var(--uc) 12%,var(--bg));border:2px solid var(--uc)}
+.inp{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--soft);color:var(--ink)}
+.inp:focus{outline:none;border-color:var(--uc)}
+.inp.okb{border-color:var(--ok)}.inp.nob{border-color:var(--bad)}
+.sel{width:auto;min-width:110px;min-height:44px}
+.wbox{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px dashed var(--uc);border-radius:14px;margin-bottom:12px;font-weight:800;font-size:16px}
+.wbox span{background:var(--soft);padding:4px 12px;border-radius:99px}
+.tip{background:color-mix(in srgb,var(--sun) 25%,var(--bg));border-radius:16px;padding:12px 16px;margin-bottom:14px}
+.hlp{outline:3px solid var(--sun);border-radius:8px}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:22px;margin:12px 0}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;background:var(--card);border:2px solid var(--uc);border-radius:22px;padding:22px;min-height:280px}
+.slide ul{padding-inline-start:20px}
+.sdots{display:flex;gap:6px}.sdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.sdots i.on{background:var(--uc);width:26px;border-radius:9px}
+.exl{margin:8px 0}
+.ft{border-collapse:collapse;width:100%;background:var(--card)}
+.ft th{background:var(--uc);color:#fff;text-align:start;padding:8px 10px}
+.ft td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:700}
+.sec{margin-top:30px}
+.blk{display:block;width:100%;margin-bottom:8px}
+.plan label{display:block}
+.rule{margin:0}
+/* race */
+.race .rhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start}
+.rbest{background:var(--sun);color:#141a2b;font-weight:900;padding:8px 16px;border-radius:99px}
+.track{background:#2bb24c;border-radius:18px;padding:10px;display:grid;gap:8px;margin:10px 0}
+.lane{position:relative;height:58px;background:#2f3440;border-radius:10px;overflow:hidden}
+.lane::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed rgba(255,255,255,.35)}
+.lane .tag{position:absolute;left:8px;top:2px;color:#fff;font-size:12px;font-weight:800;opacity:.8}
+.lane .fin{position:absolute;right:0;top:0;bottom:0;width:16px;background:repeating-conic-gradient(#fff 0 25%,#141a2b 0 50%) 0 0/8px 8px}
+.car{position:absolute;left:0;bottom:6px;transition:left .6s cubic-bezier(.3,1.4,.5,1)}
+.rbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.rbar span{background:var(--soft);border-radius:99px;padding:6px 14px;font-weight:800}
+/* test */
+.hl{margin:6px 0 10px;padding-inline-start:20px}
+.ln{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.lb{display:block;padding:8px 0;border-bottom:1px solid var(--line)}
+.radios{display:grid;gap:4px;margin-top:6px}.radios label{display:flex;gap:8px;align-items:center;min-height:36px}
+.radios input,.checks input{width:20px;height:20px;accent-color:var(--uc)}
+.checks{display:grid;gap:6px;margin-top:10px}.checks label{display:flex;gap:8px;align-items:center}
+.okl{background:color-mix(in srgb,var(--ok) 12%,transparent)}.nol{background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.ans{font-weight:800;color:var(--bad)}.okl .ans{color:var(--ok)}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;margin-top:16px}
+.scores div{background:var(--card);border-radius:16px;padding:14px;font-size:18px}
+.scores span{display:block;color:var(--mute);font-size:14px;font-weight:800}
+.scores b{font:800 34px "Baloo Bhaijaan 2",sans-serif;color:var(--uc)}
+.scores .tot{background:var(--uc);color:#fff}.scores .tot span,.scores .tot b{color:#fff}
+.bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.wc{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--uc);border-radius:16px;padding:12px 14px;display:grid;gap:4px}
+.wcw{font-size:20px}.wca{font-size:18px;font-weight:700;color:var(--uc)}
+.uh1 .ar{text-align:left}
+.chart{display:block;width:100%;max-width:760px;height:auto;margin:12px 0;border-radius:14px;border:1px solid var(--line);background:#fff}
+
+.unav a .un{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--uc,#3355ff);color:#fff;font-weight:900;font-size:13px}
+.unav a.u1 .un{background:var(--u1)}.unav a.u2 .un{background:var(--u2)}.unav a.u3 .un{background:var(--u3)}.unav a.u4 .un{background:var(--u4)}.unav a.u5 .un{background:var(--u5)}
+.uintro{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:0 0 6px}.uintro .ar{font-size:1.05em}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="logo" href="index.html"><b>SM</b><span>ENG101 Review<small>Mr. Saleh Mahdi</small></span></a>
+ <span class="sp"></span>
+ <span class="xp" title="Your XP"><i></i><span data-xp>0</span> XP</span>
+</header>
+
+<section class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>Your ENG101 review, one skill at a time</h1>
+   <p>Learn the words, crack the reading, master the grammar and write like a pro. Then play, test yourself and collect XP.</p>
+   <p class="ar" dir="rtl">راجع كل يونت خطوة بخطوة: كلمات بالصوت، قراءة، قرامر، رايتنق، ألعاب واختبارات.</p>
+   <p class="by">Prepared by Mr. Saleh Mahdi</p>
+   <a class="btn" id="go" href="vocab.html" style="display:inline-block;background:var(--sun);color:#141a2b;text-decoration:none;padding:12px 22px;border-radius:14px">Start with Vocabulary</a>
+  </div>
+  <svg class="journey" viewBox="0 0 560 380" role="img" aria-label="Journey map of Units 1 to 5">
+   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d6bff"/><stop offset="1" stop-color="#3355ff"/></linearGradient></defs>
+   <rect width="560" height="380" rx="28" fill="url(#sky)"/>
+   <circle cx="470" cy="70" r="34" fill="#ffd60a"/><circle cx="470" cy="70" r="48" fill="#ffd60a" opacity=".18"/>
+   <path d="M0 260 C90 200 170 230 260 200 S430 170 560 210 V380 H0Z" fill="#5a78ff" opacity=".6"/>
+   <path d="M0 300 C120 260 220 300 330 270 S480 250 560 280 V380 H0Z" fill="#2440e0"/>
+   <path id="road" d="M40 330 C120 330 110 250 190 250 S260 320 330 290 S390 190 440 200 S520 150 520 110" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".95"/>
+   <path d="M40 330 C120 330 110 250 190 250 S260 320 330 290 S390 190 440 200 S520 150 520 110" fill="none" stroke="#3355ff" stroke-width="3" stroke-dasharray="10 10"/>
+   <g font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800" text-anchor="middle">
+    <g><circle cx="60" cy="330" r="24" fill="#ff5a4e" stroke="#fff" stroke-width="4"/><text x="60" y="338" fill="#fff" font-size="22">1</text><text x="60" y="372" fill="#fff" font-size="14">Community</text></g>
+    <g><circle cx="190" cy="250" r="24" fill="#00b2ff" stroke="#fff" stroke-width="4"/><text x="190" y="258" fill="#fff" font-size="22">2</text><text x="190" y="214" fill="#fff" font-size="14">Language</text></g>
+    <g><circle cx="330" cy="290" r="24" fill="#9b5cff" stroke="#fff" stroke-width="4"/><text x="330" y="298" fill="#fff" font-size="22">3</text><text x="330" y="336" fill="#fff" font-size="14">Fear</text></g>
+    <g><circle cx="440" cy="200" r="24" fill="#00c48c" stroke="#fff" stroke-width="4"/><text x="440" y="208" fill="#fff" font-size="22">4</text><text x="440" y="246" fill="#fff" font-size="14">Art &amp; Science</text></g>
+    <g><circle cx="520" cy="110" r="24" fill="#ffad00" stroke="#fff" stroke-width="4"/><text x="520" y="118" fill="#fff" font-size="22">5</text><text x="486" y="116" fill="#fff" font-size="14" text-anchor="end">Travel</text></g>
+   </g>
+   <g transform="translate(518 40)"><rect x="0" y="0" width="4" height="46" fill="#fff"/><path d="M4 2 L34 12 L4 22Z" fill="#ffd60a"/></g>
+   <text x="420" y="34" fill="#fff" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800" font-size="18" text-anchor="end">Final exam →</text>
+  </svg>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Choose a skill</h2>
+  <p class="mute">Every skill covers Units 1 to 5. Pick one and go unit by unit.</p>
+  <div class="units" id="units"><a class="ucard u1" href="vocab.html"><svg viewBox="0 0 110 110"><path d="M20 20h60v70H20zM32 36h36M32 52h36M32 68h22" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg><span class="n">Units 1–5</span><h3>Vocabulary</h3><span class="ar" dir="rtl">المفردات</span><span class="meta">Flashcards · sound · word boxes · race</span></a><a class="ucard u2" href="reading.html"><svg viewBox="0 0 110 110"><path d="M10 24c16-8 30-8 40 4 10-12 24-12 40-4v60c-16-8-30-8-40 4-10-12-24-12-40-4z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg><span class="n">Units 1–5</span><h3>Reading</h3><span class="ar" dir="rtl">القراءة</span><span class="meta">Past exam passages · evidence · tests</span></a><a class="ucard u3" href="grammar.html"><svg viewBox="0 0 110 110"><path d="M20 85 50 15l30 70M32 60h36" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg><span class="n">Units 1–5</span><h3>Grammar</h3><span class="ar" dir="rtl">القرامر</span><span class="meta">Lessons 4 & 8 · slides · practice</span></a><a class="ucard u4" href="writing.html"><svg viewBox="0 0 110 110"><path d="M25 85l8-25 45-45 17 17-45 45zM70 22l17 17" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg><span class="n">Units 1–5</span><h3>Writing</h3><span class="ar" dir="rtl">الكتابة</span><span class="meta">Rules · models · your own task</span></a><a class="ucard u5" href="exam.html"><svg viewBox="0 0 110 110"><path d="M55 10 66 40h32L72 58l10 32-27-19-27 19 10-32L12 40h32z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg><span class="n">Units 1–5</span><h3>Final exam</h3><span class="ar" dir="rtl">الاختبار النهائي</span><span class="meta">Real 2025–26 exam · timer · key</span></a></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap split">
+  <div class="panel">
+   <h3>How every skill works</h3>
+   <div class="steps">
+    <div>Learn<span>Flashcards with sound + Arabic</span></div>
+    <div>Practise<span>Exam-style questions</span></div>
+    <div>Play<span>A game on the unit</span></div>
+    <div>Test<span>Mini exam, real format</span></div>
+   </div>
+  </div>
+  <div class="panel dark">
+   <h3>Final Exam Simulator</h3>
+   <p class="mute">The real 2025–26 final exam with a timer and the official key, plus a mixed grammar and vocabulary quiz from all five units.</p>
+   <p class="mute" dir="rtl">محاكي الاختبار النهائي بنفس نموذج الوزارة.</p>
+   <a class="btn sun" href="exam.html">Open the simulator</a>
+  </div>
+ </div>
+</section>
+
+<footer>Prepared by <b>Mr. Saleh Mahdi</b> · ENG101 · Grade 10<br><span dir="rtl">إعداد أ. صالح مهدي</span></footer>
+
+<script>/* Shared helpers: storage, XP, speech, sounds, confetti */
+window.Core=(()=>{
+ const KEY='eng101-saleh-v1';
+ let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+ st.xp=st.xp||0;st.done=st.done||{};st.mistakes=st.mistakes||[];
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const paintXP=()=>document.querySelectorAll('[data-xp]').forEach(e=>e.textContent=st.xp);
+ const addXP=n=>{st.xp+=n;save();paintXP()};
+ const mark=(id)=>{if(!st.done[id]){st.done[id]=1;save()}};
+ const progress=(prefix,total)=>Math.min(100,Math.round(Object.keys(st.done).filter(k=>k.startsWith(prefix)).length/total*100));
+ const miss=(q)=>{if(!st.mistakes.some(m=>m.id===q.id)){st.mistakes.push(q);save()}};
+ // speech (browser voice, English)
+ let voice=null;
+ const pick=()=>{const v=speechSynthesis.getVoices();voice=v.find(x=>/^en/i.test(x.lang)&&/Andrew|Brian|Guy|Ryan|Daniel|Google UK English Male|Male/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null};
+ if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+ let au=null;
+ const say=(t,rate=.9)=>{const f=window.AUDIO&&window.AUDIO[t.trim()];
+  if(f){try{speechSynthesis&&speechSynthesis.cancel()}catch(e){}if(au){au.pause()}au=new Audio(f);au.play().catch(()=>{});return}
+  if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';if(voice)u.voice=voice;u.rate=rate;speechSynthesis.speak(u)};
+ // tiny sound effects
+ let ac=null;
+ const beep=(ok)=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=ok?660:200;g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+(ok?.35:.25));o.connect(g).connect(ac.destination);o.start();if(ok)o.frequency.setValueAtTime(880,ac.currentTime+.12);o.stop(ac.currentTime+.4)}catch(e){}};
+ const confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);const x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#ffd60a','#3355ff','#ff5a4e','#00c48c','#9b5cff','#00b2ff'];const P=Array.from({length:90},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*12,vy:Math.random()*-10-3,r:Math.random()*6+4,c:cols[Math.floor(Math.random()*6)]}));let t=0;const step=()=>{x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r*.6)});if(++t<90)requestAnimationFrame(step);else c.remove()};step()};
+ document.addEventListener('DOMContentLoaded',paintXP);
+ const stop=()=>{if(au)au.pause();try{speechSynthesis.cancel()}catch(e){}};
+ return {stop,st,save,esc,md,shuffle,addXP,mark,progress,miss,say,beep,confetti,paintXP};
+})();
+</script>
+<script>Core.paintXP()</script>
+</body>
+</html>
