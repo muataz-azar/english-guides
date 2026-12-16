@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Revision Guides</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 50%, #831843 100%);
+    color: #fff;
+    padding: 32px 16px 40px;
+    overflow-x: hidden;
+  }
+  .bubbles span {
+    position: fixed; border-radius: 50%; opacity: .18; z-index: 0;
+    animation: float 14s ease-in-out infinite;
+  }
+  .bubbles span:nth-child(1){ width:220px;height:220px;background:#facc15;top:-60px;left:-60px; }
+  .bubbles span:nth-child(2){ width:160px;height:160px;background:#22d3ee;bottom:40px;right:-40px;animation-delay:-4s; }
+  .bubbles span:nth-child(3){ width:120px;height:120px;background:#f472b6;top:45%;left:70%;animation-delay:-8s; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-30px)} }
+
+  .wrap { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 36px; }
+  .school {
+    display: inline-block; background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.3); border-radius: 999px;
+    padding: 8px 20px; font-weight: 700; font-size: 15px; letter-spacing: .3px;
+  }
+  .dept { margin-top: 10px; font-size: 14px; opacity: .85; letter-spacing: 2px; text-transform: uppercase; }
+  h1 {
+    margin-top: 18px; font-size: clamp(30px, 7vw, 52px); font-weight: 900; line-height: 1.1;
+    background: linear-gradient(90deg, #fde047, #fb923c, #f472b6, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .tag { margin-top: 10px; font-size: 17px; opacity: .9; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+  .card {
+    display: block; text-decoration: none; color: #fff; border-radius: 24px;
+    padding: 28px 24px; position: relative; overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,.35);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover, .card:focus { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,.45); }
+  .card::after {
+    content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%;
+    background: rgba(255,255,255,.15); top: -60px; right: -60px;
+  }
+  .c101 { background: linear-gradient(140deg, #10b981, #06b6d4); }
+  .c201 { background: linear-gradient(140deg, #f97316, #ef4444); }
+  .c301 { background: linear-gradient(140deg, #8b5cf6, #ec4899); }
+
+  .num { font-size: 64px; font-weight: 900; line-height: 1; text-shadow: 0 4px 12px rgba(0,0,0,.2); }
+  .label { font-size: 14px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; opacity: .9; }
+  .sub { margin-top: 8px; font-size: 16px; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .chips span {
+    background: rgba(255,255,255,.22); border-radius: 999px; padding: 5px 11px;
+    font-size: 13px; font-weight: 600;
+  }
+  .go {
+    margin-top: 22px; display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; border-radius: 999px; padding: 10px 20px; font-weight: 800; font-size: 15px;
+  }
+  .c101 .go { color: #047857; } .c201 .go { color: #c2410c; } .c301 .go { color: #6d28d9; }
+
+  footer { text-align: center; margin-top: 40px; font-size: 15px; opacity: .9; }
+  footer b { color: #fde047; }
+</style>
+</head>
+<body>
+<div class="bubbles"><span></span><span></span><span></span></div>
+<div class="wrap">
+  <header>
+    <div class="school">Isa Town Boys Secondary School</div>
+    <div class="dept">English Department</div>
+    <h1>English Revision Guides</h1>
+    <p class="tag">Choose your course and start revising ✨</p>
+  </header>
+
+  <main class="grid">
+    <a class="card c101" href="eng101/">
+      <div class="label">English</div>
+      <div class="num">101</div>
+      <div class="sub">Reflect 10 · Revision Guides</div>
+      <div class="chips"><span>Vocab</span><span>Reading</span><span>Grammar</span><span>Writing</span><span>Exams</span></div>
+      <div class="go">Start ➜</div>
+    </a>
+    <a class="card c201" href="eng201/">
+      <div class="label">English</div>
+      <div class="num">201</div>
+      <div class="sub">Reflect 11 · Revision Guides</div>
+      <div class="chips"><span>Vocab</span><span>Reading</span><span>Grammar</span><span>Writing</span></div>
+      <div class="go">Start ➜</div>
+    </a>
+    <a class="card c301" href="eng301/">
+      <div class="label">English</div>
+      <div class="num">301</div>
+      <div class="sub">Reflect 12 · Revision Guides</div>
+      <div class="chips"><span>Vocab</span><span>Reading</span><span>Grammar</span><span>Writing</span></div>
+      <div class="go">Start ➜</div>
+    </a>
+  </main>
+
+  <footer>Prepared by <b>Muataz Azar</b></footer>
+</div>
+</body>
+</html>
