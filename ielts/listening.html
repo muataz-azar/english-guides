@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>IELTS Listening</title><style>
+:root{--bg:#f3f6fb;--primary:#0f3460;--accent:#0d7377;--accent-soft:#e6f5f5;--gold-soft:#fef9c3;--cue-bg:#fffbeb;--cue-border:#d97706;--text:#0f172a;--muted:#475569;--border:#cbd5e1;--hl:#fde047;--bad:#b91c1c;--bad-soft:#fef2f2}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-wrap:break-word}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(#dbeeff,#fff);text-align:center;padding:26px 0 20px}
+header h1{margin:12px 0 4px;font-size:2rem;line-height:1.2;color:var(--primary)}
+header p{margin:0 0 12px;color:var(--muted)}
+.school-tag{display:inline-block;background:#fff;border:1px solid var(--border);border-radius:99px;padding:4px 14px;font-size:.85rem;color:var(--primary);font-weight:600}
+.author{display:inline-block;background:var(--accent);color:#fff;border-radius:99px;padding:4px 16px;font-size:.9rem;font-weight:600}
+nav.tabs{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 2px 6px rgba(15,52,96,.08)}
+nav.tabs .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cue-border);outline-offset:2px}
+nav.tabs button{flex:1;border:0;border-radius:10px;background:#eef3f9;color:var(--primary);font-weight:700;font-size:.95rem;padding:9px 4px;min-height:44px;line-height:1.2}
+nav.tabs button[aria-selected=true]{background:var(--primary);color:var(--hl)}
+#main{padding-top:20px;padding-bottom:60px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{border:1px solid var(--border);background:#fff;border-radius:99px;padding:6px 14px;font-size:.92rem;font-weight:600;color:var(--primary);min-height:42px}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;margin:0 0 18px}
+h2{color:var(--primary);font-size:1.45rem;line-height:1.25;margin:6px 0 14px}
+h3{color:var(--primary);font-size:1.15rem;line-height:1.3;margin:0 0 10px}
+.guide{background:var(--accent-soft);border:1px solid #b6dede;border-radius:12px;padding:12px 14px;margin:0 0 16px}
+.cue{background:var(--cue-bg);border:1px solid var(--cue-border);border-radius:12px;padding:14px;margin:0 0 14px}
+.cue p{margin:0 0 8px}.cue p:last-child{margin:0}
+.cue .main{font-weight:600}
+.src{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+.fig{display:block;width:100%;border:1px solid var(--border);border-radius:10px;background:#fff;padding:6px;margin:0 0 4px}
+.fig img{display:block;max-width:100%;height:auto;margin:auto}
+.hint{font-size:.84rem;color:var(--muted);margin:0 0 14px}
+.ar-btn{border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:8px;font-size:.82rem;font-weight:700;padding:3px 10px;min-height:34px;vertical-align:middle;margin-inline-start:6px}
+.ar-btn[aria-expanded=true]{background:var(--accent);color:#fff}
+.ar{display:block;font-weight:400;color:var(--text);line-height:1.7;direction:rtl;text-align:right;unicode-bidi:isolate;background:var(--gold-soft);border-radius:8px;padding:8px 12px;margin:8px 0 0;font-size:.98rem}
+.btn{border:1px solid var(--primary);background:#fff;color:var(--primary);border-radius:10px;font-weight:700;font-size:.93rem;padding:8px 14px;min-height:44px}
+.btn.solid{background:var(--primary);color:#fff}
+.btn.teal{background:var(--accent);border-color:var(--accent);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.part{border-radius:10px;padding:10px 14px;margin:0 0 10px}
+.part b.lab{display:inline-block;font-size:.82rem;color:#fff;border-radius:6px;padding:1px 9px}
+.part p{margin:6px 0 0}
+.p-intro{background:#eaf2fd}.p-intro .lab{background:#1d4ed8}
+.p-overview{background:#fdf3dc}.p-overview .lab{background:#92400e}
+.p-body{background:#e9f7ef}.p-body .lab{background:#166534}
+.p-concl{background:#f5edfb}.p-concl .lab{background:#6b21a8}
+.why{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:10px 0}
+.why dt{font-weight:700;color:var(--primary)}.why dd{margin:0 0 8px}.why dl{margin:0}
+.weak{background:var(--bad-soft);border:1px solid #f3c1c1;border-radius:10px;padding:14px;margin:12px 0;white-space:pre-line}
+.notes{padding-inline-start:22px;margin:0 0 12px}.notes li{margin-bottom:8px}
+textarea{width:100%;min-height:260px;font:inherit;line-height:1.7;border:2px solid var(--border);border-radius:10px;padding:12px;resize:vertical;color:var(--text);background:#fff}
+input[type=text]{width:100%;font:inherit;border:2px solid var(--border);border-radius:10px;padding:8px 12px;min-height:46px}
+.meter{font-variant-numeric:tabular-nums;font-weight:700}
+.ok{color:#166534}.no{color:var(--bad)}
+.time{font-size:1.25rem;min-width:4.2em;display:inline-block}
+.flag{border:1px solid var(--cue-border);background:var(--cue-bg);border-radius:8px;padding:8px 12px;margin:0 0 8px;font-size:.96rem}
+.flag mark{background:var(--hl);padding:0 3px;border-radius:3px}
+details{border-top:1px solid var(--border);padding:10px 0}
+summary{cursor:pointer;font-weight:700;color:var(--primary);min-height:32px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.check input{width:22px;height:22px;flex:none;margin-top:4px;accent-color:var(--accent)}
+.scroll{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th{background:var(--primary);color:#fff;text-align:start}
+th,td{border:1px solid var(--border);padding:8px 10px;vertical-align:top}
+td{background:#fff}td.num{text-align:end;font-variant-numeric:tabular-nums}
+td.arb{direction:rtl;text-align:right}
+.hide-ar .arb{display:none}
+.q{border-top:1px solid var(--border);padding:14px 0}.q>p{margin:0 0 8px}
+.opts{display:grid;gap:8px}
+.opt{border:2px solid var(--border);background:#fff;border-radius:10px;padding:9px 14px;text-align:start;min-height:46px}
+.opt.right{border-color:#166534;background:#e9f7ef;font-weight:700}.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default;color:inherit}
+.fb{margin:8px 0 0}
+.pies{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;text-align:center}
+.pies svg{width:100%;max-width:300px;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.92rem;margin:6px 0 12px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;border:1px solid #0003}
+.zoom{position:fixed;inset:0;z-index:20;background:#fff;overflow:auto;padding:60px 8px 20px}
+.zoom img{width:1100px;max-width:none;display:block}
+.zoom button{position:fixed;top:10px;right:10px}
+[hidden]{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 16px 40px}
+@media(max-width:480px){header h1{font-size:1.65rem}.card{padding:14px}nav.tabs button{font-size:.88rem}}
+
+.modes{display:flex;gap:6px;background:#eef3f9;border-radius:12px;padding:5px;margin:0 0 12px}
+.modes button{flex:1;border:0;border-radius:9px;background:none;font-weight:700;min-height:46px;color:var(--primary)}
+.modes button[aria-pressed=true]{background:var(--primary);color:var(--hl)}
+.modes button:disabled{opacity:.45;cursor:default}
+.player{border:2px solid var(--primary);border-radius:14px;padding:12px;margin:0 0 14px;background:#fff}
+.player.stick{position:sticky;top:70px;z-index:4;box-shadow:0 4px 12px rgba(15,52,96,.16)}
+.prow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.play{flex:none;width:58px;height:58px;border-radius:50%;border:0;background:var(--accent);color:#fff;display:grid;place-items:center}
+.play svg{width:26px;height:26px;fill:currentColor}
+.play:disabled{background:#94a3b8;cursor:default}
+.ptxt{flex:1;min-width:120px;font-weight:700;color:var(--primary);line-height:1.35}
+.ptxt small{display:block;font-weight:400;color:var(--muted)}
+.bar{height:10px;border-radius:99px;background:#e2e8f0;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--accent)}
+.seek{width:100%;margin:8px 0 0;accent-color:var(--accent);height:28px;display:block}
+.sm{min-height:44px;padding:6px 12px;font-size:.88rem}
+.sm[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
+.sheet{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:0 0 14px}
+.sheet h4{margin:0;background:var(--primary);color:#fff;padding:9px 14px;font-size:.98rem;line-height:1.35}
+.line{padding:10px 14px;border-top:1px solid var(--border)}
+.line .t{display:block}
+.num{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.9rem;margin-inline-end:8px}
+.line input.gap{display:inline-block;width:170px;max-width:100%;min-height:44px;padding:4px 10px;margin:3px 4px;vertical-align:middle}
+input.right{border-color:#166534;background:#e9f7ef}input.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.line.r .num{background:#166534;color:#fff}.line.w .num{background:var(--bad);color:#fff}
+.fb{font-size:.96rem;line-height:1.55}.fb b.a{color:#166534}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.opt b.l{display:inline-block;min-width:1.5em;color:var(--primary)}
+.opt.miss{border:2px dashed #166534;background:#e9f7ef}
+.box{background:var(--cue-bg);border:1px solid var(--cue-border);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.box p{margin:3px 0;line-height:1.45}
+select{font:inherit;min-height:46px;border:2px solid var(--border);border-radius:10px;padding:6px 12px;background:#fff;color:var(--text);min-width:92px}
+select.right{border-color:#166534;background:#e9f7ef}select.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.mrow{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.score{border-radius:12px;padding:12px 14px;background:var(--accent-soft);border:1px solid #b6dede;font-weight:700;color:var(--primary);margin:0 0 14px}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;border-radius:99px;padding:2px 12px;background:var(--gold-soft);color:#713f12;margin:0 0 8px}
+.tr p{margin:0 0 8px;line-height:1.55}.tr b{color:var(--accent)}
+.err{background:var(--bad-soft);border:1px solid #f3c1c1;border-radius:10px;padding:10px 14px;margin:0 0 12px}
+.two h3{margin-top:4px}
+ul.notes li{line-height:1.55}
+.lockmsg{color:var(--muted);font-size:.92rem;margin:0 0 10px}
+nav.tabs button:disabled{opacity:.5;cursor:default}
+nav.tabs small{display:block;font-weight:400;font-size:.72rem}
+.big{font-size:1.15rem;letter-spacing:.02em}
+.nb{white-space:nowrap}
+.subtabs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.subtabs .chip{grid-column:span 3;padding:6px 4px;border-radius:12px;font-size:.86rem;line-height:1.2;min-height:50px}
+.subtabs .chip:nth-child(n+5){grid-column:span 4}
+.ytcard{border:1px solid var(--border);background:var(--accent-soft);border-radius:14px;padding:10px;margin:0 0 12px}
+.ytbox{width:100%;max-width:356px;height:200px;margin:0 auto;border-radius:8px;overflow:hidden;background:#0f172a;display:grid;place-items:center}
+.ytbox iframe{width:100%;height:100%;border:0;display:block}.ytbox .lockmsg{color:#fff;margin:0}
+.ytbox.off{height:auto;max-width:none;background:none;display:block;text-align:center;overflow:visible}.ytoff p{margin:4px 0 10px}.ytoff a{display:inline-block;text-decoration:none;line-height:1.7}
+.inbox{padding:12px 12px 0}
+.flag{line-height:1.5}
+.exs{flex-wrap:nowrap;align-items:center;gap:6px}.exs span{font-weight:700;color:var(--primary);font-size:.92rem;margin-inline-end:2px}
+.exs .chip{min-width:44px;min-height:44px;padding:6px 12px}
+.subtabs.n5 .chip,.subtabs.n6 .chip{grid-column:span 4}.subtabs.n5 .chip:nth-child(n+4){grid-column:span 6}
+.subtabs.n4 .chip{grid-column:span 6}.subtabs.n3 .chip{grid-column:span 4}
+svg.map{display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;border:1px solid var(--border);border-radius:12px;background:#fff;padding:6px}
+.gt td{min-width:130px;vertical-align:top}.gt .cg{display:inline-flex;align-items:center;margin:2px 0;white-space:nowrap}.gt .cg .num{margin-inline-end:4px}
+.gt input.gap{width:112px;min-height:44px;padding:4px 8px}
+.gt .cg.r .num{background:#166534;color:#fff}.gt .cg.w .num{background:var(--bad);color:#fff}
+.fbl .fb{padding:8px 0;border-bottom:1px solid var(--border)}.fbl .fb:empty{display:none}
+.flow{border:0;overflow:visible}.flow h4{border-radius:12px;text-align:center}.flow .line{border:2px solid var(--primary);border-radius:12px;margin-top:30px;position:relative;background:#fff}
+.flow .line:before{content:"";position:absolute;top:-24px;left:50%;margin-left:-8px;border:8px solid transparent;border-top:14px solid var(--accent)}
+@media(max-width:640px){.gt,.gt tbody,.gt tr,.gt td{display:block;width:100%}.gt thead{display:none}.gt tr{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:0 0 12px}.gt td{border:0;padding:8px 12px;line-height:2}.gt td:before{content:attr(data-h) ": ";font-weight:700;color:var(--accent)}.gt td:first-child{background:var(--primary);color:#fff;font-weight:700;line-height:1.5}.gt td:first-child:before{content:none}.gt input.gap{width:150px}}
+
+.sumtx{margin:0;padding:12px 14px;line-height:2.7}.sumtx .cg{display:inline-flex;align-items:center;white-space:nowrap;vertical-align:middle;line-height:1.4}.sumtx .num{margin-inline-end:4px}.sumtx input.gap{width:140px;min-height:44px;padding:4px 10px}.sumtx .cg.r .num{background:#166534;color:#fff}.sumtx .cg.w .num{background:var(--bad);color:#fff}
+</style></head><body>
+<header><div class="wrap"><span class="school-tag">Isa Town Boys Secondary School — English Department</span><h1>IELTS Listening</h1><p>Home-study booklet: practice by question type</p><span class="author">Prepared by Muataz Azar</span></div></header>
+<nav class="tabs" aria-label="Main sections"><div class="wrap"><button type="button" data-act="sec" data-v="1" data-sec="1" role="tab">Section 1</button><button type="button" data-act="sec" data-v="2" data-sec="2" role="tab">Section 2</button><button type="button" data-act="sec" data-v="3" data-sec="3" role="tab">Section 3</button><button type="button" data-act="sec" data-v="4" data-sec="4" role="tab">Section 4</button></div></nav>
+<main class="wrap" id="main"></main>
+<footer>Prepared by Muataz Azar · Isa Town Boys Secondary School<br>All questions were written for this booklet. The recordings belong to IDP IELTS, TakeIELTS Official (British Council) and E2 IELTS, and play from their own pages.</footer>
+<script>
+/* Section 1 content. Answers: a = accepted answers (first one is shown). ev = words from the recording. */
+var IDP = 'https://assets.ctfassets.net/unrdeg6se4ke/';
+var S1 = {
+  start: {
+    facts: [
+      ["What you hear", "Two people talking about an everyday matter: a booking, a membership, a room to rent, a lost bag."],
+      ["Questions", "10 questions (1–10). One mark each."],
+      ["Most common tasks", "Completing a form or notes. Multiple choice and matching can also appear."],
+      ["How many times?", "In the real test you hear the recording ONCE."]
+    ],
+    ar: "القسم الأول هو الأسهل: محادثة بين شخصين عن موضوع يومي مثل الحجز أو الاشتراك. فيه 10 أسئلة، وتسمع التسجيل مرة واحدة فقط في الاختبار الحقيقي.",
+    modes: { en: "Practice exercises are short. You can pause, go back and listen again. Exam exercises are longer: you get time to read the questions, then the audio plays once only.", ar: "تمارين Practice قصيرة، ويمكنك فيها الإيقاف والإعادة. أما تمارين Exam فهي أطول ومثل الاختبار الحقيقي: وقت لقراءة الأسئلة ثم يعمل التسجيل مرة واحدة فقط." },
+    order: { en: "Do the spelling and numbers drill first. Then do the five question types in order. In each type, finish the Practice exercises before the Exam.", ar: "ابدأ بتدريب التهجئة والأرقام، ثم حل الأنواع الخمسة بالترتيب. في كل نوع، أكمل تمارين Practice قبل Exam." }
+  },
+  drill: {
+    tips: [
+      ["A is “ay”, E is “ee”, I is “eye”. These three cause the most mistakes.", "انتبه إلى الحروف A و E و I: ينطق A مثل «إيه»، و E مثل «إي»، و I مثل «آي»."],
+      ["“Double S” means SS. “Oh” in a phone number means 0.", "عبارة double S تعني كتابة الحرف مرتين SS، وكلمة oh في رقم الهاتف تعني صفرًا."],
+      ["In thirTEEN the end is long and strong. In THIRty the beginning is strong.", "في thirteen يكون التشديد على آخر الكلمة، وفي thirty يكون على أولها."],
+      ["B and P sound close, and so do V and F. The speaker often helps: “B for Bob”.", "صوت B قريب من P، وصوت V قريب من F. كثيرًا ما يساعدك المتحدث بقوله B for Bob."]
+    ]
+  },
+  types: [
+  { id: 'form', name: 'Form completion', short: 'Form', what: "You complete a form with missing details: names, addresses, dates, numbers.",
+    whatAr: "تكمل استمارة ببيانات ناقصة مثل الأسماء والعناوين والتواريخ والأرقام.",
+    tips: [
+      ["Before you listen, decide what each gap needs: a name, a number, a date or a word.", "قبل الاستماع، حدد نوع الإجابة في كل فراغ: اسم أو رقم أو تاريخ أو كلمة."],
+      ["Read the word limit. ONE WORD AND/OR A NUMBER means “station” or “9” or “9 May”, but not “the station”.", "اقرأ عدد الكلمات المسموح به. إذا كتبت أكثر من العدد المطلوب، فالإجابة خاطئة."],
+      ["Wait after each answer. Speakers often correct themselves: “It’s at two. No, sorry, half past two.”", "انتظر قليلًا بعد كل إجابة، فقد يصحح المتحدث كلامه ويعطي إجابة جديدة."]
+    ],
+    mistakes: [
+      ["Writing the first number you hear, when the speaker changes it a moment later.", "كتابة أول رقم تسمعه، مع أن المتحدث يغيّره بعد ذلك."],
+      ["Mixing up P and B in names: “Bowell” for “Powell”.", "الخلط بين P و B في الأسماء، لأن حرف P غير موجود في العربية."],
+      ["Writing 50 for 15, or 30 for 13.", "الخلط بين 15 و 50 أو بين 13 و 30. استمع إلى نهاية الكلمة."]
+    ],
+    ex: [
+      { id: 'f1', title: 'Sending a box overseas', src: 'idp', url: IDP + 'WODNlKDwpZvgu6FiDipMc/d4c0b8f146a2823d04ccd67dd8a7c9da/Audio_-_Free_practice_test_-_Listening_-_Form_completion.mp3', dur: 155,
+        paper: IDP + '5uMqncuUdZXWLtAH4LOilw/db45cbcc0a8fc8c67bc00700593baa36/Listening_Sample_Task_Form_Completion.pdf',
+        kind: 'gap', instr: 'Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.', limit: 1, head: 'SHIPPING ENQUIRY',
+        q: [
+          { t: 'Send the box to (country): ___', a: ['Kenya'], ev: 'back home to Kenya from the UK', ar: "يذكر الزبون البلد في بداية المكالمة." },
+          { t: "Customer's first name: ___", a: ['Jacob'], ev: "It's Jacob", ar: "المطلوب الاسم الأول وليس اسم العائلة الذي يتم تهجئته." },
+          { t: 'Collect from: a college in ___ (city)', a: ['Bristol'], ev: 'Downlands Road, in Bristol', ar: "اسم الشارع يأتي أولًا، ثم اسم المدينة. المطلوب هو المدينة." },
+          { t: 'Length of the box: ___ m', a: ['1.5', 'one point five', '1.5m', '1.5 m'], ev: "it's 1.5m long", ar: "تسمع ثلاثة قياسات. الطول (long) هو الأول." },
+          { t: 'Most of the things inside are ___', a: ['clothes'], ev: "there's mostly clothes", ar: "كلمة mostly معناها «في الغالب»، وهي نفس معنى Most of." },
+          { t: 'Value of the clothes and books: £ ___', a: ['1500', 'fifteen hundred'], ev: "they'll be about £1500", ar: "رقم 1500 للملابس والكتب فقط. أما 1700 فهو المجموع الكلي." },
+          { t: 'Value of the toys: £ ___', a: ['200', 'two hundred'], ev: 'the toys are about another two hundred', ar: "كلمة another هنا تعني 200 إضافية للألعاب." }
+        ] },
+{ id: 'f3', title: 'A missing bank card', src: 'yt', yt: 'zkn2N0JKPts', s: 4, e: 92, only: 'practice', kind: 'gap', limit: 1, instr: 'Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.', head: 'LOST CARD REPORT',
+  q: [
+    { t: 'Date of birth: ___ July 1995', a: ['25', '25th', 'twenty five'], ev: 'The 25th of July, 1995', ar: "تسمع اليوم أولًا ثم الشهر. المطلوب رقم اليوم فقط." },
+    { t: 'Last four numbers of the card: ___', a: ['2408'], ev: "Yes, they're 2408", ar: "كلمة digits تعني «أرقام». اكتب الأرقام الأربعة كما تسمعها." },
+    { t: 'Card last used at: a ___', a: ['supermarket'], ev: 'at the supermarket', ar: "يأتي الوقت أولًا ثم المكان. المطلوب هنا المكان." },
+    { t: 'Bank holiday this week: ___', a: ['Monday'], ev: 'Monday is a bank holiday', ar: "عبارة bank holiday تعني «عطلة رسمية»." },
+    { t: "Her local bank is next to her ___", a: ['office'], ev: 'right next door to my office', ar: "عبارة next door to تعني «بجانب»، مثل next to." }
+  ] },
+{ id: 'f4', title: 'Ordering a cake', src: 'yt', yt: '73weSnNfMxg', s: 2, e: 51, only: 'practice', kind: 'gap', limit: 1, instr: 'Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.', head: 'CAKE ORDER',
+  q: [
+    { t: 'The cake is for: a ___ party', a: ['birthday'], ev: 'a cake for a birthday party', ar: "تأتي الإجابة في أول جملة، لذلك كن مستعدًا من البداية." },
+    { t: 'Fruit in the cake: ___', a: ['strawberry', 'strawberries'], ev: 'a strawberry cream cake', ar: "انتبه إلى التهجئة: strawberry بحرفي r." },
+    { t: 'Name for the order: ___', a: ['Sandra'], ev: 'The name is Sandra', ar: "تسمع ثلاثة أسماء. المطلوب اسم صاحبة الطلب، وليس الاسم المكتوب على الكعكة." },
+    { t: 'Her ___ will collect it', a: ['husband'], ev: 'my husband Dan is collecting it', ar: "المطلوب صلة القرابة (زوجها) وليس اسمه." },
+    { t: 'Shop opens on Sunday at: ___ am', a: ['10', 'ten', '10am', '10.00', '10:00'], ev: 'we open at 10 a.m. on Sunday', ar: "تطلب الزبونة الساعة 9، لكن المتجر يفتح الساعة 10. انتبه إلى كلمة Actually." }
+  ] },
+{ id: 'f5', title: 'Booking train tickets', src: 'yt', yt: 'A6ejqAr_s5A', s: 4, e: 70, only: 'practice', kind: 'gap', limit: 1, instr: 'Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.', head: 'TRAIN BOOKING',
+  q: [
+    { t: 'Reason for call: problem with the ___', a: ['website'], ev: "I'm having trouble using the website", ar: "كلمة trouble تعني «مشكلة»، مثل problem." },
+    { t: 'Travelling from: ___', a: ['Bristol'], ev: 'From Bristol', ar: "تسمع مدينتين. كلمة from تدل على مدينة البداية." },
+    { t: 'Date of travel: ___', a: ['14 August', '14th August', 'August 14', 'August 14th', '14th of August', '14/8', '14/08'], ev: 'The 14th of August', ar: "اكتب اليوم والشهر معًا. الرقم 14 وليس 40." },
+    { t: 'Train leaves at: ___', a: ['8.52', '8:52', '852', '8.52am', '8:52am', '08:52', '08.52'], ev: 'departing Bristol at 8:52', ar: "كلمة departing تعني «يغادر». الوقت الثاني هو وقت الوصول." },
+    { t: 'Type of trip: ___ (there and back)', a: ['return'], ev: 'a return trip in standard class', ar: "عبارة there and back تعني «ذهاب وعودة»، أي return." },
+    { t: 'Total price: £ ___', a: ['132'], ev: 'would be £132', ar: "انتظر كلمة total لأن السعر يأتي بعدها." }
+  ] },
+{ id: 'f9', title: 'Travel insurance', src: 'yt', yt: 'k40VzS6p83s', s: 136, e: 307, only: 'exam', kind: 'gap', limit: 1, instr: 'Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.', head: 'TRAVEL INSURANCE: NEW POLICY',
+  q: [
+    { t: 'Already has: ___ insurance with this company', a: ['car'], ev: 'I have a car insurance policy with you', ar: "كلمة existing client تعني أنها زبونة من قبل، ثم تذكر نوع التأمين." },
+    { t: 'Likes to be called: ___', a: ['Alex'], ev: 'please call me Alex', ar: "الاسم الكامل Alexandra، لكنها تفضل الاسم القصير." },
+    { t: 'Client number: ___', a: ['30458867'], ev: "It's 30458867", ar: "تبدأ برقم خاطئ ثم تقول sorry وتعطي الرقم الصحيح." },
+    { t: 'Reason for holiday: a birthday ___ to herself', a: ['present'], ev: "It's a birthday present to myself", ar: "كلمة present هنا تعني «هدية»." },
+    { t: 'Street name: ___', a: ['Lonsdale'], ev: 'L O N S D A L E', ar: "لا يُسمع حرف S بوضوح عند النطق، لذلك اكتب من التهجئة." },
+    { t: 'Type of policy: ___', a: ['comprehensive'], ev: "I'll go with a comprehensive policy", ar: "كلمة comprehensive تعني «شامل». تهجئتها طويلة، فتدرّب عليها." },
+    { t: 'Date of return: ___ February', a: ['7', '7th', 'seven', 'seventh'], ev: 'Oh, no, the 7th', ar: "تقول الثامن أولًا، ثم تصحح: السابع." },
+    { t: 'Country the agent visited last year: ___', a: ['Portugal'], ev: 'I was in Portugal last year', ar: "السؤال عن الموظف وليس عن الزبونة. انتبه إلى last year." },
+    { t: 'Nights in the hotel in each place: ___', a: ['3', 'three'], ev: 'the Hilton for three nights in each place', ar: "تذكر أماكن إقامة أخرى أولًا، ثم عدد الليالي في الفندق." },
+    { t: 'Invoice will come in the ___', a: ['mail'], ev: 'You will receive an invoice in the mail', ar: "كلمة invoice تعني «فاتورة»، و mail تعني «البريد»." }
+  ] }
+    ] },
+  { id: 'notes', name: 'Note completion', short: 'Notes', what: "You complete short notes. The words in the notes are different from the words you hear.",
+    whatAr: "تكمل ملاحظات قصيرة. كلمات الملاحظات تختلف عن الكلمات التي تسمعها، لكن المعنى واحد.",
+    tips: [
+      ["Underline the key word before each gap (day, price, bring). It tells you when the answer is coming.", "ضع خطًا تحت الكلمة المهمة قبل كل فراغ، فهي تنبهك إلى اقتراب الإجابة."],
+      ["Think of other ways to say it: “price” may be “cost” or “pay”.", "فكر في كلمات بديلة: كلمة price قد تأتي في التسجيل cost أو pay."],
+      ["If you miss an answer, leave it and go to the next one. The answers come in order.", "إذا فاتتك إجابة فاتركها وانتقل إلى التالية، لأن الإجابات تأتي بالترتيب."]
+    ],
+    mistakes: [
+      ["Losing the final -s: “ticket” for “tickets”.", "نسيان حرف s في آخر الكلمة، فيتغير المعنى أو تصبح الإجابة خاطئة."],
+      ["Correct word, wrong spelling. A spelling mistake loses the mark.", "كتابة الكلمة الصحيحة بتهجئة خاطئة تفقدك الدرجة."],
+      ["Translating every word into Arabic while listening, and missing the next answer.", "ترجمة كل كلمة إلى العربية أثناء الاستماع، فتفوتك الإجابة التالية."]
+    ],
+    ex: [
+      { id: 'n3', title: 'Hiring a boat', src: 'yt', yt: 'AXRC9t7yJbU', s: 3, e: 69, only: 'practice', kind: 'gap', limit: 1, instr: 'Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.', head: 'BOAT TRIP',
+  q: [
+    { t: 'Boats for hire: motorboat or small ___', a: ['yacht'], ev: 'A motorboat and a small yacht', ar: "تُنطق yacht مثل «يوت»، وفي تهجئتها حرفا ch لا يُنطقان." },
+    { t: 'Motorboat is better because it is ___', a: ['faster', 'fast'], ev: "the motorboat because it'll be faster", ar: "كلمة because تأتي قبل السبب مباشرة." },
+    { t: 'Number of people in the group: ___', a: ['4', 'four'], ev: 'There are four of us', ar: "الرقم ستة هو أكبر عدد يتسع له القارب، وليس عدد المجموعة." },
+    { t: 'Bring the boat back by: ___ pm', a: ['5', 'five', '5pm', '5.00', '5:00'], ev: 'until 5 p.m. to come back', ar: "تسمع وقتين: المغادرة ثم العودة. المطلوب وقت العودة." },
+    { t: 'Stop on the way: speak to the ___', a: ['captain'], ev: 'Could we ask the captain to make a stop', ar: "كلمة captain تعني «القبطان». انتبه إلى ai في التهجئة." },
+    { t: 'Blue Cave: on the other side of the ___', a: ['island'], ev: 'on the other side of the island', ar: "حرف s في island لا يُنطق، لكن يجب كتابته." }
+  ] },
+{ id: 'n4', title: 'Changing planes', src: 'yt', yt: 'sVr51pD2rYY', s: 3, e: 53, only: 'practice', kind: 'gap', limit: 1, instr: 'Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.', head: 'AIRPORT INFORMATION',
+  q: [
+    { t: 'City where the traveller is now: ___', a: ['Paris'], ev: 'I just landed in Paris', ar: "كلمة landed تعني «هبطت». المدينة الثانية هي مكان الرحلة القادمة." },
+    { t: 'The traveller is at gate ___', a: ['10', 'ten'], ev: "We're at gate 10", ar: "تسمع رقمي بوابتين. المطلوب المكان الحالي." },
+    { t: 'Time to walk there: ___ minutes', a: ['30', 'thirty'], ev: "That's about a 30 minute walk", ar: "الرقم 30 وليس 13. التشديد على أول الكلمة." },
+    { t: 'A bus leaves every ___ minutes', a: ['15', 'fifteen'], ev: 'Every quarter of an hour', ar: "عبارة quarter of an hour تعني ربع ساعة، أي 15 دقيقة." },
+    { t: 'Escalator: at the end of the ___', a: ['hall'], ev: 'the escalator at the end of the hall', ar: "كلمة escalator تعني «سلم كهربائي»، و hall تعني «القاعة»." },
+    { t: 'Price of the bus: ___', a: ['free', '0'], ev: "It's free", ar: "كلمة free هنا تعني «مجاني»." }
+  ] },
+{ id: 'n5', title: 'No Wi-Fi', src: 'yt', yt: 'pEV9EAkT4mk', s: 3, e: 79, only: 'practice', kind: 'gap', limit: 1, instr: 'Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.', head: 'STUDENT HOUSING: WI-FI PROBLEM',
+  q: [
+    { t: 'Building: ___ Court', a: ['Maple'], ev: "That's Maple. M A P L E", ar: "يتهجى المتحدث الاسم، فاكتب الحروف كما تسمعها." },
+    { t: 'Problem on: phone and ___', a: ['computer'], ev: 'on my computer and phone', ar: "يذكر جهازين. أحدهما موجود في الملاحظات والآخر هو الإجابة." },
+    { t: 'Arrived: yesterday at ___ pm', a: ['11', 'eleven', '11pm', '11.00', '11:00'], ev: 'I arrived yesterday at 11 p.m.', ar: "الكلمة yesterday موجودة في السؤال، والوقت يأتي بعدها." },
+    { t: 'Message sent to: IT ___ team', a: ['support'], ev: 'a request to the IT support team', ar: "كلمة request تعني «طلب»، وهي قريبة من message هنا." },
+    { t: 'Time needed to repair it: ___ hours', a: ['2', 'two'], ev: 'It usually takes them 2 hours', ar: "كلمة fix تعني «يصلح»، مثل repair." }
+  ] },
+{ id: 'n9', title: 'Travel information', src: 'yt', yt: 'kvF4hR4tvqc', s: 748, e: 872, only: 'exam', kind: 'gap', limit: 1, instr: 'Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.', head: 'JOURNEY TO HARBOUR CITY',
+  q: [
+    { t: 'Must arrive before: ___ am', a: ['11', 'eleven', '11am', '11.00', '11:00'], ev: 'to Harbour City tomorrow before 11am', ar: "كلمة before مهمة هنا، والوقت يأتي بعدها مباشرة." },
+    { t: 'Express train takes less than one ___', a: ['hour'], ev: "that'll get you there in under an hour", ar: "كلمة under هنا تعني «أقل من»، مثل less than." },
+    { t: 'First bus leaves from the ___ Centre', a: ['Shopping'], ev: 'from the Bayswater Shopping Centre', ar: "استمع إلى الكلمة التي قبل Centre." },
+    { t: 'Choice 1: change to a second ___', a: ['bus'], ev: 'you transfer to another bus', ar: "كلمة transfer تعني «تنتقل»، مثل change." },
+    { t: 'Choice 2: walk a couple of ___', a: ['kilometres', 'kilometers', 'km', 'kms'], ev: "if you don't mind walking a couple of kilometres", ar: "عبارة a couple of تعني «اثنين تقريبًا»، لذلك تأتي الكلمة بعدها جمعًا." },
+    { t: 'The man prefers to ___', a: ['walk'], ev: 'the walk will be good for me', ar: "لا يقول prefer، لكن عبارة better option تعطي المعنى نفسه." },
+    { t: 'Earlier bus is safer if there is a traffic ___', a: ['jam'], ev: "in case there's a traffic jam", ar: "عبارة traffic jam تعني «ازدحام مروري»." },
+    { t: 'Later bus leaves at: ___', a: ['9.05', '9:05', '905', '9.05am', '9:05am', '09:05', '09.05'], ev: 'The 8.55 is probably safer than the 9.05', ar: "تسمع وقتين. المطلوب الحافلة المتأخرة وليس التي سيأخذها." }
+  ] }
+    ] },
+  { id: 'mc', name: 'Multiple choice', short: 'Multiple choice', what: "You choose the correct answer: A, B or C.",
+    whatAr: "تختار الإجابة الصحيحة من ثلاث إجابات: A أو B أو C.",
+    tips: [
+      ["Read the question first, then the three options. Find the word that makes each option different.", "اقرأ السؤال أولًا ثم الخيارات الثلاثة، وابحث عن الكلمة التي تميّز كل خيار."],
+      ["You usually hear something about all three options. Only one answers the question.", "غالبًا ستسمع كلامًا عن الخيارات الثلاثة، لكن واحدًا فقط يجيب عن السؤال."],
+      ["Listen for the change words: but, actually, so, oh no.", "انتبه إلى كلمات التغيير مثل but و actually و so، فبعدها تأتي الإجابة غالبًا."]
+    ],
+    mistakes: [
+      ["Choosing an option because you heard the same word in the recording.", "اختيار إجابة لمجرد أنك سمعت الكلمة نفسها في التسجيل."],
+      ["Spending too long on one question and missing the next one.", "التفكير طويلًا في سؤال واحد، فيفوتك السؤال التالي."],
+      ["Leaving an answer empty. There is no minus mark, so always guess.", "ترك السؤال دون إجابة. لا يوجد خصم على الخطأ، لذلك خمّن دائمًا."]
+    ],
+    ex: [
+      { id: 'm1', title: 'Insurance and delivery', src: 'idp', url: IDP + '5SUBzY8IsxGDgNKzxYOQm9/9a360377dbd6562cc9ca896b61c995fe/Audio_-_Free_practice_test_-_Listening_-_Mutliple_choice.mp3', dur: 64,
+        paper: IDP + '3kO4k7VNhoEFzymEJ5QZPT/f737e633edb5ce4e985d2f5b289ed1ea/Listening_Sample_Task_Multiple_Choice.pdf',
+        kind: 'mc', instr: 'Choose the correct letter, A, B or C.', note: 'This is the end of the “Sending a box overseas” phone call.',
+        q: [
+          { t: 'What is different about the three insurance rates?', o: ['how long they last', 'how much they cover', 'how fast the delivery is'], a: 1, ev: 'three rates according to quality of insurance cover', ar: "الفرق بين الأنواع الثلاثة هو مستوى التغطية (cover)." },
+          { t: 'With the economy rate, the company pays', o: ['the second-hand value of the goods', 'the price of new goods', 'nothing at all'], a: 0, ev: 'only cover the cost of the contents second hand', ar: "عبارة second hand تعني «مستعمل»، أي قيمة الأغراض وهي مستعملة." },
+          { t: 'Why doesn’t the customer want the economy rate?', o: ['A friend told him not to take it.', 'It is too expensive.', 'He had a bad experience with it.'], a: 2, ev: "I've been stung before with economy insurance", ar: "عبارة I’ve been stung before تعني أنه خسر بسببه من قبل." },
+          { t: 'What will the customer do when the box arrives?', o: ['wait for it at home', 'use his own transport', 'ask the agent to store it'], a: 1, ev: "I've got transport that end", ar: "عبارة that end تعني «في الجهة الأخرى»، أي في بلد الوصول." },
+          { t: 'How does the customer want to pay?', o: ['by credit card', 'in cash', 'by cheque'], a: 2, ev: 'Can I pay by cheque?', ar: "يُسأل الزبون عن البطاقة، لكنه يطلب الدفع بشيك." }
+        ] },
+{ id: 'm3', title: 'A problem in the flat', src: 'yt', yt: 'BiaTCxShE1Y', s: 3, e: 63, only: 'practice', kind: 'mc', instr: 'Choose the correct letter, A, B or C.',
+  q: [
+    { t: 'What is wrong with the fridge?', o: ['The light doesn’t work.', 'The food doesn’t stay cold.', 'The door doesn’t close.'], a: 1, ev: "The light is still on, but the food isn't cold", ar: "الضوء يعمل. انتبه إلى ما يأتي بعد but." },
+    { t: 'Why can’t the student wait for the repairman?', o: ['because of a trip', 'because of a job', 'because of a class'], a: 2, ev: 'I have a lecture then', ar: "كلمة lecture تعني «محاضرة»، أي class." },
+    { t: 'Why is the repair free?', o: ['The fridge is quite new.', 'The student has insurance.', 'The problem is very small.'], a: 0, ev: 'the fridge is less than a year old', ar: "عبارة less than a year old تعني أن الثلاجة جديدة." },
+    { t: 'How much food was in the fridge?', o: ['none', 'not much', 'a lot'], a: 1, ev: 'we only had a few things in the fridge', ar: "عبارة only a few تعني «القليل فقط»." }
+  ] },
+{ id: 'm4', title: 'Buying a plant', src: 'yt', yt: 'cJO_JPm2OfE', s: 3, e: 75, only: 'practice', kind: 'mc', instr: 'Choose the correct letter, A, B or C.',
+  q: [
+    { t: 'Why does the customer want an easy plant?', o: ['There isn’t much free time.', 'The flat is very small.', 'The plant is a present.'], a: 0, ev: "I don't have a lot of free time", ar: "عبارة don’t have a lot of تعني «ليس لدي الكثير من»." },
+    { t: 'How much sun does the living room get?', o: ['sun all day', 'no sun at all', 'sun for part of the day'], a: 2, ev: 'it should get sunlight, but not all day', ar: "عبارة not all day تعني جزءًا من اليوم فقط." },
+    { t: 'What is the most important advice?', o: ['Don’t move the plant.', 'Don’t give it too much water.', 'Don’t touch the leaves.'], a: 1, ev: 'The main thing is not to water them too much', ar: "عبارة the main thing تعني «الشيء الأهم»." },
+    { t: 'How much is a large plant?', o: ['£5', '£10', '£15'], a: 2, ev: 'a large one is 15', ar: "تسمع ثلاثة أسعار. السؤال عن الحجم الكبير، وليس الحجم الذي يشتريه الزبون." },
+    { t: 'Where should the customer keep the plant?', o: ['somewhere warm', 'somewhere dark', 'somewhere cool'], a: 0, ev: 'make sure you keep it in warm places', ar: "هذه النبتة لا تحب البرد." }
+  ] },
+{ id: 'm5', title: 'Ordering pizza', src: 'yt', yt: 'eBZIoWz6stQ', s: 3, e: 70, only: 'practice', kind: 'mc', instr: 'Choose the correct letter, A, B or C.',
+  q: [
+    { t: 'Which pizza is NOT part of the Wednesday offer?', o: ['vegetarian', 'pepperoni', 'seafood'], a: 2, ev: 'except the seafood and the meat feast one', ar: "كلمة except تعني «ما عدا»." },
+    { t: 'Why does the customer need six pizzas?', o: ['A lot of people are coming.', 'The pizzas are small.', 'They are cheaper this way.'], a: 0, ev: "I'm having a party and there'll be 12 people", ar: "السبب هو الحفلة، وعدد الضيوف كبير." },
+    { t: 'What is on the sixth pizza?', o: ['chicken and tomato', 'ham and mushroom', 'extra cheese'], a: 1, ev: 'a ham and mushroom pizza with no sauce', ar: "الصديق لديه حساسية من الطماطم، لذلك الخيار الأول خاطئ." },
+    { t: 'How will the customer pay?', o: ['on the website', 'on the phone', 'when the food arrives'], a: 2, ev: 'You can pay the delivery driver at the door', ar: "الدفع للسائق عند الباب يعني عند وصول الطعام." },
+    { t: 'How long will the order take?', o: ['half an hour', 'an hour', 'an hour and a half'], a: 0, ev: 'that should take 30 minutes', ar: "ثلاثون دقيقة هي نصف ساعة (half an hour)." }
+  ] },
+{ id: 'm9', title: 'The park run', src: 'yt', yt: 'VUtUOTrJ2Kk', s: 170, e: 313, only: 'exam', kind: 'mc', instr: 'Choose the correct letter, A, B or C.',
+  q: [
+    { t: 'How did the caller learn about the run?', o: ['from friends', 'from a website', 'from a newspaper'], a: 0, ev: 'I was talking to some friends of mine', ar: "تأتي الإجابة في بداية المكالمة." },
+    { t: 'What does the caller say about the park?', o: ['It is hard to get to.', 'It is a large place.', 'It is new to the caller.'], a: 1, ev: "I've been there before but it's quite big", ar: "زار المتصل المكان من قبل، لذلك الخيار الثالث خاطئ." },
+    { t: 'How many times do people run around the lake?', o: ['once', 'twice', 'three times'], a: 1, ev: 'twice around the lake', ar: "كلمة twice تعني «مرتين»." },
+    { t: 'Why did they make the run longer?', o: ['Most runners asked for it.', 'The park became bigger.', 'It is now a race.'], a: 0, ev: 'most people wanted to do a bit more', ar: "كلمة lengthened تعني «جعلناه أطول»، والسبب يأتي قبلها." },
+    { t: 'What does Dave tell the caller to do at first?', o: ['run with a friend', 'arrive very early', 'go slowly'], a: 2, ev: 'take it easy for the first few times', ar: "عبارة take it easy تعني «لا تجهد نفسك»." },
+    { t: 'How do runners find out their time?', o: ['Dave phones them.', 'It is on a board in the park.', 'They look online.'], a: 2, ev: 'you can get your time online', ar: "يُمسح الرمز في الحديقة، لكن الوقت يظهر على الإنترنت." },
+    { t: 'Why does the run cost more now?', o: ['They were losing money.', 'There are more volunteers.', 'The winner gets a prize.'], a: 0, ev: 'we were making a bit of a loss', ar: "عبارة make a loss تعني «يخسر المال»." }
+  ] }
+    ] },
+  { id: 'two', name: 'Choose TWO', short: 'Choose TWO', what: "You choose TWO correct answers from five: A–E. Each one is worth a mark.",
+    whatAr: "تختار إجابتين صحيحتين من خمسة خيارات. لكل إجابة درجة.",
+    tips: [
+      ["The five options may not come in the same order as the recording. Keep looking at all of them.", "قد لا تأتي الخيارات بترتيب التسجيل نفسه، لذلك انظر إليها كلها أثناء الاستماع."],
+      ["Put a small cross next to an option when the speaker says no to it.", "ضع علامة خطأ صغيرة بجانب الخيار عندما يرفضه المتحدث."],
+      ["Choose exactly two. One is not enough, and three is wrong.", "اختر إجابتين بالضبط، لا أقل ولا أكثر."]
+    ],
+    mistakes: [
+      ["Stopping after the first correct answer.", "التوقف عن الاستماع بعد إيجاد الإجابة الأولى."],
+      ["Not noticing a negative: “that isn’t part of the price”.", "عدم الانتباه إلى النفي مثل isn’t و don’t."],
+      ["Forgetting the exact question: what is included, not what is available.", "نسيان المطلوب بالضبط: ما هو مشمول في السعر، وليس ما هو متوفر فقط."]
+    ],
+    ex: [
+      { id: 't3', title: 'A trip with a friend', src: 'yt', yt: 'zx99s9ZoPD4', s: 3, e: 49, only: 'practice', kind: 'two', instr: 'Choose TWO letters, A–E, for each question.',
+  q: [
+    { t: 'Which TWO things are true about the place where they will stay?', o: ['It is a hotel.', 'Their room is private.', 'Breakfast costs extra.', 'It is near the beach.', 'The room has three beds.'], a: [1, 2], ev: "I booked a private room … (breakfast) It's not included", ar: "المكان hostel وليس hotel، والغرفة فيها سريران." },
+    { t: 'Which TWO things will Maria do?', o: ['pay Alex on arrival', 'book the flights', 'change the dates', 'have breakfast somewhere else', 'share with other guests'], a: [0, 3], ev: 'you can pay me when we arrive … we would just eat out', ar: "عبارة eat out تعني الأكل خارج مكان الإقامة." }
+  ] },
+{ id: 't4', title: 'Returning a product', src: 'yt', yt: 'Nty1Oax9zfY', s: 3, e: 63, only: 'practice', kind: 'two', instr: 'Choose TWO letters, A–E, for each question.',
+  q: [
+    { t: 'Which TWO things are true about the shoes?', o: ['They are blue.', 'They are too big.', 'They are too small.', 'They are damaged.', 'They were a gift.'], a: [0, 2], ev: 'blue running shoes … a size too small', ar: "عبارة a size too small تعني أن المقاس أصغر من المطلوب." },
+    { t: 'Which TWO things must the customer take to the shop?', o: ['a bank card', 'the box', 'the order form', 'the receipt', 'the shoes'], a: [3, 4], ev: 'bring them to your local store … your purchase receipt', ar: "كلمة them تعود على الحذاء. وكلمة also تعني أن هناك شيئًا ثانيًا." }
+  ] },
+{ id: 't5', title: 'A bag in the library', src: 'yt', yt: 'ILedesQK8jg', s: 3, e: 47, only: 'practice', kind: 'two', instr: 'Choose TWO letters, A–E, for each question.',
+  q: [
+    { t: 'Which TWO things are true about the bag?', o: ['It is big.', 'It is blue.', 'It has books inside.', 'It has a picture on the front.', 'It was left on a bus.'], a: [1, 3], ev: "small blue backpack … a picture of a teddy bear on the front", ar: "الحقيبة صغيرة، وفي داخلها ملابس وليس كتبًا." },
+    { t: 'Which TWO things do you learn about collecting the bag?', o: ['The library is closed on Sundays.', 'There is a small charge.', 'The caller will come on Monday.', 'The caller must show a card.', 'A friend will collect it.'], a: [0, 2], ev: "We're closed on Sundays … I'll be there on Monday", ar: "يريد المتصل أن يأتي غدًا، لكن المكتبة مغلقة، فيختار يومًا آخر." }
+  ] },
+{ id: 't9', title: 'Helping at the park run', src: 'yt', yt: 'VUtUOTrJ2Kk', s: 326, e: 434, only: 'exam', kind: 'two', instr: 'Choose TWO letters, A–E, for each question.', note: 'This is the second part of the “park run” phone call from Multiple choice.',
+  q: [
+    { t: 'Which TWO things are true about Pete?', o: ['He is in charge of the volunteers.', 'He is Dave’s brother.', 'He runs every week.', 'He takes the photographs.', 'Dave has two phone numbers for him.'], a: [0, 4], ev: "he manages all the volunteers … I've got two numbers for him", ar: "كلمة manages تعني «يدير»، مثل in charge of." },
+    { t: 'Which TWO jobs can the caller’s friend do?', o: ['collect the money', 'prepare the course before the run', 'serve drinks in the café', 'show runners the right way', 'write to the runners'], a: [1, 3], ev: 'the course … guiding the runners', ar: "كلمة guiding تعني «إرشاد»، أي توضيح الطريق الصحيح." },
+    { t: 'Which TWO things are true about the caller’s friend?', o: ['She has a new camera.', 'She has met Pete.', 'She is a fast runner.', 'She likes taking photos.', 'She writes for a newspaper.'], a: [0, 3], ev: "really likes taking photographs she's just bought a new camera", ar: "تسمع المعلومتين في جملة واحدة تقريبًا، لذلك كن سريعًا." }
+  ] }
+    ] },
+  { id: 'match', name: 'Matching', short: 'Matching', what: "You match places, people or things with descriptions. Read the instructions: sometimes you do not use every letter, and sometimes you can use a letter more than once.",
+    whatAr: "تصل بين أماكن أو أشخاص أو أشياء وبين الأوصاف. اقرأ التعليمات: أحيانًا لا تستخدم كل الحروف، وأحيانًا تستخدم الحرف أكثر من مرة.",
+    tips: [
+      ["The numbered questions usually follow the order of the recording. The letters do not.", "الأسئلة المرقمة تأتي غالبًا بترتيب التسجيل، أما الحروف فلا."],
+      ["Say each description in other words before you listen: “close to the sea” = “near the beach”.", "فكر في معنى كل وصف بكلمات أخرى قبل الاستماع، فقد يستخدم المتحدث كلمات مختلفة."],
+      ["Listen for the name, then for what the speaker says about it.", "استمع إلى الاسم أولًا، ثم إلى ما يقوله المتحدث عنه."]
+    ],
+    mistakes: [
+      ["Matching a word, not the meaning.", "المطابقة بالكلمة نفسها بدلًا من المعنى."],
+      ["Mixing up two places that are mentioned together.", "الخلط بين مكانين يذكرهما المتحدث معًا."],
+      ["Worrying because some letters are not used. This is normal.", "القلق لأن بعض الحروف لم تُستخدم. هذا طبيعي."]
+    ],
+    ex: [
+      { id: 'x1', title: 'Five hotels', src: 'idp', url: IDP + '6nGVxGcaw4NxE8pejWcm2/f6e4a9b8019259a33701bf41aa2009d6/Audio_-_Free_practice_test_-_Listening_-_Matching_-_Sample_2.mp3', dur: 141,
+        paper: IDP + '1Y8yEsbcjdtW2uH1c4prLO/abadb827c749ab86c7d1c7df13a1e60b/Listening_Sample_Task_Matching_2.pdf',
+        kind: 'match', instr: 'What does the official say about each hotel? Choose the correct letter, A–G.', box: ['has a gym for its guests', 'has an outdoor pool', 'is going to add sports facilities', 'has a pool but no gym', 'offers free breakfast', 'was once a private home', 'is the cheapest of the five'],
+        q: [
+          { t: 'Carlton House', a: 5, ev: 'originally a large private house', ar: "كلمة originally تعني «في الأصل»، أي كان بيتًا خاصًا." },
+          { t: 'The Imperial', a: 0, ev: 'its own gym', ar: "فيه صالة رياضة، لكن ليس فيه مسبح." },
+          { t: 'The Royal Oak', a: 1, ev: 'the Royal Oak has an outdoor pool', ar: "المسبح الخارجي (outdoor) في هذا الفندق." },
+          { t: 'The Bridge Hotel', a: 3, ev: "It doesn't have a gym though", ar: "فيه مسبح داخلي، لكن ليس فيه صالة رياضة." },
+          { t: 'The Majestic', a: 2, ev: 'planning to build a swimming pool', ar: "كلمة planning تعني أن المسبح لم يكتمل بعد." }
+        ] },
+{ id: 'x3', title: 'Buying a printer', src: 'yt', yt: '5VOC9JM2VY4', s: 4, e: 46, only: 'practice', kind: 'match', instr: 'Which printer matches each description? Choose A, B or C. You can use a letter more than once.', box: ['the T435', 'the I248', 'both printers'],
+  q: [
+    { t: 'It can scan pictures.', a: 2, ev: 'one that scans pictures um yes we have two', ar: "عبارة we have two تعني أن الطابعتين تفعلان ذلك." },
+    { t: 'It costs less.', a: 0, ev: "which one's cheaper the T435", ar: "كلمة cheaper تعني «أرخص»، أي costs less." },
+    { t: 'It prints a little better.', a: 1, ev: 'the printing quality is slightly better', ar: "كلمة slightly تعني «قليلًا»، مثل a little." },
+    { t: 'The customer buys it.', a: 1, ev: "I'll take that one", ar: "عبارة that one تعود على الطابعة التي تنصح بها الموظفة." }
+  ] },
+{ id: 'x4', title: 'Looking after a dog', src: 'yt', yt: 'G0rQ0MZaC-E', s: 4, e: 51, only: 'practice', kind: 'match', instr: 'Who matches each description? Choose A, B or C. You can use a letter more than once.', box: ['Laura', 'Sarah', 'Coco (the dog)'],
+  q: [
+    { t: 'has always wanted a dog', a: 1, ev: "I've always wanted a dog", ar: "سارة هي التي سترعى الكلب، وهذا تدريب جيد لها." },
+    { t: 'will be away for four nights', a: 0, ev: 'How many nights will you be away again', ar: "سارة تسأل، ولورا هي التي ستسافر." },
+    { t: 'has prepared a bag', a: 0, ev: "I've also packed a bag", ar: "كلمة packed تعني «جهّزت الحقيبة»." },
+    { t: 'loves a red ball', a: 2, ev: "It's her Red Ball", ar: "السؤال عن اللعبة المفضلة للكلب." },
+    { t: 'usually sleeps on the sofa', a: 2, ev: 'she likes to sleep on the sofa', ar: "الضمير she هنا يعود على الكلبة Coco." }
+  ] },
+{ id: 'x9', title: 'Hiring a meeting room', src: 'yt', yt: 'v3axTdVoYkY', s: 151, e: 285, only: 'exam', kind: 'match', instr: 'Choose the correct letter. You can use a letter more than once.', note: 'The recording is silent for a short time in the middle. Use it to read questions 6–10.',
+  heads: { 0: 'Questions 1–5: Which room matches each description?', 5: 'Questions 6–10: Who will do each job?' }, boxes: { 0: ['the Governor Room', 'the State Room', 'both rooms'], 5: ['the caller’s company', 'the cleaners', 'the staff at the building'] },
+  q: [
+    { t: 'More people choose it.', a: 0, ev: 'our most popular option actually', ar: "عبارة most popular تعني أن أكثر الناس يختارونها." },
+    { t: 'It is big enough for 30 people.', a: 2, ev: "can't have more than 35 … the maximum capacity is 30", ar: "الأولى تتسع لـ 35 والثانية لـ 30، إذن الاثنتان مناسبتان." },
+    { t: 'They must check the number of guests first.', a: 1, ev: 'we might need to check your final numbers', ar: "هذه الغرفة تتسع لـ 30 بالضبط، لذلك يجب التأكد من العدد." },
+    { t: 'It has a kitchen.', a: 1, ev: 'its own restroom attached as well as a kitchen', ar: "انتبه: الغرفة الأولى فيها آلة قهوة فقط." },
+    { t: 'It costs more.', a: 0, ev: 'that one is 445 dollars … the stateroom is 415', ar: "قارن بين السعرين: 445 أكثر من 415." },
+    { t: 'send a link to the booking form', a: 2, ev: "i'll send you the link", ar: "الموظفة تقول I’ll send، أي أن العاملين في المبنى يفعلون ذلك." },
+    { t: 'wipe the table', a: 0, ev: 'ensure the table has been wiped down', ar: "عبارة we do ask that you تعني أن هذا مطلوب من الزبون." },
+    { t: 'clean the kitchen', a: 1, ev: 'our cleaners will take care of the bathroom and kitchen', ar: "عبارة take care of هنا تعني «يهتم بـ»، أي ينظف." },
+    { t: 'take out the rubbish', a: 0, ev: 'any rubbish left behind also needs to be taken out', ar: "كلمة also تدل على أن هذا مطلوب من الزبون أيضًا." },
+    { t: 'show where the bin is', a: 2, ev: "a bin around the back that we'll show you", ar: "كلمة we هنا تعني العاملين في المبنى." }
+  ] }
+    ] }
+  ]
+};
+
+var R7=IDP+'3cB4ifvDTH8J8I5h7SCGQ8/7f6eeefce8ab4ff4fa4c7ce081ce8402/Audio_-_Free_practice_test_-_Listening_-_Plan__map__diagram__labelling.mp3',
+R8=IDP+'TpcNnXtS4ZPbzEivA7hHg/eb28724e41e49dcc096fc00826968652/Audio_-_Free_practice_test_-_Listening_-_Note_completion.mp3',
+R3=IDP+'1hRNidL57mr2Ywe6rneJP1/b0c82983fa86586f02f1c5fad5979d3d/Audio_-_Free_practice_test_-_Listening_-_Short_answer_questions_-_Sample_1.mp3',
+R5=IDP+'01j1JoOBFtl8k5Ny9tRTfQ/1ca47ffd441a1992a897a01d1b85ccf1/Audio_-_Free_practice_test_-_Listening_-_Matching_-_Sample_1.mp3',
+R4=IDP+'6Ck9N5f4N74I085sfawnSO/95ad1936d134d6d08252bb83dc79aef8/Audio_-_Free_practice_test_-_Listening_-_Sentence_completion.mp3',
+P7=IDP+'2hqIorLXrUXsplSMIt5XN/df4cbae1249423f89354d645b1517774/Listening_Sample_Task_Plan_Map_Diagram_Labelling.pdf',
+P8=IDP+'3mKc2A7p3MjWj2owqivnz/fe0db27f57e662e66315ba770f028a1f/Listening_Sample_Task_Note_Completion.pdf',
+P3=IDP+'2GT4dadhQO3lplnu0DTmti/0f3e841750e408a6481547845adc5280/Listening_Sample_Task_Short_Answer_1.pdf',
+P5=IDP+'6w1NxvekWXmQVefHoMQbYX/836df70e5c5e0b8f2e48a08152d3079a/Listening_Sample_Task_Matching_1.pdf',
+P4=IDP+'7tQdqgYize8c9zvN9qXHuG/6f5b27dd92e4fa2358fc0d70b382ebbb/Listening_Sample_Task_Sentence_Completion.pdf';
+function mk(x,y,l){return '<g><circle cx="'+x+'" cy="'+y+'" r="19" fill="#0d7377"/><text x="'+x+'" y="'+(y+7)+'" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">'+l+'</text></g>'}
+function lb(x,y,t,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" font-size="18" fill="#0f172a">'+t+'</text>'}
+function bx(x,y,w,h,f){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+(f||'#fff')+'" stroke="#0f3460" stroke-width="3"/>'}
+var LIB='<svg class="map" viewBox="0 0 600 560" role="img" aria-label="Plan of a library with places marked A to H">'+
+ bx(20,20,185,120)+bx(205,20,185,120)+bx(20,140,370,180,'#f8fafc')+bx(390,140,190,180)+bx(20,320,220,190)+bx(360,320,220,95)+
+ '<rect x="240" y="321" width="120" height="196" fill="#f8fafc"/><rect x="240" y="316" width="120" height="8" fill="#f8fafc"/><path d="M360 415v95" stroke="#0f3460" stroke-width="3"/><path d="M360 510h0" stroke="#0f3460"/>'+
+ '<rect x="95" y="136" width="44" height="8" fill="#f8fafc"/><rect x="386" y="215" width="8" height="44" fill="#f8fafc"/><rect x="236" y="400" width="8" height="40" fill="#f8fafc"/><rect x="356" y="350" width="8" height="40" fill="#f8fafc"/>'+
+ '<rect x="24" y="172" width="16" height="125" fill="#cbd5e1"/><rect x="370" y="150" width="16" height="55" fill="#cbd5e1"/><rect x="370" y="266" width="16" height="50" fill="#cbd5e1"/><rect x="170" y="145" width="150" height="16" fill="#cbd5e1"/>'+
+ bx(368,440,120,60,'#fef9c3')+lb(428,476,'Desk')+lb(205,250,'Main library area')+
+ '<path d="M300 552v-30" stroke="#d97706" stroke-width="5"/><path d="M288 532l12-16 12 16z" fill="#d97706"/>'+lb(325,548,'Entrance','start')+
+ mk(112,80,'A')+mk(297,80,'B')+mk(66,232,'C')+mk(245,184,'D')+mk(344,290,'E')+mk(485,230,'F')+mk(130,415,'G')+mk(470,368,'H')+'</svg>';
+var PARK='<svg class="map" viewBox="0 0 600 470" role="img" aria-label="Map of a park with places marked A to H">'+
+ '<rect x="20" y="30" width="560" height="400" rx="10" fill="#eaf6ea" stroke="#0f3460" stroke-width="3"/>'+
+ '<path d="M20 230H580M170 230V110M300 230V430M430 230V30" stroke="#e7d3a8" stroke-width="20" fill="none"/>'+
+ '<rect x="455" y="85" width="112" height="90" fill="#bfe3bf" stroke="#0f3460" stroke-width="2"/>'+lb(511,125,'Football')+lb(511,147,'field')+
+ '<rect x="430" y="300" width="125" height="90" fill="#dbeafe" stroke="#0f3460" stroke-width="2"/>'+lb(492,340,'Tennis')+lb(492,362,'courts')+
+ '<ellipse cx="205" cy="325" rx="52" ry="34" fill="#93c5fd"/>'+lb(205,331,'Pond')+
+ lb(300,460,'South gate')+lb(430,22,'North gate')+'<text transform="translate(14 230) rotate(-90)" text-anchor="middle" font-size="18" fill="#0f172a">West gate</text><text transform="translate(598 230) rotate(-90)" text-anchor="middle" font-size="18" fill="#0f172a">East gate</text>'+
+ '<rect x="318" y="118" width="88" height="70" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="7 5"/>'+
+ '<g transform="translate(60 395)"><path d="M0 14V-14M0 -14l-6 10M0 -14l6 10" stroke="#0f3460" stroke-width="3" fill="none"/>'+lb(0,-20,'N')+'</g>'+
+ mk(170,86,'A')+mk(362,153,'B')+mk(345,268,'C')+mk(85,285,'D')+mk(264,400,'E')+mk(336,400,'F')+mk(80,90,'G')+mk(255,90,'H')+'</svg>';
+var DRIP='<svg class="map" viewBox="0 0 600 560" role="img" aria-label="Drawing of a coffee maker with parts marked A to F">'+
+ '<path d="M388 34h92l-14 92h-64z" fill="#cbd5e1" stroke="#0f3460" stroke-width="3"/><path d="M480 52q38 4 30 34t-38 26" fill="none" stroke="#0f3460" stroke-width="6"/><path d="M396 78l-52-22" stroke="#0f3460" stroke-width="10"/>'+
+ '<path d="M340 56q-38 8-40 60v64" fill="none" stroke="#3b82f6" stroke-width="9" stroke-linecap="round"/>'+
+ '<path d="M176 160h248L324 330v44h-48v-44z" fill="#fff" stroke="#0f3460" stroke-width="5"/>'+
+ '<path d="M204 150h192L300 318z" fill="#fef9c3" stroke="#d97706" stroke-width="3" stroke-dasharray="8 5"/>'+
+ '<path d="M233 200h134L300 306z" fill="#7c4a21"/>'+
+ '<path d="M300 384v14M300 408v14M300 430v12" stroke="#7c4a21" stroke-width="7" stroke-linecap="round"/>'+
+ '<path d="M222 420v90q0 18 18 18h120q18 0 18-18v-90" fill="#fff" stroke="#0f3460" stroke-width="4"/><path d="M225 470h150v38q0 17-17 17H242q-17 0-17-17z" fill="#7c4a21"/>'+
+ '<path d="M306 112H476M322 240H476M345 226H476M252 292L122 330M300 400H122M378 470H476" stroke="none"/>'+
+ '<g stroke="#475569" stroke-width="2.5" fill="none"><path d="M294 112H200L128 90"/><path d="M212 164L128 190"/><path d="M262 230L128 290"/><path d="M362 266H476"/><path d="M308 408L476 380"/><path d="M379 495H476"/></g>'+
+ mk(110,86,'C')+mk(110,196,'E')+mk(110,296,'A')+mk(495,266,'F')+mk(495,378,'B')+mk(495,495,'D')+'</svg>';
+var S2={n:2,title:'Section 2: talks for the public',
+ start:{facts:[["What you hear","ONE person giving information: a tour guide, a radio host, a manager."],["Questions","10 questions (11–20). One mark each."],["Most common tasks","Labelling a map or plan, multiple choice and matching. Notes and short answers can also appear."],["Difficulty","A little harder than Section 1: there is no second speaker to repeat the information."]],
+  ar:'في القسم الثاني يتحدث شخص واحد ويقدم معلومات عامة مثل مرشد سياحي أو مذيع. الأسئلة من 11 إلى 20، وأشهرها الخرائط والاختيار من متعدد والمطابقة.'},
+ types:[
+ {id:'s2map',name:'Map and plan labelling',short:'Maps',what:'You see a map or plan with letters. You match each place in the list with the correct letter.',whatAr:'ترى خريطة أو مخططًا عليه حروف، وتصل بين كل مكان في القائمة والحرف الصحيح.',
+  tips:[["Find the entrance first. The speaker almost always starts there.","ابحث عن المدخل أولًا، فالمتحدث يبدأ منه غالبًا."],["Move your finger on the map while you listen, as if you were walking.","حرّك إصبعك على الخريطة أثناء الاستماع كأنك تمشي."],["Learn the direction words: opposite, next to, beyond, at the far end, just past, on your left.","تعلّم كلمات الاتجاه مثل opposite (مقابل) و next to (بجانب) و beyond (بعد) و just past (بعد مباشرة)."]],
+  mistakes:[["Mixing up left and right. Imagine you are standing at the entrance and looking in.","الخلط بين اليمين واليسار. تخيّل أنك تقف عند المدخل وتنظر إلى الداخل."],["Getting lost after one missed place. Look at the next place and wait for its name.","الضياع بعد أن يفوتك مكان واحد. انتقل إلى المكان التالي وانتظر اسمه."],["Thinking that every letter is used. Some letters are extra.","الظن أن كل الحروف مستخدمة. بعض الحروف زائدة."]],
+  ex:[
+  {id:'s2m1',title:'A new library',src:'idp',url:R7,paper:P7,dur:175,kind:'map',letters:8,svg:LIB,instr:'Where is each thing? Choose the correct letter, A–H.',q:[
+   {t:'reference books',a:6,ev:'the first room on your left',ar:'المكتب على اليمين، وغرفة الكتب المرجعية مقابله، أي على اليسار.'},
+   {t:'newspapers and a photocopier',a:7,ev:"Just beyond the librarian's desk on the right",ar:'كلمة beyond تعني «بعد»، أي الغرفة التي تأتي بعد المكتب.'},
+   {t:'books about local history',a:3,ev:'on the shelves on the far wall',ar:'عبارة far wall تعني الجدار البعيد المقابل لك عند الدخول.'},
+   {t:'room for meetings and talks',a:0,ev:'Through the far door … just past the fiction shelves',ar:'رفوف القصص (fiction) على اليسار، والباب البعيد بعدها مباشرة.'},
+   {t:'books for young children',a:1,ev:"next door to that is the children's library",ar:'عبارة next door to that تعني الغرفة المجاورة لغرفة الاجتماعات.'},
+   {t:'videos and DVDs',a:5,ev:'a large room to the right of the library area',ar:'هذه غرفة كبيرة على يمين منطقة المكتبة الرئيسية.'}]},
+  {id:'s2m9',title:'Changes in a park: the map',src:'yt',yt:'v3axTdVoYkY',s:391,e:511,only:'exam',kind:'map',letters:8,svg:PARK,instr:'Where is each thing now? Choose the correct letter, A–H.',note:'The video shows a different map with different letters. Use only the map on this page.',q:[
+   {t:'information board',a:4,ev:'immediately to your left when you enter at the south gate',ar:'عندما تدخل من البوابة الجنوبية وتنظر إلى الأمام، يكون اليسار جهة الغرب.'},
+   {t:"children's playground",a:2,ev:"it's just after the one to your right",ar:'ادخل من البوابة الغربية، ثم تجاوز الممر الأيسر، ثم الممر الأيمن.'},
+   {t:'area for dogs',a:1,ev:'to the south west of the football field',ar:'منطقة لها سياج جنوب غرب ملعب كرة القدم.'},
+   {t:'fitness area',a:3,ev:'between the pond and the west gate',ar:'كلمة between تعني «بين». انتبه: المكان القديم كان عند البوابة الجنوبية.'},
+   {t:'fountain',a:0,ev:'reach the first path and turn left',ar:'ادخل من الغرب، وعند أول ممر اتجه يسارًا، أي نحو الشمال.'},
+   {t:'drinking water',a:5,ev:'the south gate on the right hand side',ar:'عند دخولك من البوابة الجنوبية يكون اليمين جهة الشرق.'}]}]},
+ {id:'s2notes',name:'Notes and tables',short:'Notes & tables',what:'You complete notes or a table while one person is speaking.',whatAr:'تكمل ملاحظات أو جدولًا أثناء حديث شخص واحد.',
+  tips:[["In a table, read the headings first. They tell you what kind of word you need.","في الجدول، اقرأ العناوين أولًا، فهي تخبرك بنوع الكلمة المطلوبة."],["Answers in a table usually go from left to right, one row at a time.","تأتي إجابات الجدول غالبًا من اليسار إلى اليمين، صفًا بعد صف."],["Use the words that are already there to follow the speaker.","استخدم الكلمات الموجودة في الجدول لمتابعة المتحدث."]],
+  mistakes:[["Writing “pm” or “£” twice when it is already printed.","كتابة pm أو £ مرة ثانية مع أنها مكتوبة في السؤال."],["Forgetting the capital letter for names, days and nationalities. Write them carefully.","نسيان الحرف الكبير في الأسماء والأيام والجنسيات. اكتبها بعناية."],["Choosing the usual price when the question asks for the special price, or the opposite.","كتابة السعر العادي بدلًا من السعر الخاص، أو العكس."]],
+  ex:[
+  {id:'s2n1',title:'An arts centre: the building',src:'idp',url:R8,paper:P8,s:50,e:160,kind:'gap',limit:1,head:'NATIONAL ARTS CENTRE',instr:'Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.',q:[
+   {t:'This radio programme is on every ___ evening',a:['Friday'],ev:'Every Friday evening',ar:'تأتي الإجابة في بداية البرنامج، فكن مستعدًا.'},
+   {t:'Number of restaurants: ___',a:['3','three'],ev:'three restaurants and a bookshop',ar:'يذكر المتحدث أماكن كثيرة. انتظر كلمة restaurants.'},
+   {t:'Old buildings were destroyed by ___ in 1940',a:['bombs'],ev:'completely destroyed by bombs',ar:'حرف b الأخير في bomb لا يُنطق، لكن يجب كتابته.'},
+   {t:"People called the centre the city's ___ to the nation",a:['gift'],ev:"the City's gift to the Nation",ar:'كلمة gift تعني «هدية».'},
+   {t:'Built in the ___',a:['70s','1970s','seventies','the 70s'],ev:'built in the 70s',ar:'تسمع ثلاثة تواريخ: التخطيط ثم البناء ثم الافتتاح. المطلوب البناء.'},
+   {t:'A national ___ is based there',a:['orchestra','symphony orchestra'],ev:'our National Symphony Orchestra',ar:'كلمة orchestra تعني فرقة موسيقية كبيرة. حرف h فيها لا يُنطق.'},
+   {t:'There are regular performances every ___',a:['week'],ev:'giving regular performances every week',ar:'استمع إلى الكلمة التي بعد every.'}]},
+  {id:'s2n2',title:"An arts centre: what's on",src:'idp',url:R8,paper:P8,s:197,e:296,kind:'gap',limit:1,instr:'Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.',
+   table:{h:['Days','Event','Details'],r:[['Monday and Tuesday','Opera by {0}','Tickets from £ {1}'],['Wednesday','A {2} film, Cinema {3}','Usual price: £ {4}'],['Saturday and Sunday','A show of {5} art','Opens at {6} am. Price: {7}']]},q:[
+   {t:'Opera by',a:['Mozart'],ev:"the most popular of all Mozart's operas",ar:'كلمة opera موجودة في الجدول، واسم المؤلف يأتي قبلها.'},
+   {t:'Tickets from £',a:['8','eight','8.00'],ev:'tickets start at only £8',ar:'عبارة start at تعني «تبدأ من»، مثل from.'},
+   {t:'Film',a:['Canadian'],ev:'the new Canadian film',ar:'المطلوب جنسية الفيلم وليس اسمه.'},
+   {t:'Cinema',a:['2','two'],ev:'at 8pm in Cinema 2',ar:'لا تكتب 8، فهذا هو الوقت.'},
+   {t:'Usual price: £',a:['5.50','5.5'],ev:'the usual price of £5.50',ar:'سعر هذا العرض 4.50، أما السعر المعتاد فهو 5.50.'},
+   {t:'A show of … art',a:['Chinese'],ev:"It's a collection of Chinese art",ar:'كلمة collection تعني «مجموعة». المطلوب الجنسية.'},
+   {t:'Opens at … am',a:['11','eleven','11.00','11:00'],ev:'Saturday and Sunday, 11am to 10pm',ar:'الوقت الأول هو وقت الافتتاح، والثاني وقت الإغلاق.'},
+   {t:'Price',a:['free','0'],ev:"it's completely free",ar:'كلمة free تعني «مجاني».'}]}]},
+ {id:'s2match',name:'Matching',short:'Matching',what:'You decide what the speaker says about each thing in a list.',whatAr:'تحدد ماذا يقول المتحدث عن كل شيء في القائمة.',
+  tips:[["Read the choices A, B and C until you know them. You need to answer quickly.","اقرأ الخيارات A و B و C حتى تحفظها، لأنك تحتاج إلى الإجابة بسرعة."],["Listen for the meaning. The speaker will not use the same words as the choices.","استمع إلى المعنى، فالمتحدث لن يستخدم كلمات الخيارات نفسها."],["Words like “used to be”, “now” and “still” show a change, or no change.","كلمات مثل used to be و now و still تدل على وجود تغيير أو عدم وجوده."]],
+  mistakes:[["Thinking that each letter can be used only once. Read the instructions.","الظن أن كل حرف يُستخدم مرة واحدة فقط. اقرأ التعليمات."],["Choosing too early. The speaker may add “but …”.","الاختيار بسرعة قبل أن يكمل المتحدث كلامه بكلمة but."],["Looking only at the question that you missed.","التركيز على السؤال الذي فاتك ونسيان الأسئلة التالية."]],
+  ex:[{id:'s2x9',title:'Changes in a park: old and new',src:'yt',yt:'v3axTdVoYkY',s:391,e:511,only:'exam',kind:'match',instr:'What does the speaker say about each thing in the park? Choose A, B or C. You can use a letter more than once.',note:'You heard this talk in Maps. Now listen for a different kind of information.',box:['It is new.','It has moved.','It is in the same place.'],q:[
+   {t:'the gates',a:2,ev:"we've kept all four gates",ar:'كلمة kept تعني «أبقينا»، أي لم يحدث تغيير.'},
+   {t:'the information board',a:1,ev:'it used to be next to the tennis courts',ar:'عبارة used to be تعني أن المكان كان مختلفًا في الماضي.'},
+   {t:"the children's playground",a:0,ev:"a brand new addition is the children's playground",ar:'عبارة brand new تعني «جديد تمامًا».'},
+   {t:'the tennis courts',a:2,ev:'in the same spot as always',ar:'كلمة spot هنا تعني «مكان».'},
+   {t:'the fitness area',a:1,ev:"we've moved the fitness area",ar:'كلمة moved تعني «نقلنا».'},
+   {t:'the fountain',a:0,ev:'the new fountain a spectacular addition',ar:'كلمة addition تعني «إضافة»، أي شيء جديد.'}]},
+  {id:'s2x10',title:'Workshops for students: which one?',src:'yt',yt:'kvF4hR4tvqc',s:926,e:1092,only:'exam',kind:'match',instr:'Which workshop is best for each student? Choose the correct letter, A–E.',note:'This is the same talk as in Multiple choice.',box:['Adjusting','Getting organised','Communicating','Anxiety','Motivation'],q:[
+   {t:'“I always leave my work until the last night.”',a:1,ev:'break the habit of putting things off',ar:'عبارة put off تعني «يؤجّل».'},
+   {t:'“I just finished school and I feel lost here.”',a:0,ev:'it is easy to feel lost',ar:'هذه الورشة لمن انتقل حديثًا من المدرسة إلى الدراسة الجامعية.'},
+   {t:'“My research takes two years. How can I keep going?”',a:4,ev:'during long-term research projects',ar:'كلمة long-term تعني «طويل المدى».'},
+   {t:'“I don’t know how to speak to my teachers.”',a:2,ev:'how to talk with teachers and other staff',ar:'كلمة staff تعني «الموظفون». الفعل speak هنا مثل talk.'},
+   {t:'“I feel very nervous before every test.”',a:3,ev:'the nerves and anxiety that come when exams are approaching',ar:'كلمة nerves هنا تعني «التوتر»، و test مثل exam.'}]}]},
+ {id:'s2mc',name:'Multiple choice',short:'Multiple choice',what:'One person gives information. You choose A, B or C.',whatAr:'يقدم شخص واحد معلومات، وتختار أنت A أو B أو C.',
+  tips:[["Read the question first, then the options. Know what you are listening for.","اقرأ السؤال أولًا ثم الخيارات، حتى تعرف ما الذي تبحث عنه."],["All three options may be mentioned. Only one answers the question.","قد يذكر المتحدث الخيارات الثلاثة، لكن واحدًا فقط يجيب عن السؤال."],["Listen for a change of subject: “Next …”, “Finally …”. It tells you to go to the next question.","انتبه إلى كلمات الانتقال مثل Next و Finally، فهي تدلك على السؤال التالي."]],
+  mistakes:[["Choosing an option because it has the same word as the recording.","اختيار الإجابة لأن فيها كلمة سمعتها في التسجيل."],["Not noticing strong words like “only”, “all” and “never” in the options.","عدم الانتباه إلى كلمات مثل only و all و never في الخيارات."],["Thinking about one question for too long and missing the next one.","التفكير طويلًا في سؤال واحد حتى يفوتك السؤال التالي."]],
+  ex:[{id:'s2c9',title:'Workshops for students',src:'yt',yt:'kvF4hR4tvqc',s:926,e:1092,only:'exam',kind:'mc',instr:'Choose the correct letter, A, B or C.',q:[
+   {t:'What does the speaker say about all the workshops?',o:['Students do not pay.','They last all day.','They are every week.'],a:0,ev:'free to all enrolled students',ar:'كلمة free تعني «مجاني»، ومدة كل ورشة ساعتان فقط.'},
+   {t:'Why do some people find college hard at first?',o:['The work is too difficult.','They miss their families.','School was more organised for them.'],a:2,ev:'After the structured learning environment of school',ar:'كلمة structured تعني «منظَّم». في المدرسة كان كل شيء مرتبًا لهم.'},
+   {t:'Who can go to the Communicating workshop?',o:['only students from abroad','any student','only local students'],a:1,ev:'So, everyone is welcome',ar:'يذكر المتحدث الطلاب الأجانب والمحليين، ثم يقول إن الجميع مرحّب بهم.'},
+   {t:'When is the Anxiety workshop?',o:['later in the year','in the first week','after the exams'],a:0,ev:'held later on in the year',ar:'تأتي الورشة عندما تقترب الامتحانات، وليس بعدها.'},
+   {t:'What will students learn in the Anxiety workshop?',o:['how to plan their study time','how to stay calm','how to sleep better'],a:1,ev:'other strategies to remain calm',ar:'الفعل remain يعني «يبقى»، مثل stay.'},
+   {t:'Why can other students not join the last workshop?',o:['It is already full.','It costs too much for them.','There are other workshops for them.'],a:2,ev:'already have several workshops catering to their needs',ar:'عبارة catering to their needs تعني «تلبي احتياجاتهم».'}]}]},
+ {id:'s2short',name:'Short answers',short:'Short answers',what:'You answer questions in one or two words.',whatAr:'تجيب عن أسئلة بكلمة أو كلمتين.',
+  tips:[["Look at the question word: Who = a person, Where = a place, How many = a number.","انظر إلى أداة السؤال: Who للشخص، و Where للمكان، و How many للعدد."],["Write only the answer, not a full sentence.","اكتب الإجابة فقط، وليس جملة كاملة."],["Use the words you hear. Do not change them.","استخدم الكلمات التي تسمعها كما هي ولا تغيّرها."]],
+  mistakes:[["Writing too many words. “NO MORE THAN TWO WORDS” means one or two.","كتابة كلمات كثيرة. الحد الأقصى هنا كلمتان."],["Answering from your own knowledge, not from the recording.","الإجابة من معلوماتك وليس من التسجيل."],["Adding small words like “the” or “in” that you do not need.","إضافة كلمات صغيرة لا تحتاج إليها مثل the أو in."]],
+  ex:[{id:'s2s1',title:'Making friends in the UK',src:'idp',url:R3,paper:P3,dur:91,kind:'gap',limit:2,head:'LIFE IN THE UK',instr:'Answer the questions below. Write NO MORE THAN TWO WORDS for each answer.',q:[
+   {t:'What kind of accommodation will most working people have? ___',a:['private','private accommodation'],ev:'living in private accommodation',ar:'كلمة accommodation تعني «سكن». المطلوب نوع السكن.'},
+   {t:'Which groups may need actors? ___',a:['theatre','theatre groups','theater','theater groups','theatre group'],ev:'theatre groups who might be looking for actors',ar:'تأتي الإجابة قبل كلمة actors في الجملة نفسها.'},
+   {t:'What do you need to play to join a music group? ___',a:['instrument','an instrument'],ev:'if you play an instrument',ar:'كلمة instrument تعني «آلة موسيقية».'},
+   {t:'What do libraries mainly do? ___',a:['lending books','lend books'],ev:"lending books, although that's their main role",ar:'عبارة main role تعني «الدور الرئيسي»، والإجابة تأتي قبلها.'}]}]}
+ ]};
+var S3={n:3,title:'Section 3: students talking about their studies',
+ start:{facts:[["What you hear","Two, three or four people, often students and a tutor, talking about a course, a project or an essay."],["Questions","10 questions (21–30). One mark each."],["Most common tasks","Multiple choice, matching, and completing sentences or a flow-chart."],["Difficulty","Harder: the speakers share opinions, change their minds and interrupt."]],
+  ar:'في القسم الثالث يتحدث شخصان أو أكثر عن الدراسة، مثل طلاب ومشرف. الأسئلة من 21 إلى 30. الأصعب هنا أن المتحدثين يغيّرون آراءهم.'},
+ types:[
+ {id:'s3match',name:'Matching',short:'Matching',what:'You match courses, people or ideas with what the speakers say about them.',whatAr:'تصل بين المواد أو الأشخاص أو الأفكار وبين ما يقوله المتحدثون عنها.',
+  tips:[["Listen to both speakers. The information may come from the tutor, not the student.","استمع إلى المتحدثَين، فقد تأتي المعلومة من المشرف وليس من الطالب."],["Before you listen, say each choice in simple English.","قبل الاستماع، قل كل خيار بكلمات بسيطة."],["The names come in order. When you hear the next name, move on.","تأتي الأسماء بالترتيب. عندما تسمع الاسم التالي انتقل إليه."]],
+  mistakes:[["Matching the first thing you hear about the name.","مطابقة أول شيء تسمعه عن الاسم."],["Not knowing who is speaking. Notice the two voices at the start.","عدم معرفة من يتحدث. انتبه إلى الصوتين من البداية."],["Leaving an answer empty. Always guess.","ترك السؤال دون إجابة. خمّن دائمًا."]],
+  ex:[{id:'s3x1',title:'Choosing a course',src:'idp',url:R5,paper:P5,dur:184,kind:'match',instr:'What do the speakers say about each course? Choose the correct letter, A–G.',box:['It is about something that began with new industry in Britain.','Another student said it was helpful.','It is similar to a course Jack has already done.','It is taught by Dr Steed.','It has the most students.','The teacher for next semester is not known yet.','It has an exam at the end.'],q:[
+   {t:'Media Studies',a:2,ev:'quite a lot of the same area you did',ar:'عبارة the same area تعني أن الموضوع مشابه لما درسه من قبل.'},
+   {t:'Women and Power',a:3,ev:"It's taught by Dr Steed",ar:'اسم المدرّس هو الذي جعل جاك يختار هذه المادة.'},
+   {t:'Culture and Society',a:0,ev:'since the Industrial Revolution in Britain',ar:'عبارة Industrial Revolution تعني «الثورة الصناعية».'},
+   {t:'Identity and Popular Culture',a:5,ev:"I'm not sure who'll be running it",ar:'المدرّس المعتاد في إجازة، ولا يعرفون من سيدرّس المادة.'},
+   {t:'Introduction to Cultural Theory',a:1,ev:'she said it was really useful',ar:'تحدّث جاك مع طالبة في السنة الثانية، وقالت إنها مفيدة.'}]},
+  {id:'s3x9',title:'Talking about a novel',src:'yt',yt:'kvF4hR4tvqc',s:1140,e:1346,only:'exam',kind:'match',instr:'What is each thing in the novel? Choose A, B or C. You can use a letter more than once.',box:['a symbol','a motif','a theme'],q:[
+   {t:'the robin (a small bird)',a:0,ev:'which symbolises the wise and gentle nature',ar:'الفعل symbolise يعني «يرمز إلى»، ومنه الاسم symbol.'},
+   {t:"Mistress Craven's picture",a:0,ev:'interpreted as a symbol of her spirit',ar:'كلمة portrait تعني «صورة شخصية»، مثل picture.'},
+   {t:'the Garden of Eden',a:1,ev:'The Garden of Eden is a motif',ar:'سألت لورنا عن motifs في الرواية، وذكر المشرف اثنين.'},
+   {t:'secrets',a:1,ev:'two very important ones … the role that secrets play',ar:'هذا هو المثال الثاني من المثالين.'},
+   {t:'health and how we see life',a:2,ev:'the way that health can determine and be determined',ar:'عبارة outlook on life تعني «نظرتنا إلى الحياة».'},
+   {t:'our need for other people',a:2,ev:'human companionship is the novel’s most significant theme',ar:'كلمة companionship تعني «الصحبة».'}]}]},
+ {id:'s3mc',name:'Multiple choice',short:'Multiple choice',what:'You choose A, B or C. The questions often ask about reasons and opinions.',whatAr:'تختار A أو B أو C. تسأل الأسئلة غالبًا عن الأسباب والآراء.',
+  tips:[["Underline the name in the question: whose opinion do you need?","ضع خطًا تحت الاسم في السؤال: رأي من المطلوب؟"],["Wait until the discussion ends. The final decision is the answer.","انتظر حتى ينتهي النقاش، فالقرار النهائي هو الإجابة."],["Learn phrases for disagreeing: “Well, actually …”, “I’m not sure”.","تعلّم عبارات الاعتراض مثل Well, actually و I’m not sure."]],
+  mistakes:[["Choosing the tutor’s idea when the question asks about the student.","اختيار رأي المشرف مع أن السؤال عن الطالب."],["Choosing an answer that is true but does not answer the question.","اختيار إجابة صحيحة في ذاتها لكنها لا تجيب عن السؤال."],["Reading long options for the first time while the audio is playing.","قراءة الخيارات الطويلة لأول مرة أثناء التسجيل."]],
+  ex:[{id:'s3c1',title:'Jack and his tutor',src:'idp',url:R5,paper:P5,dur:184,kind:'mc',instr:'Choose the correct letter, A, B or C.',note:'This is the same talk as in Matching. The questions ask about different things.',q:[
+   {t:'How many options does Jack have to choose?',o:['one','two','five'],a:1,ev:'we have to choose two',ar:'توجد خمس مواد، لكنه يختار اثنتين فقط.'},
+   {t:'Why does Jack decide to take Women and Power?',o:['because of the teacher','because of his major','because it is short'],a:0,ev:"Oh, really? I'll sign up for that, then",ar:'قال ذلك مباشرة بعد أن سمع اسم المدرّس.'},
+   {t:'Why is Jack not excited about Culture and Society?',o:['It is very difficult.','He has studied it before.','He has had enough history.'],a:2,ev:'we seem to have done quite a lot this semester',ar:'يتحدث عن مادة التاريخ: درس منها الكثير هذا الفصل.'},
+   {t:'Where will Dr Stevens be next semester?',o:['teaching first-year students','away from work','at another university'],a:1,ev:"he's on sabbatical next semester",ar:'كلمة sabbatical تعني إجازة تفرّغ للأستاذ الجامعي.'},
+   {t:'What will they talk about next?',o:["Jack's assignment","Jack's exam","Jack's timetable"],a:0,ev:"how you're getting on with your Core Module assignment",ar:'كلمة assignment تعني «واجب أو بحث مطلوب».'}]}]},
+ {id:'s3two',name:'Choose TWO',short:'Choose TWO',what:'You choose TWO correct answers from five. Each correct letter is one mark.',whatAr:'تختار إجابتين صحيحتين من خمس، ولكل حرف صحيح علامة.',
+  tips:[["Cross out an option when a speaker says it is not true.","اشطب الخيار عندما يقول أحد المتحدثين إنه غير صحيح."],["The two answers can come in any order, and they can be far apart.","قد تأتي الإجابتان بأي ترتيب، وقد يكون بينهما وقت طويل."],["When a student asks “Is it …?”, wait for the tutor’s answer.","عندما يسأل الطالب سؤالًا، انتظر رد المشرف."]],
+  mistakes:[["Choosing only one letter, or choosing three.","اختيار حرف واحد فقط، أو اختيار ثلاثة حروف."],["Taking a student’s question as a fact.","اعتبار سؤال الطالب معلومة صحيحة."],["Stopping after the first answer. Keep listening for the second.","التوقف بعد الإجابة الأولى. استمر في الاستماع إلى الثانية."]],
+  ex:[{id:'s3t9',title:'Preparing for a literature exam',src:'yt',yt:'kvF4hR4tvqc',s:1140,e:1346,only:'exam',kind:'two',instr:'Choose TWO letters, A–E, for each question.',note:'This is the same talk as in Matching.',q:[
+   {t:'Which TWO things does the tutor say about the book?',o:['It was first written for adults.','It has a lot of difficult words.','The story is easy to follow.','There is nothing to study in it.','It is only popular with children in India.'],a:[0,2],ev:'initially pitched at adults … very easy to follow',ar:'كلمة initially تعني «في البداية». أما الكلمات فهي بسيطة (simple vocabulary).'},
+   {t:'Which TWO things are true about motifs?',o:['They are another name for symbols.','They come again and again in the story.','They are always objects.','They help the mood of the story.','There are none in this book.'],a:[1,3],ev:'recurring elements of the story that support the mood',ar:'كلمة recurring تعني «متكرر». سأل إيان إن كانت مثل الرموز، فقال المشرف: لا.'},
+   {t:'Which TWO things does the tutor say about the characters?',o:['Mary and Colin never meet.',"Colin's room is dark at the beginning.",'Colin gets worse at the end.','They grow because they know each other.','Mary does not like the garden.'],a:[1,3],ev:'has the curtains drawn … without their knowing each other',ar:'عبارة curtains drawn تعني أن الستائر مغلقة، لذلك الغرفة مظلمة.'}]}]},
+ {id:'s3sent',name:'Sentence completion',short:'Sentences',what:'You complete sentences that say the same thing as the speakers, in other words.',whatAr:'تكمل جملًا تحمل المعنى نفسه الذي يقوله المتحدثون بكلمات أخرى.',
+  tips:[["Read the sentence and guess the kind of word: noun, verb or adjective.","اقرأ الجملة وخمّن نوع الكلمة: اسم أو فعل أو صفة."],["Check that your sentence is correct English when you finish.","تأكد عند الانتهاء أن الجملة صحيحة لغويًا."],["Use the names in the sentences to know who will speak.","استخدم الأسماء في الجمل لتعرف من سيتحدث."]],
+  mistakes:[["Writing a word that has the right meaning but was not in the recording.","كتابة كلمة صحيحة المعنى لكنها لم ترد في التسجيل."],["Forgetting -s, -ed or -ing.","نسيان إضافات مثل s و ed و ing."],["Writing three words when the limit is one or two.","كتابة ثلاث كلمات مع أن الحد كلمة أو كلمتان."]],
+  ex:[{id:'s3s1',title:'Studying from home',src:'idp',url:R4,paper:P4,dur:84,kind:'gap',limit:1,plain:1,instr:'Complete the sentences below. Write ONE WORD ONLY for each answer.',q:[
+   {t:'Rachel says the Open University is very different from ___ .',a:['school'],ev:"because it's so different from school",ar:'تقارن رايتشل بين الجامعة المفتوحة ومكان آخر.'},
+   {t:'When she was studying, Rachel also had a full-time ___ .',a:['job'],ev:'studying round a full-time job',ar:'عبارة full-time تعني «بدوام كامل».'},
+   {t:'Paul wants to spend six months ___ next year.',a:['travelling','traveling'],ev:"I'd like to spend six months travelling",ar:'بعد spend + time نستخدم الفعل مع ing. انتبه إلى التهجئة.'},
+   {t:'Students can get help from their ___ .',a:['tutors'],ev:"remember you've got tutors to help you",ar:'الكلمة جمع: tutors، لأن their تشير إلى أكثر من مشرف.'},
+   {t:'A summer school usually takes one ___ .',a:['week'],ev:'They usually last a week',ar:'الفعل last هنا يعني «يستمر».'},
+   {t:'Rachel made some good ___ at summer school.',a:['friends'],ev:"I've made some really good friends",ar:'الكلمة جمع بسبب some.'}]}]}
+ ]};
+var S4={n:4,title:'Section 4: a university lecture',
+ start:{facts:[["What you hear","ONE person giving a lecture on an academic subject."],["Questions","10 questions (31–40). One mark each."],["Most common tasks","Completing notes, a table, a summary or a flow-chart."],["Difficulty","The hardest section. There is no break in the middle, so read all ten questions first."]],
+  ar:'القسم الرابع محاضرة يلقيها شخص واحد، وهو أصعب قسم. الأسئلة من 31 إلى 40، ولا يوجد توقف في المنتصف، لذلك اقرأ الأسئلة العشرة كلها أولًا.'},
+ types:[
+ {id:'s4notes',name:'Lecture notes',short:'Lecture notes',what:'You complete the notes that a student would write during a lecture.',whatAr:'تكمل الملاحظات التي يكتبها الطالب أثناء المحاضرة.',
+  tips:[["You do not need to understand every word. Follow the notes and wait for the key words.","لا تحتاج إلى فهم كل كلمة. تابع الملاحظات وانتظر الكلمات المهمة."],["Listen for signal words: first, however, while, for example, by contrast.","انتبه إلى كلمات الربط مثل first و however و while و by contrast."],["Most answers are nouns that the speaker says clearly.","معظم الإجابات أسماء ينطقها المتحدث بوضوح."]],
+  mistakes:[["Stopping because of one difficult word.","التوقف بسبب كلمة واحدة صعبة."],["Losing your place. If you hear information from the next line, move on.","فقدان مكانك. إذا سمعت معلومة من السطر التالي فانتقل إليه."],["Spelling academic words wrongly. Learn the common ones.","الخطأ في تهجئة الكلمات الأكاديمية. تعلّم الكلمات الشائعة منها."]],
+  ex:[{id:'s4n1',title:'Coffee: the science',src:'yt',yt:'k40VzS6p83s',s:460,e:519,only:'practice',kind:'gap',limit:1,head:'RESEARCH ON COFFEE',instr:'Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.',q:[
+   {t:'What makes coffee good? It is often a question of personal ___',a:['preference'],ev:'often a matter of personal preference',ar:'عبارة a matter of تعني «مسألة»، و preference تعني «تفضيل».'},
+   {t:'Difficult to study: coffee contains many chemical ___',a:['compounds'],ev:'so many chemical compounds',ar:'كلمة compounds تعني «مركّبات»، وهي جمع.'},
+   {t:'Scientists use ___ to understand how extraction works',a:['mathematics','maths','math'],ev:'understanding the mathematics of extraction can help',ar:'كلمة however قبلها تدل على أن الحل قادم.'},
+   {t:'Drip machines sold in Europe every year: about ___ million',a:['10','ten'],ev:'about 10 million of the over 18 million',ar:'تسمع رقمين. الأول لآلات التقطير، والثاني لكل الآلات.'},
+   {t:'All coffee machines sold in Europe every year: over ___ million',a:['18','eighteen'],ev:'over 18 million coffee machines sold yearly',ar:'كلمة yearly تعني «سنويًا»، مثل every year.'}]}]},
+ {id:'s4flow',name:'Flow-chart',short:'Flow-chart',what:'You complete the steps of a process in the correct order.',whatAr:'تكمل خطوات عملية ما بالترتيب الصحيح.',
+  tips:[["Follow the arrows. The recording has the same order as the boxes.","اتبع الأسهم، فترتيب التسجيل هو ترتيب المربعات نفسه."],["Look at the verb in each box. The answer is usually near it.","انظر إلى الفعل في كل مربع، فالإجابة قريبة منه غالبًا."],["Listen for step words: then, next, after that, finally.","انتبه إلى كلمات الخطوات مثل then و next و finally."]],
+  mistakes:[["Staying on one box when the speaker is already two steps ahead.","البقاء عند مربع واحد بينما تقدّم المتحدث خطوتين."],["Missing the passive: “water is poured” = someone pours water.","عدم فهم المبني للمجهول، مثل is poured أي «يُصبّ»."],["Writing the verb when the gap needs a noun.","كتابة فعل بينما يحتاج الفراغ إلى اسم."]],
+  ex:[{id:'s4f1',title:'Coffee: how a drip machine works',src:'yt',yt:'k40VzS6p83s',s:518,e:561,only:'practice',kind:'gap',limit:1,flow:1,head:'DRIP COFFEE',instr:'Complete the flow-chart below. Write ONE WORD ONLY for each answer.',q:[
+   {t:'Hot ___ is poured over the coffee.',a:['water'],ev:'pouring hot water over a loose bed',ar:'الفعل pour يعني «يصبّ».'},
+   {t:'The filter with the coffee sits in a ___ .',a:['funnel'],ev:'The filter is housed in a funnel',ar:'كلمة funnel تعني «قمع»، و housed in تعني «موضوع داخل».'},
+   {t:'___ pulls the water down through the coffee.',a:['Gravity'],ev:'Gravity pulls the water through the filter',ar:'كلمة gravity تعني «الجاذبية».'},
+   {t:'The ___ stops the solid pieces.',a:['filter'],ev:'solids in the fluid are filtered',ar:'المواد الصلبة لا تمر، بل تبقى في المرشّح (filter).'},
+   {t:'The ready coffee comes out. (Espresso is different: it uses high ___ .)',a:['pressure'],ev:'forcing hot water under high pressure',ar:'عبارة by contrast تدل على مقارنة مع نوع آخر من القهوة.'}]}]},
+ {id:'s4table',name:'Table completion',short:'Table',what:'You complete a table that compares groups or types.',whatAr:'تكمل جدولًا يقارن بين مجموعات أو أنواع.',
+  tips:[["Use the first column to follow the lecture. Each row is a new part.","استخدم العمود الأول لمتابعة المحاضرة، فكل صف جزء جديد."],["The words before and after the gap show if you need a noun or a verb.","الكلمات قبل الفراغ وبعده تبيّن إن كان المطلوب اسمًا أو فعلًا."],["If you miss a row, listen for the next name in the first column.","إذا فاتك صف، فانتظر الاسم التالي في العمود الأول."]],
+  mistakes:[["Writing the answer in the wrong row.","كتابة الإجابة في الصف الخطأ."],["Writing singular when the speaker uses the plural.","كتابة المفرد بينما استخدم المتحدث الجمع."],["Trying to write everything the speaker says.","محاولة كتابة كل ما يقوله المتحدث."]],
+  ex:[{id:'s4b9',title:'How people think about time',src:'yt',yt:'kvF4hR4tvqc',s:1398,e:1543,only:'exam',kind:'gap',limit:1,instr:'Complete the table below. Write ONE WORD ONLY for each answer.',
+   table:{h:['Group','What they are like','More information'],r:[['Past positive','Remember happy days, for example {0}','Keep books and photo {1}'],['Past negative','Think about bad things','For example, poor {2}'],['Present hedonists','Want to have a good time','Try not to feel {3}'],['Present fatalists','Think life is not in their {4}','Believe that nothing will change'],['Future active','Plan and work','Do not have time to {5}'],['Future fatalistic','Believe in life after {6}','Think about how they have lived']]},q:[
+   {t:'Remember happy days, for example',a:['birthdays','marriages','achievements'],ev:'moments such as birthdays, marriages',ar:'عبارة such as تعني «مثل»، وبعدها تأتي الأمثلة.'},
+   {t:'Keep books and photo',a:['albums'],ev:'keep family records, books and photo albums',ar:'عبارة photo albums تعني «ألبومات الصور»، وهي جمع.'},
+   {t:'For example, poor',a:['decisions'],ev:'regrets, failures, poor decisions',ar:'كلمة poor هنا تعني «سيئ» وليس «فقير».'},
+   {t:'Try not to feel',a:['pain'],ev:'have a good time and avoid pain',ar:'الفعل avoid يعني «يتجنّب»، مثل try not to.'},
+   {t:'Think life is not in their',a:['control'],ev:'entirely beyond their control',ar:'عبارة beyond their control تعني «خارج سيطرتهم».'},
+   {t:'Do not have time to',a:['play'],ev:'They work rather than play',ar:'عبارة rather than تعني «بدلًا من».'},
+   {t:'Believe in life after',a:['death'],ev:'the certainty of life after death',ar:'كلمة certainty تعني «اليقين».'}]}]},
+ {id:'s4match',name:'Matching',short:'Matching',what:'You match ideas from the lecture with the correct group.',whatAr:'تصل بين أفكار من المحاضرة والمجموعة الصحيحة.',
+  tips:[["Read the list of groups first and say the names quietly.","اقرأ قائمة المجموعات أولًا وانطق الأسماء بصوت منخفض."],["Write one or two key words next to each group while you listen.","اكتب كلمة أو كلمتين مهمتين بجانب كل مجموعة أثناء الاستماع."],["The questions may not be in the order of the lecture. Read them all first.","قد لا تكون الأسئلة بترتيب المحاضرة، فاقرأها كلها أولًا."]],
+  mistakes:[["Mixing up two groups with similar names.","الخلط بين مجموعتين اسماهما متشابهان."],["Using your own opinion. Use only what the speaker says.","الإجابة برأيك الشخصي. اعتمد على كلام المتحدث فقط."],["Looking for the same words. The questions use different words.","البحث عن الكلمات نفسها، بينما تستخدم الأسئلة كلمات مختلفة."]],
+  ex:[{id:'s4x9',title:'How people think about time: who says this?',src:'yt',yt:'kvF4hR4tvqc',s:1398,e:1543,only:'exam',kind:'match',instr:'Which group is each person in? Choose the correct letter, A–F.',note:'This is the same lecture as in Table.',box:['Past positive','Past negative','Present hedonist','Present fatalist','Future active','Future fatalistic'],q:[
+   {t:'“I love looking at photos of my wedding.”',a:0,ev:'fondly remembering moments such as birthdays, marriages',ar:'كلمة fondly تعني «بمحبة»، أي ذكريات جميلة.'},
+   {t:'“I can’t change my life. It is what it is.”',a:3,ev:'can play a role in changing their outcomes in life',ar:'يقول المتحدث إن هؤلاء لا يصدقون أنهم يستطيعون تغيير حياتهم.'},
+   {t:'“No party tonight. I’m working on my plan.”',a:4,ev:'the planners and go-getters',ar:'كلمة go-getters تعني الأشخاص الطموحين الذين يعملون لتحقيق أهدافهم.'},
+   {t:'“I just want to have fun now.”',a:2,ev:'driven by pleasure and immediate sensation',ar:'كلمة immediate تعني «فوري»، أي الآن.'},
+   {t:'“I made the wrong choice ten years ago, and I still think about it.”',a:1,ev:'thinking about how life could have been',ar:'عبارة could have been تدل على الندم على الماضي.'},
+   {t:'“I try to be a good person because one day I will be judged.”',a:5,ev:'when they will be assessed on how virtuously they have lived',ar:'كلمة virtuously تعني «بأخلاق حسنة»، و assessed مثل judged.'}]}]},
+ {id:'s4sum',name:'Summary completion',short:'Summary',what:'You complete a short text that gives the main ideas of the lecture.',whatAr:'تكمل نصًا قصيرًا يعطي الأفكار الرئيسية في المحاضرة.',
+  tips:[["Read the whole text first. It shows you the order of the ideas.","اقرأ النص كله أولًا، فهو يبيّن لك ترتيب الأفكار."],["Look at the words around the gap. Do you need a noun, a verb or a number?","انظر إلى الكلمات حول الفراغ. هل تحتاج إلى اسم أم فعل أم رقم؟"],["The summary uses different words from the speaker, but the answer is a word that you hear.","يستخدم الملخص كلمات مختلفة عن كلام المتحدث، لكن الإجابة كلمة تسمعها."]],
+  mistakes:[["Reading only the line with the gap and losing the meaning.","قراءة السطر الذي فيه الفراغ فقط، فيضيع المعنى."],["Writing your own word. It must be a word from the recording.","كتابة كلمة من عندك. يجب أن تكون الكلمة من التسجيل."],["Not reading the text again at the end to check the grammar.","عدم قراءة النص مرة أخرى في النهاية للتأكد من القواعد."]],
+  ex:[{id:'s4s9',title:'How people think about time: a summary',src:'yt',yt:'kvF4hR4tvqc',s:1398,e:1543,only:'exam',kind:'gap',limit:1,head:'THINKING ABOUT TIME',instr:'Complete the summary below. Write ONE WORD AND/OR A NUMBER for each answer.',note:'This is the same lecture as in Table.',
+   table:{p:'People think about time in {0} different ways. Some people live in the past. They like to remember good days and important {1} in their life. Other people remember only the bad things, for example regrets and {2} . Some people live in the present. One group believes that their life is in the hands of {3} , so they do not try to change it. Other people think about the future. They work hard and say no to {4} .'},q:[
+   {t:'People think about time in … ways',a:['6','six'],ev:'there are six ways of thinking about time',ar:'المطلوب رقم، لأن بعده كلمة ways وهي جمع.'},
+   {t:'important … in their life',a:['achievements','achievement'],ev:'marriages and important achievements in their life',ar:'كلمة achievements تعني «إنجازات».'},
+   {t:'regrets and …',a:['failures','failure'],ev:'regrets, failures, poor decisions',ar:'كلمة failures تعني «حالات فشل»، وتأتي بعد regrets مباشرة.'},
+   {t:'in the hands of …',a:['fate'],ev:'it’s their fate',ar:'كلمة fate تعني «القدر».'},
+   {t:'say no to …',a:['temptation','temptations'],ev:'work rather than play and resist temptation',ar:'الفعل resist يعني «يقاوم»، مثل say no to. كلمة temptation تعني «إغراء».'}]}]},
+ {id:'s4diag',name:'Diagram labelling',short:'Diagram',what:'You see a drawing of an object or a machine. You match each part with the correct letter.',whatAr:'ترى رسمًا لشيء أو جهاز، وتصل بين كل جزء والحرف الصحيح.',
+  tips:[["Look at the drawing before you listen. Start at the top and go down, or follow the arrows.","انظر إلى الرسم قبل الاستماع. ابدأ من الأعلى إلى الأسفل، أو اتبع الأسهم."],["Listen for place words: in, over, through, under, at the top.","انتبه إلى كلمات المكان مثل in و over و through و under."],["You may not know the name of a part. The speaker usually says what it does.","قد لا تعرف اسم الجزء، لكن المتحدث يشرح وظيفته غالبًا."]],
+  mistakes:[["Mixing up two parts that are close together.","الخلط بين جزأين قريبين من بعضهما."],["Using what you know about the machine, not what you hear.","الاعتماد على معرفتك بالجهاز وليس على ما تسمعه."],["Thinking that every letter is used. Some letters are extra.","الظن أن كل الحروف مستخدمة. بعض الحروف زائدة."]],
+  ex:[{id:'s4d1',title:'Coffee: parts of a drip machine',src:'yt',yt:'k40VzS6p83s',s:518,e:561,only:'practice',kind:'map',letters:6,svg:DRIP,instr:'Where is each thing? Choose the correct letter, A–F.',note:'This is the same talk as in Flow-chart.',q:[
+   {t:'hot water',a:2,ev:'pouring hot water over a loose bed',ar:'كلمة over تعني أن الماء يأتي من الأعلى.'},
+   {t:'coffee before the water passes',a:0,ev:'a loose bed of coarser coffee in a filter',ar:'عبارة bed of coffee تعني طبقة من القهوة المطحونة.'},
+   {t:'filter',a:4,ev:'coarser coffee in a filter',ar:'القهوة موجودة داخل المرشّح (filter)، فهو يحيط بها.'},
+   {t:'funnel',a:5,ev:'The filter is housed in a funnel',ar:'المرشّح موضوع داخل القمع (funnel)، فالقمع هو الجزء الخارجي.'},
+   {t:'ready coffee leaving the machine',a:1,ev:'the brewed coffee is released through the funnel',ar:'عبارة released through تعني «يخرج من خلال».'}]}]}
+ ]};
+
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},main=$('#main'),mem={},saveOk=true;
+function get(k){try{var v=localStorage.getItem('ieltsL_'+k);return v===null?(mem[k]||''):v}catch(e){saveOk=false;return mem[k]||''}}
+function set(k,v){mem[k]=v;try{localStorage.setItem('ieltsL_'+k,v)}catch(e){saveOk=false}}
+function gj(k){try{return JSON.parse(get(k)||'{}')||{}}catch(e){return {}}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function abtn(){return '<button class="ar-btn" type="button" data-act="ar" aria-expanded="false" aria-label="Show Arabic explanation">عربي</button>'}
+/* text + Arabic button: the button is glued to the last word, so it never sits alone on a line */
+function tx(s,a,html){if(!a)return html?s:esc(s);var i=s.lastIndexOf(' '),j=s.lastIndexOf(' ',i-1);if(j>0&&s.length-j<16&&s.slice(j).indexOf('<')<0)i=j;var e=html?String:esc;return e(s.slice(0,i+1))+'<span class="nb">'+e(s.slice(i+1))+abtn()+'</span><span class="ar" lang="ar" hidden>'+esc(a)+'</span>'}
+function li(l){return '<ul class="notes">'+l.map(function(x){return '<li>'+tx(x[0],x[1])+'</li>'}).join('')+'</ul>'}
+function mmss(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+var L='ABCDEFGHIJ';
+var P='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg>',Z='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+var view=get('view')||'start',cur=0,mode='practice',review=false;
+S1.n=1;S1.title='Section 1: everyday conversations';var SEC=[S1,S2,S3,S4],sec=+get('sec')||1,NAV;
+function S(){return SEC[sec-1]}
+function nav(){NAV=[['start','Start here']].concat(sec===1?[['drill','Spelling & numbers']]:[]).concat(S().types.map(function(t,i){return [t.id,(i+1)+'. '+t.short]}));if(!NAV.some(function(n){return n[0]===view}))view='start'}
+nav();
+
+/* ---------- marking ---------- */
+function norm(s){return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[£$]/g,'').replace(/(\d)[,\s]+(?=\d)/g,'$1').replace(/-/g,' ').replace(/\b(a|p)\.?\s?m\b\.?/g,'$1m').replace(/(\d)\s+(am|pm)\b/g,'$1$2').replace(/[.,;!?]+$/,'').replace(/\s+/g,' ').trim()}
+function lev(a,b){var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var d=p[0];p[0]=i;for(j=1;j<=b.length;j++){var t=p[j];p[j]=Math.min(p[j]+1,p[j-1]+1,d+(a[i-1]===b[j-1]?0:1));d=t}}return p[b.length]}
+function gapOk(v,q){var n=norm(v);return !!n&&q.a.some(function(a){return norm(a)===n})}
+function gapHint(v,q,lim){var n=norm(v),a=norm(q.a[0]);if(!n)return '';
+ var words=n.split(' ').filter(function(w){return !/\d/.test(w)});
+ if(words.length>(lim||1)&&!/\d/.test(a))return 'Too many words. Check the word limit.';
+ if(n+'s'===a||n+'es'===a||n===a+'s'||n===a+'es')return 'Check the ending: singular or plural?';
+ if(/^[a-z ]+$/.test(a)&&a.length>3&&lev(n,a)<=2)return 'Almost. Check your spelling.';
+ return ''}
+/* ---------- audio engine ---------- */
+var MA=new Audio();MA.preload='none';var A=MA,YTok=/^https?:$/.test(location.protocol);var st={phase:'idle',left:0},tick=null,blobs={};
+function src(e){return e.url}
+/* YouTube player with the same small interface as an <audio> element. Times are counted from the start of the clip. */
+var apiWait=null;
+function api(){if(window.YT&&YT.Player)return Promise.resolve();if(apiWait)return apiWait;apiWait=new Promise(function(ok,no){var s=document.createElement('script'),to=setTimeout(function(){no('timeout')},12000);window.onYouTubeIframeAPIReady=function(){clearTimeout(to);ok()};s.src='https://www.youtube.com/iframe_api';s.onerror=function(){clearTimeout(to);no('blocked')};document.head.appendChild(s)});apiWait.catch(function(){apiWait=null});return apiWait}
+function YP(e,exam,ui){var o=this;o.e=e;o.exam=exam;o.duration=e.e-e.s;o.ready=false;o.state=-1;o.dead=false;o.ui=ui;o._rate=1;o.priming=false;
+ api().then(function(){if(o.dead)return;var d=document.createElement('div');ui.innerHTML='';ui.appendChild(d);
+  o.p=new YT.Player(d,{width:'100%',height:'100%',videoId:e.yt,playerVars:{start:e.s,playsinline:1,rel:0,controls:exam?0:1,disablekb:exam?1:0,fs:0,iv_load_policy:3,origin:location.origin},events:{onReady:function(){if(o.dead)return;o.ready=true;paint()},onStateChange:function(x){o.on(x.data)},onApiChange:function(){o.nocc()},onError:function(x){if(!o.dead)ytFail(e,x.data)}}})}).catch(function(){if(!o.dead)ytFail(e,'load')});
+ o.iv=setInterval(function(){if(o.ready&&o.state===1){var t=o.p.getCurrentTime();if(t>=e.e-.15){o.p.pauseVideo();if(st.phase==='play')ended();else o.p.seekTo(e.s,true)}else if(t<e.s-1.5)o.p.seekTo(e.s,true);paint()}},200)}
+YP.prototype={nocc:function(){try{this.p.unloadModule('captions')}catch(x){}},
+ on:function(s){var o=this;if(o.dead)return;o.state=s;if(s===1){o.nocc();var b=$('#aerr');if(b)b.hidden=true;
+   if(o.priming){o.priming=false;if(st.phase==='read'){o.p.pauseVideo();o.p.seekTo(o.e.s,true)}}
+   else if(o.exam&&st.phase==='read')o.p.pauseVideo();
+   else if(o.exam&&(st.phase==='tap'||st.phase==='play')){st.phase='play';st.held=false}
+   else if(o.exam&&!review&&(st.phase==='idle'||st.phase==='done'||st.phase==='review'))o.p.pauseVideo()}
+  if(s===2&&o.exam&&st.phase==='play'&&o.p.getCurrentTime()<o.e.e-.5){setTimeout(function(){if(!o.dead&&o.state===2&&st.phase==='play')o.p.playVideo()},150);setTimeout(function(){if(!o.dead&&o.state===2&&st.phase==='play'){st.held=true;paint()}},1500)}
+  if(s===0&&st.phase==='play')ended();paint()},
+ play:function(){if(this.ready)this.p.playVideo();return Promise.resolve()},pause:function(){if(this.ready)this.p.pauseVideo()},
+ get paused(){return !(this.state===1||this.state===3)},get currentTime(){if(!this.ready||!this.p.getCurrentTime)return 0;return Math.min(this.duration,Math.max(0,this.p.getCurrentTime()-this.e.s))},set currentTime(v){if(this.ready)this.p.seekTo(this.e.s+v,true)},
+ get playbackRate(){return this._rate},set playbackRate(v){this._rate=v;if(this.ready)this.p.setPlaybackRate(v===1?1:.75)},
+ get muted(){return this.priming},set muted(v){},
+ kill:function(){this.dead=true;clearInterval(this.iv);try{this.p.destroy()}catch(x){}}};
+function CP(e,exam){var o=this;o.clip=1;o.e=e;o.exam=exam;o.duration=e.e-e.s;o.ready=true;o.state=-1;o.dead=false;o._rate=1;o.priming=false;MA.src=e.url;MA.playbackRate=1;MA.muted=false;
+ var at=null,set=function(t){at=t;try{MA.currentTime=t}catch(x){}};
+ o.p={playVideo:function(){MA.muted=o.priming;if(at===null&&MA.currentTime<e.s-1)set(e.s);var p=MA.play();if(p&&p.catch)p.catch(function(x){if(x&&x.name!=='AbortError'&&!o.dead&&!MA.error)paint()})},pauseVideo:function(){MA.pause()},seekTo:set,getCurrentTime:function(){return MA.readyState?MA.currentTime:(at===null?e.s:at)},setPlaybackRate:function(r){MA.playbackRate=r},unloadModule:function(){},destroy:function(){}};
+ o.h={playing:function(){if(at!==null){if(Math.abs(MA.currentTime-at)>1.5)MA.currentTime=at;at=null}o.on(1)},pause:function(){o.on(2)}};
+ for(var k in o.h)MA.addEventListener(k,o.h[k]);
+ o.iv=setInterval(function(){if(o.state===1){var t=MA.currentTime;if(t>=e.e-.1){MA.pause();if(st.phase==='play')ended();else set(e.s)}else if(t<e.s-1.5)set(e.s);paint()}},200)}
+CP.prototype=Object.create(YP.prototype);
+Object.defineProperty(CP.prototype,'playbackRate',{get:function(){return this._rate},set:function(v){this._rate=v;MA.playbackRate=v===1?1:.8}});
+CP.prototype.kill=function(){this.dead=true;clearInterval(this.iv);for(var k in this.h)MA.removeEventListener(k,this.h[k]);MA.pause();MA.muted=false};
+function ytLink(e){return 'https://www.youtube.com/watch?v='+e.yt+'&t='+e.s+'s'}
+function ytCard(e,why){return '<div class="ytoff"><p>'+tx(why==='file'?'Videos play inside the page only on our website. Here, listen on YouTube, then come back and answer.':'The video did not load here. Check the internet, or listen on YouTube.',why==='file'?'تعمل مقاطع الفيديو داخل الصفحة على موقعنا فقط. هنا، استمع على YouTube ثم ارجع وأجب.':'لم يتم تحميل الفيديو. تأكد من الإنترنت، أو استمع على YouTube.')+'</p><a class="btn teal" href="'+ytLink(e)+'" target="_blank" rel="noopener">Open on YouTube</a><p class="src">Listen from '+mmss(e.s)+' to '+mmss(e.e)+'.</p></div>'}
+function ytFail(e,why){clearInterval(tick);st={phase:'idle',left:0};var u=$('#yt');if(u){u.classList.add('off');u.innerHTML=ytCard(e,why)}$('#player').hidden=true;$('#chk').hidden=false;$('#chk').disabled=false;document.querySelectorAll('.modes button').forEach(function(m){m.disabled=false})}
+function ended(){st.phase='review';count(30,finish);paint()}
+function stopAll(){clearInterval(tick);tick=null;if(A!==MA){A.kill();A=MA}MA.pause();st={phase:'idle',left:0};if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){}}
+function load(e){stopAll();MA.removeAttribute('src');if(e.src==='yt'){if(!YTok){ytFail(e,'file');return}A=new YP(e,mode==='exam',$('#yt'))}else if(e.s!==undefined){A=new CP(e,mode==='exam')}else{A.src=src(e);A.playbackRate=1}}
+function ex(){var t=type();return t&&t.ex[cur]}
+function type(){return S().types.filter(function(t){return t.id===view})[0]}
+function fail(){st.phase=mode==='exam'?'idle':'idle';clearInterval(tick);var e=ex(),b=$('#aerr');if(!b)return;b.hidden=false;b.innerHTML=e&&e.src==='idp'?tx('The recording did not load. This one needs the internet. Check your connection and press play again.','لم يتم تحميل التسجيل. هذا التسجيل يحتاج إلى الإنترنت. تأكد من الاتصال ثم اضغط زر التشغيل مرة أخرى.'):tx('The audio did not play here. Open this file in Chrome.','لم يعمل الصوت هنا. افتح هذا الملف في متصفح Chrome.');if(e&&(A===MA||A.clip))MA.src=src(e);paint()}
+MA.addEventListener('error',function(){if((A===MA||A.clip)&&MA.getAttribute('src'))fail()});
+['play','pause','timeupdate','loadedmetadata','waiting','playing'].forEach(function(n){MA.addEventListener(n,paint)});
+MA.addEventListener('playing',function(){var b=$('#aerr');if(b)b.hidden=true});
+MA.addEventListener('pause',function(){if(A===MA&&st.phase==='play'&&!A.ended&&A.currentTime>0&&A.currentTime<(A.duration||1e9)-.5){st.held=true;paint()}});
+MA.addEventListener('ended',function(){if(A===MA&&st.phase==='play')ended();paint()});
+function count(n,cb){clearInterval(tick);var end=Date.now()+n*1000;st.left=n;tick=setInterval(function(){st.left=Math.ceil((end-Date.now())/1000);if(st.left<=0){clearInterval(tick);st.left=0;cb()}else paint()},250);paint()}
+function unlock(){if(A!==MA){A.priming=true;A.play();return}A.muted=true;var p=A.play();if(p&&p.then)p.then(function(){if(st.phase==='read'){A.pause();A.currentTime=0}A.muted=false}).catch(function(e){A.muted=false;if(e&&e.name!=='AbortError'){fail()}});else{A.pause();A.muted=false}}
+function begin(){clearInterval(tick);st.phase='play';A.muted=false;A.playbackRate=1;try{A.currentTime=0}catch(e){}var p=A.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==='AbortError')return;st.phase='tap';paint()});if(A!==MA){A.priming=false;var me=A;setTimeout(function(){if(A===me&&st.phase==='play'&&me.state!==1){st.phase='tap';paint()}},5000)}paint()}
+function finish(){clearInterval(tick);st.phase='done';check();paint()}
+function paint(){var e=ex(),box=$('#player');if(!e||!box)return;var d=isFinite(A.duration)&&A.duration?A.duration:(e.dur||0),t=A.currentTime||0;
+ var b=$('#pbtn'),x=$('#ptxt'),on=!A.paused&&!A.muted;
+ var ex_=mode==='exam'&&!review,yt=e.src==='yt',wait=yt&&!A.ready;
+ $('#pctl').hidden=ex_;$('#seek').hidden=ex_;$('#pbar').hidden=!ex_;
+ box.classList.toggle('stick',e.kind!=='map'&&(on||['read','play','review','tap'].indexOf(st.phase)>-1));
+ document.querySelectorAll('.modes button').forEach(function(m){m.disabled=['read','play','review','tap'].indexOf(st.phase)>-1});
+ $('#estop').hidden=!(ex_&&['read','play','review','tap'].indexOf(st.phase)>-1);$('#eskip').hidden=!(ex_&&(st.phase==='read'||st.phase==='review'));
+ $('#eskip').textContent=st.phase==='read'?'Start audio now':'Check now';
+ if(!ex_){b.innerHTML=on?Z:P;b.disabled=wait;b.setAttribute('aria-label',on?'Pause':'Play');x.innerHTML=(wait?'Loading the video…':on?'Playing':'Tap to listen')+'<small>'+mmss(t)+' / '+mmss(d)+'</small>';if(document.activeElement!==$('#seek')||on)$('#seek').value=d?t/d*1000:0;$('#rate').setAttribute('aria-pressed',A.playbackRate<1);return}
+ b.innerHTML=P;$('#pbar i').style.width=(st.phase==='play'?(d?t/d*100:0):st.phase==='review'||st.phase==='done'?100:0)+'%';
+ b.disabled=wait||!(st.phase==='idle'||st.phase==='tap'||st.held);b.setAttribute('aria-label','Start exam');
+ x.innerHTML=st.held?'Audio stopped by your phone<small>Tap to continue</small>':wait?'Loading the video…':st.phase==='idle'?'Start exam<small>30 seconds to read, then the audio plays once</small>':st.phase==='read'?'Read the questions: '+st.left+' s<small>The audio starts by itself</small>':st.phase==='tap'?(yt?'Tap the video to start<small>If you see an advert, wait for it to finish</small>':'Tap to start the audio<small>It plays once</small>'):st.phase==='play'?'Listen and answer<small>'+mmss(d-t)+' left. No pause, no replay.</small>':st.phase==='review'?'Check your answers: '+st.left+' s<small>The recording has finished</small>':'Exam finished<small>See your score below</small>'}
+
+/* ---------- screens ---------- */
+function render(top){stopAll();A.removeAttribute('src');nav();set('view',view);set('sec',sec);document.querySelectorAll('nav.tabs button').forEach(function(b){b.setAttribute('aria-selected',+b.dataset.sec===sec)});
+ var h='<div class="chips subtabs n'+NAV.length+'" aria-label="Section '+sec+' parts">'+NAV.map(function(n){return '<button class="chip" type="button" data-act="go" data-v="'+n[0]+'" aria-pressed="'+(n[0]===view)+'">'+esc(n[1])+'</button>'}).join('')+'</div>';
+ main.innerHTML=h+(view==='start'?start():view==='drill'?drill():typeView());
+ if(view!=='start'&&view!=='drill')openEx();if(view==='drill')drillInit();
+ if(top)window.scrollTo(0,Math.max(0,main.getBoundingClientRect().top+window.scrollY-70))}
+function start(){var s=S().start,h1=S1.start,done=0,tot=0,rows=S().types.map(function(t,i){return t.ex.map(function(e){tot++;var b=gj('best_'+e.id);if(b.n)done++;return '<tr><td>'+(i+1)+'. '+esc(t.name)+'</td><td>'+esc(e.title)+'</td><td class="num2">'+(b.n?b.s+' / '+b.n+(b.x?' (exam)':''):'–')+'</td></tr>'}).join('')}).join('');
+ return '<section class="card"><h2>'+esc(S().title)+'</h2><div class="guide">'+tx('Open this page in <b>Chrome</b>. You need the internet for the recordings. Your answers are saved on your own device only.','افتح هذه الصفحة في متصفح Chrome. تحتاج إلى الإنترنت لتشغيل التسجيلات. تُحفظ إجاباتك على جهازك فقط.',1)+'</div><div class="scroll"><table><tbody>'+s.facts.map(function(f){return '<tr><th scope="row">'+esc(f[0])+'</th><td>'+esc(f[1])+'</td></tr>'}).join('')+'</tbody></table></div><p style="margin:0">'+tx('Read the same information in Arabic.',s.ar)+'</p></section>'+
+ '<section class="card"><h3>How to use this page</h3><p>'+tx(h1.modes.en,h1.modes.ar)+'</p><p>'+(sec===1?tx(h1.order.en,h1.order.ar):tx('Do the question types in order. In each type, finish the Practice exercises before the Exam.','حل أنواع الأسئلة بالترتيب. في كل نوع، أكمل تمارين Practice قبل Exam.'))+'</p><button class="btn solid" type="button" data-act="go" data-v="'+NAV[1][0]+'">'+(sec===1?'Start with the drill':'Start')+'</button></section>'+
+ '<section class="card"><h3>Your progress: '+done+' of '+tot+' exercises</h3><div class="scroll"><table><thead><tr><th>Type</th><th>Exercise</th><th>Best score</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>'}
+function typeView(){var t=type();if(cur>=t.ex.length)cur=0;
+ return '<section class="card"><h2>'+esc(t.name)+'</h2><p>'+tx(t.what,t.whatAr)+'</p><div class="guide"><h3>Tips</h3>'+li(t.tips)+'</div><div class="cue"><h3>Common mistakes of Arab students</h3>'+li(t.mistakes)+'</div></section><section class="card" id="exbox"></section>'}
+function openEx(){var t=type(),e=t.ex[cur];review=false;mode=e.only||(get('mode')==='exam'?'exam':'practice');
+ $('#exbox').innerHTML='<div class="chips exs">'+(t.ex.some(function(x){return x.only!=='exam'})?'<span>Practice</span>':'')+t.ex.map(function(x,i,all){var ne=all.filter(function(y){return y.only==='exam'}).length,en='Exam'+(ne>1?' '+all.slice(0,i+1).filter(function(y){return y.only==='exam'}).length:'');return '<button class="chip" type="button" aria-label="'+(x.only==='exam'?en:'Practice '+(i+1))+'" data-act="ex" data-v="'+i+'" aria-pressed="'+(i===cur)+'">'+(x.only==='exam'?en:i+1)+'</button>'}).join('')+'</div><h3>'+esc(e.title)+'</h3><span class="tag">'+(e.src==='idp'?'Official IDP recording':'YouTube: '+esc(CH[e.yt]||'British Council'))+' · '+mmss(e.s!==undefined?e.e-e.s:e.dur)+'</span>'+(e.note?'<p class="lockmsg">'+esc(e.note)+'</p>':'')+
+ (e.only?'':'<div class="modes" role="group" aria-label="Mode"><button type="button" data-act="mode" data-v="practice" aria-pressed="'+(mode==='practice')+'">Practice</button><button type="button" data-act="mode" data-v="exam" aria-pressed="'+(mode==='exam')+'">Exam</button></div>')+(e.src==='yt'?ccNote(e):'')+(e.src==='yt'?'<div class="ytcard"><div id="yt" class="ytbox"><p class="lockmsg">Loading the video…</p></div></div>':'')+
+ '<div class="player" id="player"><div class="prow"><button class="play" id="pbtn" type="button" data-act="play"></button><div class="ptxt" id="ptxt" role="status"></div><button class="btn sm" id="eskip" type="button" data-act="eskip" hidden></button><button class="btn sm" id="estop" type="button" data-act="estop" hidden>Stop exam</button></div><input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Move in the recording"><div class="bar" id="pbar"><i></i></div><div class="row" id="pctl" style="margin-bottom:0"><button class="btn sm" type="button" data-act="back">Back 5 s</button><button class="btn sm" type="button" data-act="again">From the start</button><button class="btn sm" id="rate" type="button" data-act="rate" aria-pressed="false">Slower</button></div></div>'+
+ '<div class="err" id="aerr" hidden></div><div id="score" aria-live="polite"></div><div id="qs"></div><div class="row"><button class="btn teal" id="chk" type="button" data-act="check">Check answers</button><button class="btn" type="button" data-act="retry">Clear and try again</button></div><div id="after"></div>';
+ load(e);questions(e);paint();var s=gj('ans_'+e.id);if(s.c)mark(false);else if(mode==='exam')$('#chk').hidden=true}
+var CH={v3axTdVoYkY:'E2 IELTS',k40VzS6p83s:'E2 IELTS',VUtUOTrJ2Kk:'E2 IELTS'};
+function ccNote(e){return '<div class="flag"><b>Turn OFF the subtitles (CC).</b> '+tx('They show the answers. The video may also show other questions: answer only the questions on this page.','أوقف الترجمة المكتوبة (CC) في الفيديو لأنها تُظهر الإجابات. قد تظهر في الفيديو أسئلة أخرى، فأجب عن أسئلة هذه الصفحة فقط.')+'</div>'}
+function questions(e){var s=gj('ans_'+e.id).v||{},h='<p><b>'+esc(e.instr)+'</b></p>',n=0;
+ var gp=function(i){return '<span class="cg" data-i="'+i+'"><span class="num">'+(i+1)+'</span><input class="gap" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-i="'+i+'" value="'+esc(s[i]||'')+'" aria-label="Answer '+(i+1)+': '+esc(e.q[i].t)+'"></span>'};
+ if(e.table&&e.table.p)h+='<div class="sheet">'+(e.head?'<h4>'+esc(e.head)+'</h4>':'')+'<p class="sumtx">'+esc(e.table.p).replace(/\{(\d+)\}/g,function(m,i){return gp(+i)})+'</p></div><div class="fbl">'+e.q.map(function(q,i){return '<div class="fb" id="fb'+i+'"></div>'}).join('')+'</div>';
+ else if(e.table)h+='<div class="scroll"><table class="gt"><thead><tr>'+e.table.h.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr></thead><tbody>'+e.table.r.map(function(r){return '<tr>'+r.map(function(c,k){return '<td data-h="'+esc(e.table.h[k])+'">'+esc(c).replace(/\{(\d+)\}/g,function(m,i){return gp(+i)})+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div><div class="fbl">'+e.q.map(function(q,i){return '<div class="fb" id="fb'+i+'"></div>'}).join('')+'</div>';
+ else if(e.kind==='gap')h+='<div class="sheet'+(e.flow?' flow':'')+'">'+(e.head?'<h4>'+esc(e.head)+'</h4>':'')+e.q.map(function(q,i){var p=q.t.split('___');return '<div class="line" data-i="'+i+'"><label class="t"><span class="num">'+(i+1)+'</span>'+esc(p[0])+'<input class="gap" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-i="'+i+'" value="'+esc(s[i]||'')+'" aria-label="Answer '+(i+1)+'">'+esc(p[1]||'')+'</label><div class="fb"></div></div>'}).join('')+'</div>';
+ else if(e.kind==='match'||e.kind==='map')h+=(e.svg||'')+(e.boxes||e.kind==='map'?'':boxH(e.box))+'<div class="sheet">'+e.q.map(function(q,i){var bx=boxOf(e,i);return (e.boxes&&e.boxes[i]?(i?'</div><div class="sheet">':'')+'<h4>'+esc(e.heads[i])+'</h4><div class="inbox">'+boxH(bx)+'</div>':'')+'<div class="line" data-i="'+i+'"><div class="mrow"><span><span class="num">'+(i+1)+'</span>'+esc(q.t)+'</span><select data-i="'+i+'" aria-label="'+esc(q.t)+'"><option value="">…</option>'+bx.map(function(b,k){return '<option value="'+k+'"'+(String(k)===String(s[i])?' selected':'')+'>'+L[k]+'</option>'}).join('')+'</select></div><div class="fb"></div></div>'}).join('')+'</div>';
+ else h+=e.q.map(function(q,i){var two=e.kind==='two',lab=two?(2*i+1)+'–'+(2*i+2):(i+1),v=s[i];return '<div class="q line2" data-i="'+i+'"><p><span class="num" style="padding:0 6px">'+lab+'</span><b>'+esc(q.t)+'</b></p><div class="opts">'+q.o.map(function(o,k){var on=two?(v||[]).indexOf(k)>-1:v===k;return '<button class="opt'+(on?' sel':'')+'" type="button" data-act="opt" data-k="'+k+'" aria-pressed="'+on+'"><b class="l">'+L[k]+'</b> '+esc(o)+'</button>'}).join('')+'</div><div class="fb"></div></div>'}).join('');
+ $('#qs').innerHTML=h}
+function boxH(b){return '<div class="box">'+b.map(function(x,i){return '<p><b>'+L[i]+'</b> &nbsp;'+esc(x)+'</p>'}).join('')+'</div>'}
+function boxOf(e,i){if(e.kind==='map'){var m=[];while(m.length<e.letters)m.push('');return m}if(!e.boxes)return e.box;while(!e.boxes[i])i--;return e.boxes[i]}
+function save(i,v){var k='ans_'+ex().id,s=gj(k);s.v=s.v||{};s.v[i]=v;s.c=0;set(k,JSON.stringify(s))}
+function check(){var e=ex(),k='ans_'+e.id,s=gj(k);s.c=1;s.v=s.v||{};set(k,JSON.stringify(s));mark(true)}
+function mark(fresh){var e=ex(),v=gj('ans_'+e.id).v||{},ok=0,tot=0,empty=0;
+ e.q.forEach(function(q,i){var row=$('#qs [data-i="'+i+'"]'),fb=$('#fb'+i)||$('.fb',row),good,h='';
+  if(e.kind==='gap'){tot++;good=gapOk(v[i]||'',q);var inp=$('input',row);inp.className='gap '+(good?'right':'wrong');inp.disabled=true;if(!v[i])empty++;h=good?'<span class="ok"><b>Correct</b></span>':'<span class="no"><b>'+(v[i]?'Not correct':'No answer')+'</b></span>'+(gapHint(v[i]||'',q,e.limit)?' '+gapHint(v[i],q,e.limit):'')+' Answer: <b class="a">'+esc(q.a[0])+'</b>'}
+  else if(e.kind==='match'||e.kind==='map'){tot++;good=v[i]!==undefined&&v[i]!==''&&+v[i]===q.a;var se=$('select',row);se.className=good?'right':'wrong';se.disabled=true;if(v[i]===undefined||v[i]==='')empty++;h=good?'<span class="ok"><b>Correct</b></span>':'<span class="no"><b>'+(v[i]?'Not correct':'No answer')+'</b></span> Answer: <b class="a">'+L[q.a]+' '+esc(boxOf(e,i)[q.a])+'</b>'}
+  else{var two=e.kind==='two',a=two?q.a:[q.a],mine=two?(v[i]||[]):(v[i]===undefined?[]:[v[i]]);tot+=a.length;var hit=mine.filter(function(m){return a.indexOf(m)>-1}).length;good=hit===a.length;ok+=good?0:hit;if(!mine.length)empty++;row.querySelectorAll('.opt').forEach(function(b,k){b.disabled=true;b.classList.remove('sel');if(a.indexOf(k)>-1)b.classList.add(mine.indexOf(k)>-1?'right':'miss');else if(mine.indexOf(k)>-1)b.classList.add('wrong')});
+   h=(good?'<span class="ok"><b>Correct</b></span>':'<span class="no"><b>'+(!mine.length?'No answer':two?hit+' of 2 correct':'Not correct')+'</b></span> Answer: <b class="a">'+a.map(function(k){return L[k]}).join(' and ')+'</b>');if(good&&two)ok+=2;if(good&&two)good=2}
+  if(good===true)ok++;
+  row.classList.remove('r','w');row.classList.add(good?'r':'w');
+  fb.innerHTML=(e.table?'<span class="num">'+(i+1)+'</span>':'')+h+'<br>'+tx('You hear: “'+q.ev+'”',q.ar)});
+ $('#score').innerHTML='<div class="score">Your score: '+ok+' / '+tot+(empty?'. You left '+empty+' empty.':'')+'</div>';
+ $('#chk').disabled=true;$('#chk').hidden=true;
+ $('#after').innerHTML=e.src==='yt'?((e.only==='exam'&&YTok?'<button class="btn" type="button" data-act="review">Listen again and check</button>':'')+'<p class="src">The recording belongs to its YouTube channel. The questions were written for this page. Now you can listen again with subtitles on. <a href="'+ytLink(e)+'" target="_blank" rel="noopener">Watch on YouTube</a></p>'):'<p class="src">The recording belongs to IDP IELTS. These questions were written for this page. <a href="'+e.paper+'" target="_blank" rel="noopener">Official task and transcript (PDF)</a></p>';
+ if(fresh){var b=gj('best_'+e.id);if(!b.n||ok>b.s)set('best_'+e.id,JSON.stringify({s:ok,n:tot,x:mode==='exam'&&st.phase==='done'?1:0}));if(mode==='exam'&&st.phase!=='idle')A.pause();$('#score').scrollIntoView({block:'center'})}
+ if(!saveOk)$('#score').insertAdjacentHTML('beforeend','<p class="lockmsg">Your answers cannot be saved here. Open the file in Chrome to save them.</p>')}
+function clearEx(){set('ans_'+ex().id,'{}');openEx()}
+
+/* ---------- drill ---------- */
+var D={kind:'letters',list:[],i:0,ok:0,used:0,slow:false,mode:'practice'};
+var DK=[['letters','Letters'],['names','Names'],['phones','Phone numbers'],['numbers','13 or 30?'],['dates','Dates']];
+var NM=['Bishop','Harvey','Jennings','Piper','Whitaker','Vaughan','Gibson','Pearce','Elliott','Fletcher','Quigley','Hughes','Barrett','Yates','Jacobs','Griffiths','Bevan','Webb','Phillips','Keane'];
+var MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function rnd(n){return Math.floor(Math.random()*n)}
+function pick(a){return a[rnd(a.length)]}
+var DG=['oh','one','two','three','four','five','six','seven','eight','nine'];
+function digits(s){var o=[],i=0;while(i<s.length){if(s[i]===s[i+1]&&s[i]!==s[i+2]){o.push('double '+DG[+s[i]]);i+=2}else{o.push(DG[+s[i]]);i++}}return o}
+function spell(s){var o=[],i=0;s=s.toUpperCase();while(i<s.length){if(s[i]===s[i+1]){o.push('double '+s[i]);i+=2}else{o.push(s[i]);i++}}return o}
+function ord(n){return n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th')}
+function make(k){var i,s;
+ if(k==='letters'){var g=['AEI','GJ','PB','VF','EIY','AEH','UWY','CSZ','MN','KQ'];s='';for(i=0;i<5;i++)s+=pick(pick(g).split(''));return{say:s.split(''),ans:[s],show:s,ask:'Type the 5 letters'}}
+ if(k==='names'){s=pick(NM);return{pre:s+'.',say:spell(s),ans:[s],show:s,ask:'Type the surname'}}
+ if(k==='phones'){s='07700900'+rnd(10)+rnd(10)+rnd(10);return{say:digits(s),ans:[s],show:s.replace(/(\d{5})(\d{3})(\d{3})/,'$1 $2 $3'),ask:'Type the phone number'}}
+ if(k==='numbers'){var t=3+rnd(7),n=rnd(2)?10+t:t*10,f=pick(['That is ? pounds.','It is number ?.','There are ? people.','It takes ? minutes.']);return{whole:f.replace('?',n),ans:[String(n)],show:String(n),ask:'Type the number'}}
+ var d=pick([3,12,13,15,20,21,22,30,2,5,18,31]),m=rnd(12);if(m===1&&d>28)d=20;if(d===31&&[3,5,8,10].indexOf(m)>-1)d=30;var M=MO[m];
+ return{whole:'The '+ord(d)+' of '+M+'.',ans:[d+' '+M,ord(d)+' '+M,M+' '+d,M+' '+ord(d),ord(d)+' of '+M,d+' of '+M,'the '+ord(d)+' of '+M,d+'/'+(m+1),('0'+d).slice(-2)+'/'+('0'+(m+1)).slice(-2)],show:d+' '+M,ask:'Type the date, for example 13 June'}}
+function voice(){var v=window.speechSynthesis?speechSynthesis.getVoices():[],e=v.filter(function(x){return /^en/i.test(x.lang)});return e.filter(function(x){return /en[-_]GB/i.test(x.lang)&&x.localService})[0]||e.filter(function(x){return /en[-_]GB/i.test(x.lang)})[0]||e.filter(function(x){return /en[-_](US|AU)/i.test(x.lang)})[0]||e[0]}
+function speak(q){if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){derr();return}speechSynthesis.cancel();var parts=[];if(q.whole)parts=[q.whole];else{if(q.pre)parts.push(q.pre);if(D.kind==='phones'){var g=q.say;for(var i=0;i<g.length;i+=3)parts.push(g.slice(i,i+3).join(', '))}else parts=parts.concat(q.say.map(function(x){return x.length===1?x+'.':x+'.'}))}
+ var v=voice(),started=false,ut=D.ut=[];parts.forEach(function(p){var u=new SpeechSynthesisUtterance(p);u.lang=v?v.lang:'en-GB';if(v)u.voice=v;u.rate=D.slow?.6:.85;u.onstart=function(){started=true;var b=$('#derr');if(b)b.hidden=true};u.onerror=function(e){if(e.error!=='interrupted'&&e.error!=='canceled')derr()};ut.push(u)});
+ ut.forEach(function(u){speechSynthesis.speak(u)});clearTimeout(D.to);D.to=setTimeout(function(){if(!started&&view==='drill')derr()},3500)}
+function derr(){var b=$('#derr');if(b){b.hidden=false;if(D.mode==='exam')D.used=0;dpaint()}}
+function drill(){return '<section class="card"><h2>Spelling and numbers drill</h2><p>'+tx('Listen, type what you hear and press Check. Each round has 5 items, and the items change every time.','استمع واكتب ما تسمعه ثم اضغط Check. في كل جولة 5 أسئلة، وتتغير الأسئلة في كل مرة.')+'</p><div class="guide"><h3>Tips</h3>'+li(S1.drill.tips)+'</div></section><section class="card"><div class="chips" id="dk"></div><div class="modes" role="group" aria-label="Mode"><button type="button" data-act="dmode" data-v="practice">Practice</button><button type="button" data-act="dmode" data-v="exam">Exam</button></div><div class="err" id="derr" hidden>'+tx('Your browser has no English voice here. Open this page in Chrome.','لا يوجد صوت إنجليزي في هذا المتصفح. افتح الملف في متصفح Chrome.')+'</div><div id="dbox"></div></section>'}
+function drillInit(){D.list=[];for(var i=0;i<5;i++){var q,n=0;do{q=make(D.kind)}while(D.list.some(function(x){return x.show===q.show})&&++n<30);D.list.push(q)}D.i=0;D.ok=0;D.used=0;D.done=false;dpaint()}
+function dpaint(){var box=$('#dbox');if(!box)return;$('#dk').innerHTML=DK.map(function(k){return '<button class="chip" type="button" data-act="dk" data-v="'+k[0]+'" aria-pressed="'+(k[0]===D.kind)+'">'+k[1]+'</button>'}).join('');
+ document.querySelectorAll('[data-act=dmode]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===D.mode)});
+ if(D.i>=5){box.innerHTML='<div class="score">Round finished: '+D.ok+' / 5</div><button class="btn teal" type="button" data-act="dnew">New round</button>';return}
+ var q=D.list[D.i],lock=D.mode==='exam'&&D.used>0,old=$('#din')?$('#din').value:'';
+ box.innerHTML='<p><span class="num">'+(D.i+1)+'</span><b>'+q.ask+'</b> <span class="lockmsg">('+(D.i+1)+' of 5)</span></p><div class="player"><div class="prow"><button class="play" type="button" data-act="dplay" aria-label="Play" '+(lock?'disabled':'')+'>'+P+'</button><div class="ptxt">'+(D.mode==='exam'?(lock?'Played once':'Tap to listen<small>You hear it once only</small>'):'Tap to listen<small>As many times as you like</small>')+'</div>'+(D.mode==='practice'?'<button class="btn sm" type="button" data-act="dslow" aria-pressed="'+D.slow+'">Slower</button>':'')+'</div></div><input id="din" class="big" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"><div class="row"><button class="btn teal" type="button" data-act="dcheck">Check</button></div><div class="fb" id="dfb" aria-live="polite"></div>';$('#din').value=old}
+function dcheck(){var q=D.list[D.i],inp=$('#din');if(D.done){D.i++;D.used=0;D.done=false;inp.value='';dpaint();return}
+ if(!inp.value.trim()){$('#dfb').textContent='Type your answer first.';return}
+ var f=function(s){return D.kind==='letters'||D.kind==='phones'?s.toLowerCase().replace(/[^a-z0-9]/g,''):norm(s)},v=norm(inp.value),g=q.ans.some(function(a){return f(a)===f(D.kind==='letters'||D.kind==='phones'?v:inp.value)});if(g)D.ok++;D.done=true;inp.disabled=true;inp.className='big '+(g?'right':'wrong');$('#dfb').innerHTML=g?'<span class="ok"><b>Correct</b></span>':'<span class="no"><b>Not correct.</b></span> Answer: <b class="a big">'+esc(q.show)+'</b>';document.querySelector('[data-act=dcheck]').textContent=D.i<4?'Next':'See my score';if(D.mode==='exam')speechSynthesis&&speechSynthesis.cancel()}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(ev){var b=ev.target.closest('[data-act]');if(!b)return;var a=b.dataset.act,v=b.dataset.v;
+ if(b.closest('label')&&a==='ar')ev.preventDefault();
+ if(a==='ar'){var s=b.parentNode.nextElementSibling;s.hidden=!s.hidden;b.setAttribute('aria-expanded',!s.hidden)}
+ else if(a==='sec'){sec=+v;view='start';cur=0;render(true)}
+ else if(a==='go'){view=v;cur=0;render(true)}
+ else if(a==='ex'){cur=+v;openEx()}
+ else if(a==='mode'){set('mode',v);stopAll();if(v==='exam'&&gj('ans_'+ex().id).c)set('ans_'+ex().id,'{}');openEx()}
+ else if(a==='play'){if(mode==='practice'||review){if(A.paused){var p=A.play();if(p&&p.catch)p.catch(function(e){if(e.name!=='AbortError')fail()})}else A.pause()}
+  else if(st.held){st.held=false;A.play()}
+  else if(st.phase==='tap')begin();
+  else if(st.phase==='idle'){set('ans_'+ex().id,'{}');questions(ex());$('#score').innerHTML='';$('#after').innerHTML='';$('#chk').hidden=false;$('#chk').disabled=true;st.phase='read';unlock();count(30,begin)}}
+ else if(a==='back'){A.currentTime=Math.max(0,A.currentTime-5)}
+ else if(a==='again'){A.currentTime=0;var pp=A.play();pp&&pp.catch&&pp.catch(function(e){if(e.name!=='AbortError')fail()})}
+ else if(a==='rate'){A.playbackRate=A.playbackRate<1?1:.8;paint()}
+ else if(a==='eskip'){if(st.phase==='read')begin();else finish()}
+ else if(a==='estop'){openEx()}
+ else if(a==='review'){review=true;b.hidden=true;stopAll();var ye=ex();A=new YP(ye,false,$('#yt'));paint();$('.ytcard').scrollIntoView({block:'center'})}
+ else if(a==='check'){check()}
+ else if(a==='retry'){clearEx()}
+ else if(a==='opt'){var e=ex(),row=b.closest('[data-i]'),i=+row.dataset.i,k=+b.dataset.k,cv=(gj('ans_'+e.id).v||{})[i];
+  if(e.kind==='two'){cv=cv||[];var at=cv.indexOf(k);if(at>-1)cv.splice(at,1);else{if(cv.length===2)cv.shift();cv.push(k)}}else cv=k;save(i,cv);
+  row.querySelectorAll('.opt').forEach(function(o,j){var on=e.kind==='two'?cv.indexOf(j)>-1:cv===j;o.classList.toggle('sel',on);o.setAttribute('aria-pressed',on)})}
+ else if(a==='dk'){D.kind=v;if($('#din'))$('#din').value='';drillInit()}
+ else if(a==='dmode'){D.mode=v;if($('#din'))$('#din').value='';drillInit()}
+ else if(a==='dnew')drillInit();
+ else if(a==='dslow'){D.slow=!D.slow;b.setAttribute('aria-pressed',D.slow)}
+ else if(a==='dplay'){if(D.mode==='exam'){if(D.used)return;D.used=1;speak(D.list[D.i]);dpaint()}else speak(D.list[D.i])}
+ else if(a==='dcheck')dcheck()});
+document.addEventListener('input',function(ev){var t=ev.target;if(t.id==='seek'){if(isFinite(A.duration))A.currentTime=t.value/1000*A.duration}else if(t.classList.contains('gap'))save(+t.dataset.i,t.value)});
+document.addEventListener('change',function(ev){if(ev.target.tagName==='SELECT')save(+ev.target.dataset.i,ev.target.value)});
+document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.id==='din'){ev.preventDefault();dcheck()}else if(ev.key==='Enter'&&ev.target.classList.contains('gap')){ev.preventDefault();var l=[].slice.call(document.querySelectorAll('input.gap')),n=l[l.indexOf(ev.target)+1];if(n)n.focus();else ev.target.blur()}});
+if(window.speechSynthesis)speechSynthesis.getVoices();
+window.LT={get A(){return A},YP:YP,norm:norm,ok:gapOk,make:make,D:D,state:function(){return st}};
+render(false);
+})();
+</script></body></html>
