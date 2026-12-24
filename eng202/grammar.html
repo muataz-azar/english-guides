@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Eng 202 · Grammar</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#1e2433; --muted:#5f6b7d; --line:#e3e7ef;
+  --soft:#f7f8fc; --ok:#16a34a; --okbg:#dcfce7; --bad:#dc2626; --badbg:#fee2e2;
+  --tip:#b45309; --tipbg:#fff8e6; --mis:#be123c; --misbg:#fff1f3;
+  --cs:#2563eb; --cv:#dc2626; --co:#059669; --cx:#d97706; --ck:#7c3aed;
+  --shadow:0 6px 22px rgba(30,36,51,.08);
+  --navH:96px;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1320; --card:#161d2e; --ink:#e7ebf3; --muted:#9aa6ba; --line:#2a3550;
+    --soft:#1b2337; --okbg:#123524; --badbg:#3b1518; --tipbg:#2c2410; --misbg:#33141c;
+    --tip:#fbbf24; --mis:#fb7185; --cs:#60a5fa; --cv:#f87171; --co:#34d399; --cx:#fbbf24; --ck:#a78bfa;
+    --shadow:0 6px 22px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Noto Sans Arabic","Segoe UI Arabic",Tahoma,sans-serif;
+  padding:0 var(--sar) calc(var(--sab) + 64px) var(--sal)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 14px}
+b,strong{font-weight:700}
+[hidden]{display:none!important}
+
+/* ---------- teacher toolbar ---------- */
+#toolbar{position:relative;z-index:30;background:#111827;color:#f9fafb;font-size:14px;
+  padding:calc(8px + var(--sat)) 14px 8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#toolbar .tb-title{font-weight:700;letter-spacing:.02em;margin-right:auto}
+#toolbar label{display:flex;gap:6px;align-items:center;cursor:pointer}
+#toolbar button{font:inherit;border:0;border-radius:999px;padding:6px 14px;cursor:pointer;background:#f59e0b;color:#111827;font-weight:700}
+#toolbar button.sec{background:#374151;color:#f9fafb}
+#toolbar .tb-note{font-size:12px;opacity:.75;width:100%}
+
+/* ---------- first page header ---------- */
+.school{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  padding:14px 0 6px;border-bottom:2px solid var(--line)}
+.school .sname{font-weight:800;font-size:1.05rem}
+.school .dept{color:var(--muted);font-size:.92rem}
+.fill{display:flex;gap:18px;flex-wrap:wrap;font-size:.95rem}
+.fill label{white-space:nowrap;display:flex;align-items:flex-end;gap:4px}
+.fillin{font:inherit;font-weight:600;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--muted);border-radius:0;
+  padding:0 4px 1px;width:100px;outline:none}
+.fillin.name{width:300px}
+.fillin:focus{border-bottom-color:var(--cs);background:color-mix(in srgb,var(--cs) 6%,transparent)}
+.fill i{display:inline-block;border-bottom:1.5px solid var(--muted);width:130px;height:1em;vertical-align:-2px;margin-left:4px}
+.fill i.short{width:70px}
+.hero{position:relative;overflow:hidden;margin:14px 0 12px;border-radius:22px;padding:22px 24px;color:#fff;
+  background:linear-gradient(120deg,#4f46e5 0%,#059669 38%,#ea580c 70%,#9333ea 100%);box-shadow:var(--shadow)}
+.hero h1{margin:0;font-size:clamp(1.6rem,4.4vw,2.6rem);line-height:1.1;letter-spacing:-.01em}
+.hero h1 .nut{display:inline-block;animation:wob 3.2s ease-in-out infinite}
+.hero p{margin:.45rem 0 0;font-weight:600;opacity:.95}
+.hero .bubbles span{position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+@keyframes wob{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg) translateY(-2px)}}
+
+/* ---------- sticky nav (tabs + score) ---------- */
+#stickyNav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:calc(6px + var(--sat)) 0 6px;border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tab{--u:#4f46e5;font:inherit;cursor:pointer;border:2px solid color-mix(in srgb,var(--u) 35%,var(--line));
+  background:var(--card);color:var(--ink);border-radius:14px;padding:6px 6px;display:flex;flex-direction:column;align-items:center;line-height:1.15;transition:.2s}
+.tab b{font-size:.95rem;color:var(--u)}
+.tab small{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tab.active{background:var(--u);border-color:var(--u);transform:translateY(-1px);box-shadow:0 4px 14px color-mix(in srgb,var(--u) 40%,transparent)}
+.tab.active b,.tab.active small{color:#fff}
+.tab.done small::after{content:" ✓"}
+.scorebar{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:.88rem}
+.scorebar .lbl{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.prog{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4f46e5,#059669,#ea580c,#9333ea);transition:width .5s}
+#mute{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:3px 10px;cursor:pointer}
+
+/* ---------- units & cards ---------- */
+.unit{--u:#4f46e5;scroll-margin-top:calc(var(--navH) + 8px)}
+.unit[data-u="5"]{--u:#4f46e5}.unit[data-u="6"]{--u:#059669}.unit[data-u="7"]{--u:#ea580c}.unit[data-u="8"]{--u:#9333ea}
+.tab[data-u="5"]{--u:#4f46e5}.tab[data-u="6"]{--u:#059669}.tab[data-u="7"]{--u:#ea580c}.tab[data-u="8"]{--u:#9333ea}
+.unit{--ul:color-mix(in srgb,var(--u) 9%,var(--card));--um:color-mix(in srgb,var(--u) 22%,var(--card))}
+.banner{margin:18px 0 10px;border-radius:18px;padding:12px 18px;color:#fff;display:flex;align-items:center;gap:14px;
+  background:linear-gradient(110deg,var(--u),color-mix(in srgb,var(--u) 55%,#111827));box-shadow:var(--shadow)}
+.banner .num{font-size:2rem;font-weight:900;line-height:1;opacity:.95}
+.banner h2{margin:0;font-size:1.25rem;line-height:1.15}
+.banner p{margin:0;font-size:.86rem;opacity:.9}
+.banner .ico{margin-left:auto;font-size:1.8rem}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line);
+  border-top:5px solid var(--u);padding:16px 18px;margin:0 0 16px;scroll-margin-top:calc(var(--navH) + 8px)}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  background:var(--ul);color:var(--u);border:1px solid var(--um);border-radius:99px;padding:2px 10px}
+.tag.focus{background:#fde68a;color:#7c2d12;border-color:#f59e0b}
+.card h3{margin:.3rem 0 .2rem;font-size:1.38rem;line-height:1.2}
+.obj{margin:0 0 .6rem;color:var(--ink);font-weight:600;background:var(--soft);border-radius:10px;padding:5px 10px;display:inline-block}
+.rule{background:var(--ul);border:1px solid var(--um);border-left:5px solid var(--u);border-radius:14px;padding:10px 14px;margin:0 0 10px}
+.rule h4,.vis h4{margin:0 0 .35rem;font-size:.95rem;color:var(--u);text-transform:uppercase;letter-spacing:.05em}
+.rule ul{margin:.2rem 0;padding-left:1.15rem}
+.rule li{margin:.12rem 0}
+.rule p{margin:.25rem 0}
+.formula{display:inline-block;font-weight:800;background:var(--card);border:1.5px dashed var(--u);border-radius:10px;padding:2px 10px}
+.ex{font-style:italic}
+.vis{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px;background:var(--card)}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vgrid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:.2rem 0}
+.c{display:inline-block;border-radius:8px;padding:2px 8px;font-weight:700;border:1.5px solid;line-height:1.35;background:var(--card)}
+.c small{display:block;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;opacity:.85}
+.c-s{color:var(--cs);border-color:var(--cs);background:color-mix(in srgb,var(--cs) 9%,var(--card))}
+.c-v{color:var(--cv);border-color:var(--cv);background:color-mix(in srgb,var(--cv) 9%,var(--card))}
+.c-o{color:var(--co);border-color:var(--co);background:color-mix(in srgb,var(--co) 9%,var(--card))}
+.c-x{color:var(--cx);border-color:var(--cx);background:color-mix(in srgb,var(--cx) 10%,var(--card))}
+.c-k{color:var(--ck);border-color:var(--ck);background:color-mix(in srgb,var(--ck) 10%,var(--card))}
+.c-g{color:var(--muted);border-color:var(--line)}
+.arrow{font-weight:900;color:var(--muted);padding:0 2px}
+.note{margin:.35rem 0 0;font-size:.86rem;color:var(--muted)}
+.note b{color:var(--ink)}
+.lbl-s{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:.25rem 0 .1rem}
+
+/* comparison panels */
+.panel{border-radius:12px;padding:8px 10px;border:1.5px solid var(--line);background:var(--soft)}
+.panel h5{margin:0 0 .25rem;font-size:.9rem}
+.panel p{margin:.15rem 0}
+.panel.a{border-color:var(--cs);background:color-mix(in srgb,var(--cs) 7%,var(--card))}
+.panel.b{border-color:var(--cv);background:color-mix(in srgb,var(--cv) 7%,var(--card))}
+.panel.c3{border-color:var(--co);background:color-mix(in srgb,var(--co) 7%,var(--card))}
+.panel.d{border-color:var(--ck);background:color-mix(in srgb,var(--ck) 7%,var(--card))}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+.vs .mid{align-self:center;font-weight:900;color:var(--u);font-size:1.1rem}
+
+/* tables */
+table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:.92rem;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.t th{background:var(--u);color:#fff;text-align:left;padding:5px 8px;font-size:.82rem}
+.t td{padding:4px 8px;border-top:1px solid var(--line);vertical-align:top}
+.t tr:nth-child(even) td{background:var(--soft)}
+.t td b.hl{color:var(--cv)}
+.pun .c{white-space:nowrap}
+.cm{font-style:normal;font-weight:900;color:var(--cv);font-size:1.35em;line-height:.6;padding:0 1px}
+
+/* timeline */
+.tl{position:relative;padding:6px 4px 2px}
+.tl-axis{display:flex;align-items:center;gap:6px;font-size:.76rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tl-axis .line{flex:1;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--line),var(--u))}
+.tl-axis .now{color:var(--u);white-space:nowrap}
+.tl-row{display:grid;grid-template-columns:150px 1fr auto;gap:8px;align-items:center;margin-top:6px}
+.tl-row .who{font-size:.78rem;font-weight:800;border-radius:99px;padding:3px 8px;text-align:center}
+.tl-row .bub{border-radius:12px;padding:5px 10px;border:1.5px solid}
+.tl-row.real .who{background:color-mix(in srgb,var(--co) 15%,var(--card));color:var(--co)}
+.tl-row.real .bub{border-color:var(--co)}
+.tl-row.unreal .who{background:color-mix(in srgb,var(--ck) 15%,var(--card));color:var(--ck)}
+.tl-row.unreal .bub{border-color:var(--ck);border-style:dashed}
+.tl-row .lock{font-size:1.2rem}
+
+/* flow */
+.flow{display:grid;gap:6px}
+.fstep{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:5px 10px}
+.fstep .q{font-weight:600}
+.fstep .ans{font-weight:800}
+
+/* tips */
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.tip,.mis{border-radius:14px;padding:9px 12px}
+.tip{background:var(--tipbg);border:1px solid color-mix(in srgb,var(--tip) 40%,transparent)}
+.mis{background:var(--misbg);border:1px solid color-mix(in srgb,var(--mis) 40%,transparent)}
+.tip h5,.mis h5{margin:0 0 .2rem;font-size:.9rem}
+.tip h5{color:var(--tip)}.mis h5{color:var(--mis)}
+.tip p,.mis p{margin:.12rem 0}
+.bad{text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:2px;color:var(--muted)}
+.good{font-weight:700;color:var(--ok)}
+
+/* MCQs */
+.quiz{border:1px solid var(--um);border-radius:16px;padding:10px 12px 2px;margin:0 0 10px;background:var(--ul)}
+.quiz h4{margin:0 0 .5rem;font-size:1rem;color:var(--u);display:flex;align-items:center;gap:8px;border-bottom:1px dashed var(--um);padding-bottom:6px}
+.quiz h4 small{color:var(--muted);font-weight:600}
+.qrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.qitem{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--u);border-radius:12px;padding:9px 11px;position:relative;display:flex;flex-direction:column}
+.qitem .opts{margin-top:auto;padding-top:7px}
+.qitem.solved{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--card))}
+.qtop{display:flex;gap:8px;align-items:flex-start}
+.qn{flex:none;font-weight:900;color:#fff;background:var(--u);border-radius:8px;padding:0 7px;font-size:.82rem;line-height:1.6}
+.qtext{flex:1;font-weight:600;line-height:1.35}
+.hint-btn{flex:none;font:inherit;font-size:.74rem;font-weight:700;border:1px solid var(--um);background:var(--ul);color:var(--u);border-radius:99px;padding:1px 9px;cursor:pointer}
+.hint{margin:.35rem 0 0;padding:5px 10px;border-radius:10px;background:var(--card);border:1px dashed var(--u);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Noto Sans Arabic","Segoe UI Arabic",Tahoma,sans-serif;font-size:.95rem;text-align:right}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+.qrow.one{grid-template-columns:1fr}
+.opt{font:inherit;font-size:.93rem;text-align:left;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:10px;padding:5px 8px;display:flex;gap:6px;align-items:flex-start;transition:background .15s,border-color .15s}
+.opt .L{flex:none;font-weight:800;color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--u)}
+.opt.correct{background:var(--okbg);border-color:var(--ok);color:var(--ink);animation:pop .45s ease}
+.opt.correct .L{color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);animation:shake .4s ease;opacity:.75}
+.opt.wrong .L{color:var(--bad)}
+.opt:disabled{cursor:default}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* more practice */
+.practice{border:1.5px dashed var(--um);border-radius:14px;padding:9px 12px;background:var(--ul)}
+.practice h4{margin:0 0 .4rem;font-size:.95rem;color:var(--u)}
+.ptiles{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.ptile{display:flex;flex-direction:column;align-items:center;gap:5px;max-width:170px}
+.pbtn{display:inline-block;text-decoration:none;font-weight:700;background:var(--u);color:#fff;border-radius:99px;padding:6px 14px;text-align:center;word-break:break-word}
+.pbtn:hover{filter:brightness(1.1)}
+.ptitle{font-weight:700;text-align:center;word-break:break-word}
+.qrimg{width:120px;height:120px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid var(--line);padding:3px}
+.purl{font-size:.72rem;word-break:break-all;color:var(--muted)}
+.print-only{display:none}
+.pedit{font-size:.92rem}
+body.editing .practice{border:2px dashed #2f80ed;background:var(--card)}
+.pedit .cnt span{color:#2f80ed;font-weight:800}
+.pprev{margin:.5rem 0 .3rem;font-size:.8rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px}
+.pnum{color:#2f80ed}
+.pedit .cnt{display:flex;gap:8px;align-items:center;margin-bottom:6px;font-weight:700}
+.pedit input[type=number]{width:64px;font:inherit;padding:1px 6px;border:1px solid var(--muted);border-radius:3px;background:var(--card);color:var(--ink)}
+.pedit input[type=text],.pedit input[type=url]{font:inherit;padding:4px 2px;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);min-width:0}
+.pedit input:focus{outline:none;border-bottom-color:#2f80ed}
+.prow{display:grid;grid-template-columns:22px 1.1fr 1.1fr auto;gap:10px;align-items:center;margin:4px 0;padding:3px 0}
+.prow .qctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.prow img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:4px;border:1px solid var(--line)}
+.prow button,.prow label.file{font:inherit;font-size:.8rem;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:3px 8px;cursor:pointer}
+.prow label.file{border:0;background:none;padding:0;display:flex;gap:6px;align-items:center;font-size:.9rem}
+.prow label.file input{font-size:.8rem;max-width:190px}
+.prow .warn{grid-column:2 / -1;color:var(--bad);font-size:.78rem}
+body:not(.editing) .pedit{display:none}
+body.editing .pview .ph{display:none}
+
+/* footer, watermark, fx */
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:10px 0 20px}
+.printbar{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 14px 0}
+#printBtn{font:inherit;font-weight:800;font-size:1.05rem;border:0;border-radius:99px;padding:11px 26px;cursor:pointer;color:#fff;
+  background:linear-gradient(90deg,#4f46e5,#9333ea);box-shadow:0 6px 18px rgba(79,70,229,.35)}
+#printBtn:hover{filter:brightness(1.08)}
+.printbar span{font-size:.8rem;color:var(--muted)}
+.wm{position:fixed;z-index:40;right:calc(12px + var(--sar));top:58%;pointer-events:none;
+  font-size:.78rem;font-weight:800;letter-spacing:.03em;color:#fff;padding:5px 12px;border-radius:99px;
+  background:linear-gradient(90deg,#4f46e5,#059669,#ea580c,#9333ea,#4f46e5);background-size:300% 100%;
+  box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:.88;animation:wmFloat 4s ease-in-out infinite,wmShine 8s linear infinite}
+@keyframes wmFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes wmShine{to{background-position:300% 0}}
+.burst{position:fixed;z-index:60;pointer-events:none;font-size:22px;animation:fly .9s ease-out forwards}
+@keyframes fly{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.2);opacity:0}}
+.confetti{position:fixed;top:-12px;z-index:59;width:9px;height:14px;pointer-events:none;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot));}}
+#toast{position:fixed;z-index:70;left:50%;bottom:calc(24px + var(--sab));transform:translateX(-50%);max-width:92vw;
+  background:#111827;color:#fff;border-radius:16px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:700;text-align:center}
+#toast button{font:inherit;margin-left:10px;border:0;border-radius:99px;padding:3px 10px;cursor:pointer}
+
+@media (max-width:720px){
+  .fill{width:100%}.fill label{flex:1 1 auto}.fillin{flex:1;min-width:70px}.fillin.name{width:auto;min-width:0}.fill label:first-child{flex-basis:100%}
+  body{font-size:15px}
+  .vgrid,.vgrid3,.tips,.qrow,.vs{grid-template-columns:1fr}
+  .vgrid4{grid-template-columns:1fr 1fr}
+  .vs .mid{justify-self:center}
+  .opts{grid-template-columns:1fr}
+  .tl-row{grid-template-columns:1fr auto}
+  .tl-row .who{grid-column:1 / -1;justify-self:start}
+  .card{padding:13px 12px;border-radius:16px}
+  .tab{padding:5px 2px}.tab b{font-size:.84rem}
+  .wm{top:auto;bottom:calc(10px + var(--sab));right:50%;transform:translateX(50%);animation:wmShine 8s linear infinite}
+  .prow{grid-template-columns:20px 1fr}
+  .prow .qctl{grid-column:2}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ---------- PRINT ---------- */
+@page{size:A4;margin:9mm;
+  @bottom-right{content:"Created by Muataz Azar";font:700 6.5pt system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Noto Sans Arabic","Segoe UI Arabic",Tahoma,sans-serif;color:#6d28d9;vertical-align:middle;padding-bottom:1mm}
+}
+@media print{
+  :root{
+    --bg:#fff; --card:#fff; --ink:#111827; --muted:#4b5563; --line:#d7dce5; --soft:#f6f7fa;
+    --okbg:#fff; --badbg:#fff; --tip:#92400e; --tipbg:#fff8e6; --mis:#9f1239; --misbg:#fff1f3;
+    --cs:#1d4ed8; --cv:#c81e1e; --co:#047857; --cx:#b45309; --ck:#6d28d9; --shadow:none;
+  }
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
+  html,body{background:#fff!important}
+  body{font-size:8.5pt;line-height:1.27;padding:0}
+  .wrap{max-width:none;padding:0}
+  #toolbar,#stickyNav,.hint-btn,.hint,footer,.printbar,.pedit,#toast,.burst,.confetti,.no-print{display:none!important}
+  .school{padding:0 0 3pt;border-bottom-width:1.2pt}
+  .school .sname{font-size:10.5pt}.school .dept{font-size:8.5pt}
+  .fill{font-size:9pt;gap:10pt}.fillin{font-size:9pt;width:70pt;border-bottom-width:1pt;padding:0 2pt;color:#111827;background:none!important}.fillin.name{width:190pt}
+  .hero{margin:5pt 0 5pt;padding:7pt 12pt;border-radius:10pt}
+  .hero h1{font-size:19pt}.hero p{font-size:9pt;margin-top:2pt}
+  .banner{margin:0 0 4pt;padding:4pt 10pt;border-radius:9pt;gap:8pt}
+  .banner .num{font-size:15pt}.banner h2{font-size:11pt}.banner p{font-size:7.8pt}.banner .ico{font-size:14pt}
+  .card{border-radius:10pt;padding:6pt 8pt 5pt;margin:0 0 6pt;border-top-width:3pt;break-inside:auto}
+  .card h3{font-size:12.5pt;margin:1pt 0 1pt}
+  .tag{font-size:6.8pt;padding:0 6pt}
+  .obj{padding:1pt 6pt;margin:0 0 3pt;font-size:8.4pt}
+  .rule{padding:4pt 8pt;margin:0 0 4pt;border-radius:8pt}
+  .rule h4,.vis h4{font-size:7.6pt;margin:0 0 2pt}
+  .rule ul{margin:1pt 0;padding-left:11pt}.rule li{margin:0}
+  .vis{padding:4pt 7pt;margin:0 0 4pt;border-radius:8pt}
+  .vgrid,.vgrid3,.vgrid4{gap:5pt}
+  .c{padding:0 5pt;border-radius:5pt;border-width:1pt}
+  .c small{font-size:5.6pt}
+  .chips{gap:3pt;margin:1pt 0}
+  .panel{padding:3pt 6pt;border-radius:7pt;border-width:1pt}
+  .panel h5{font-size:8.2pt;margin:0 0 1pt}
+  table.t{font-size:7.9pt;border-radius:7pt}table.t th{padding:1.2pt 5pt;font-size:7.3pt}table.t td{padding:.8pt 5pt}
+  .tl-row{grid-template-columns:96pt 1fr auto;margin-top:2pt;gap:5pt}
+  .tl-row .bub{padding:1.5pt 6pt;border-radius:7pt}
+  .tl-row .who{font-size:7pt;padding:1pt 4pt}
+  .fstep{padding:1.5pt 6pt;border-radius:7pt}
+  .flow{gap:2.5pt}
+  .tips{gap:5pt;margin:0 0 4pt}
+  .tip,.mis{padding:3pt 7pt;border-radius:8pt}
+  .tip h5,.mis h5{font-size:8pt;margin:0}
+  .quiz{padding:3pt 5pt 0;border-radius:8pt;margin:0 0 4pt;background:#fff;border-width:.8pt}
+  .quiz h4{font-size:8.6pt;margin:0 0 3pt;padding-bottom:2pt}
+  .qrow{gap:5pt;margin-bottom:4pt}
+  .qitem{padding:3pt 6pt;border-radius:6pt;background:#fff!important;border-color:var(--line)!important;border-left:2.5pt solid var(--u)!important}
+  .qitem .opts{padding-top:2pt}
+  .qn{font-size:7pt;border-radius:4pt;padding:0 4pt}
+  .qtext{font-weight:600}
+  .opts{gap:1.5pt 8pt;margin-top:2pt}
+  .opt{border:0;padding:0 2pt;font-size:8.2pt;background:none!important;color:var(--ink)!important;opacity:1!important;border-radius:0}
+  .opt .L{color:var(--ink)!important}
+  .opt .L::before{content:"";display:inline-block;width:6.5pt;height:6.5pt;border:.8pt solid #6b7280;border-radius:50%;margin-right:2pt;vertical-align:-.5pt}
+  .practice{padding:3pt 7pt;border-radius:8pt;background:#fff;border-width:1pt}
+  .practice h4{font-size:8.2pt;margin:0 0 2pt}
+  .ptiles{gap:6pt}
+  .ptile{max-width:110pt;gap:1pt}
+  .pbtn{display:none}
+  .print-only{display:block}
+  .ptitle{font-size:7.6pt}
+  .qrimg{width:60px;height:60px;padding:0;border:0;border-radius:0}
+  .purl{font-size:6.8pt;color:#374151}
+  /* keep-together rules */
+  .keep,.rule,.vis,.panel,.tips,.tip,.mis,.qitem,.qrow,.practice,table.t,.tl,.flow,.fstep{break-inside:avoid;page-break-inside:avoid}
+  .head,.qstart{break-inside:avoid;page-break-inside:avoid}
+  .tagrow,h3,.obj,.quiz h4,.banner{break-after:avoid;page-break-after:avoid}
+  .wm{display:none!important}
+  .practice.empty,.pprev{display:none!important}
+  body.editing .pview .ph{display:block!important}
+  body.editing .practice{border:1pt dashed var(--um)!important}
+  .note{font-size:7.8pt;margin-top:2pt}
+}
+</style>
+<style id="e3-theme">:root{--e3-c:#a21caf;--e3-c2:#e879f9}
+
+#e3-top{--c:#a21caf;--c2:#e879f9;position:relative;z-index:45;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Noto Sans Arabic","Segoe UI Arabic",Tahoma,sans-serif;line-height:1.3;
+ background:radial-gradient(120% 140% at 100% 0%,var(--c2) 0,transparent 55%),linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c) 70%,#042f2e));
+ padding:calc(10px + env(safe-area-inset-top,0px)) 16px 14px;box-shadow:0 4px 16px rgba(20,24,40,.18);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#e3-top *{box-sizing:border-box;font-family:inherit;letter-spacing:normal}
+#e3-top .e3-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;max-width:1000px;margin:0 auto;font-size:12.5px;font-weight:500;opacity:.95}
+#e3-top .e3-row b{display:block;font-weight:700;font-size:13.5px}
+#e3-top .e3-r{text-align:right}
+#e3-top .e3-bar{display:flex;align-items:center;gap:12px;max-width:1000px;margin:10px auto 0}
+#e3-top .e3-home{flex:none;display:inline-flex;align-items:center;gap:6px;color:var(--c);background:#fff;text-decoration:none;font-weight:700;font-size:14px;
+ border-radius:999px;padding:7px 14px 7px 11px;box-shadow:0 3px 10px rgba(0,0,0,.18);transition:transform .15s}
+#e3-top .e3-home:hover{transform:translateY(-2px)}
+#e3-top .e3-home svg{width:18px;height:18px}
+#e3-top h1.e3-title{margin:0;font-size:clamp(21px,5.4vw,30px);font-weight:800;line-height:1.1;color:#fff;background:none;-webkit-text-fill-color:#fff;
+ text-shadow:0 2px 8px rgba(0,0,0,.18);animation:none;filter:none;letter-spacing:-.01em}
+#e3-top h1.e3-title span{opacity:.8;font-weight:600}
+#e3-foot{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Noto Sans Arabic","Segoe UI Arabic",Tahoma,sans-serif;text-align:center;font-size:13.5px;color:#5b6478;padding:18px 16px calc(84px + env(safe-area-inset-bottom,0px));line-height:1.6}
+#e3-foot b{color:var(--e3-c)}
+:root{--bg:#f4f6fb}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Noto Sans Arabic","Segoe UI Arabic",Tahoma,sans-serif}
+.hint{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Noto Sans Arabic","Segoe UI Arabic",Tahoma,sans-serif}
+#printBtn{background:linear-gradient(90deg,#a21caf,#e879f9);box-shadow:0 6px 18px color-mix(in srgb,#a21caf 35%,transparent)}
+.wm{background:linear-gradient(90deg,#a21caf,#e879f9,#a21caf);background-size:300% 100%}
+@media (prefers-color-scheme: dark){#e3-foot{color:#9aa6ba}}
+@media (max-width:720px){.pun .c{white-space:normal}table.t{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.chips .c{max-width:100%;overflow-wrap:anywhere}}
+</style><style id="ta-style">/* ===== Teacher Assistant (shared, self-contained) ===== */
+#ta-root{--ta-c:var(--e3-c,#0f766e);--ta-c2:var(--e3-c2,#10b981);--ta-ink:#1e2433;--ta-mut:#5b6478;--ta-line:#e3e7ef;--ta-soft:#f4f6fb;
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Noto Sans Arabic","Segoe UI Arabic",Tahoma,sans-serif;color:var(--ta-ink);
+  -webkit-text-size-adjust:100%;text-size-adjust:100%}
+#ta-root *{box-sizing:border-box;font-family:inherit;letter-spacing:normal}
+#ta-fab{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483000;width:52px;height:52px;border-radius:50%;border:0;padding:0;
+  background:linear-gradient(135deg,var(--ta-c),var(--ta-c2));color:#fff;box-shadow:0 6px 18px rgba(20,24,40,.32),inset 0 1px 0 rgba(255,255,255,.35);
+  display:grid;place-items:center;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;transition:transform .15s,box-shadow .15s,opacity .25s}
+#ta-fab:hover{transform:scale(1.07);box-shadow:0 8px 22px rgba(20,24,40,.38)}
+#ta-fab.scrolling{opacity:.35}
+#ta-fab.drag{cursor:grabbing;transform:scale(1.1);transition:none}
+#ta-fab svg{width:28px;height:28px;pointer-events:none}
+#ta-fab .ta-lbl{position:absolute;left:58px;top:50%;transform:translateY(-50%) scale(.9);transform-origin:left center;white-space:nowrap;background:#1e2433;color:#fff;
+  font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+#ta-fab.right .ta-lbl{left:auto;right:58px;transform-origin:right center}
+#ta-fab:hover .ta-lbl,#ta-fab:focus-visible .ta-lbl,#ta-fab.show-lbl .ta-lbl{opacity:1;transform:translateY(-50%) scale(1)}
+#ta-fab:focus-visible{outline:3px solid #f5b800;outline-offset:3px}
+#ta-panel{position:fixed;z-index:2147483001;background:#fff;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(20,24,40,.3);
+  right:0;top:0;bottom:0;width:min(420px,100vw);transform:translateX(105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);visibility:hidden}
+#ta-panel.open{transform:none;visibility:visible}
+@media (max-width:700px){
+  #ta-panel{left:0;right:0;top:auto;bottom:0;width:100%;height:min(78vh,640px);height:min(78dvh,640px);border-radius:20px 20px 0 0;transform:translateY(105%)}
+  #ta-panel.open{transform:none}
+}
+.ta-head{flex:none;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;color:#fff;background:linear-gradient(120deg,var(--ta-c),var(--ta-c2))}
+@media (max-width:700px){.ta-head{border-radius:20px 20px 0 0}.ta-head::before{content:"";position:absolute;left:50%;top:6px;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:rgba(255,255,255,.55)}}
+.ta-head svg{width:26px;height:26px;flex:none}
+.ta-head b{display:block;font-size:17px;line-height:1.2}
+.ta-head small{display:block;font-size:12.5px;opacity:.9}
+.ta-head .ta-tt{flex:1;min-width:0}
+.ta-x{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.ta-x:hover{background:rgba(255,255,255,.35)}
+.ta-search{flex:none;position:relative;padding:12px 14px 8px;border-bottom:1px solid var(--ta-line);background:#fff}
+.ta-inrow{display:flex;gap:8px}
+#ta-q{flex:1;min-width:0;font-size:16px;padding:11px 14px;border:2px solid var(--ta-line);border-radius:14px;outline:none;background:var(--ta-soft);color:var(--ta-ink);unicode-bidi:plaintext}
+#ta-q:focus{border-color:var(--ta-c);background:#fff}
+.ta-go{flex:none;border:0;border-radius:14px;padding:0 16px;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(135deg,var(--ta-c),var(--ta-c2));cursor:pointer}
+.ta-sugg{position:absolute;left:14px;right:14px;top:100%;margin-top:-4px;background:#fff;border:1px solid var(--ta-line);border-radius:12px;box-shadow:0 10px 24px rgba(20,24,40,.16);z-index:3;overflow:hidden;max-height:300px;overflow-y:auto}
+.ta-sugg button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:#fff;text-align:start;padding:9px 12px;font-size:15px;cursor:pointer;color:var(--ta-ink)}
+.ta-sugg button:hover,.ta-sugg button.on{background:var(--ta-soft)}
+.ta-kind{flex:none;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:6px;color:#fff}
+.ta-kind.v{background:#b45309}.ta-kind.g{background:#a21caf}.ta-kind.s{background:#047857}.ta-kind.t{background:#1d4ed8}
+.ta-sugg .ta-sub{color:var(--ta-mut);font-size:13px;margin-inline-start:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.ta-body{flex:1;min-height:0;overflow-y:auto;padding:14px 14px 24px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.ta-hello p{margin:0 0 10px;color:var(--ta-mut)}
+.ta-chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 14px}
+.ta-chip{border:1.5px solid var(--ta-line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;color:var(--ta-ink)}
+.ta-chip:hover{border-color:var(--ta-c);color:var(--ta-c)}
+.ta-h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ta-mut);margin:14px 0 6px}
+.ta-card{border:1px solid var(--ta-line);border-radius:18px;padding:14px 14px 12px;margin-bottom:12px;background:#fff;box-shadow:0 2px 8px rgba(20,24,40,.05);animation:ta-in .25s ease-out}
+@keyframes ta-in{from{opacity:0;transform:translateY(8px)}}
+.ta-card.v{border-top:5px solid #b45309}.ta-card.g{border-top:5px solid #a21caf}.ta-card.s{border-top:5px solid #047857}
+.ta-grp{border-radius:16px;padding:10px 12px;margin-bottom:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--ta-c) 10%,#fff),#fff);border:1px solid var(--ta-line)}
+.ta-grp b{font-size:17px}
+.ta-w{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ta-w h4{margin:0;font-size:24px;line-height:1.15}
+.ta-ipa{font-size:16px;color:var(--ta-mut)}
+.ta-pos{font-size:12px;font-weight:700;color:#92400e;background:#fef3c7;border-radius:6px;padding:2px 8px}
+.ta-icon{width:36px;height:36px;border-radius:50%;border:0;background:var(--ta-soft);display:grid;place-items:center;cursor:pointer;color:var(--ta-c)}
+.ta-icon:hover{background:#e9ecf6}
+.ta-icon svg{width:20px;height:20px}
+.ta-mean{margin:8px 0 4px;font-size:16.5px}
+.ta-ar{direction:rtl;text-align:right;font-size:17.5px;line-height:1.7;background:#fff8e6;border-radius:10px;padding:6px 10px;margin:6px 0;unicode-bidi:isolate}
+.ta-ar.tip{background:#eaf7ef}
+.ta-ex{margin:8px 0 0;padding:0;list-style:none}
+.ta-ex li{position:relative;padding:4px 0 4px 20px;font-size:15.5px;color:#2b3346}
+.ta-ex li::before{content:"";position:absolute;left:4px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--ta-c)}
+.ta-ex b{color:var(--ta-c)}
+.ta-meta{font-size:13.5px;color:var(--ta-mut);margin-top:6px}
+.ta-form{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--ta-soft);border-radius:10px;padding:7px 10px;margin:8px 0;white-space:pre-wrap}
+.ta-steps{margin:8px 0;padding-inline-start:22px}
+.ta-steps li{margin:4px 0;font-size:15.5px}
+.ta-warn{background:#fdeeee;border-inline-start:4px solid #d64545;border-radius:8px;padding:6px 10px;font-size:14.5px;margin:6px 0}
+.ta-mine{font-size:12.5px;color:#8a5b00;background:#fff3c4;border-radius:6px;padding:2px 8px;display:inline-block;margin-top:4px}
+.ta-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ta-btn{border:0;border-radius:999px;padding:8px 14px;font-size:14.5px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--ta-c),var(--ta-c2));text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.ta-btn.ghost{background:#fff;color:var(--ta-c);border:1.5px solid var(--ta-c)}
+.ta-btn.small{padding:6px 11px;font-size:13.5px}
+.ta-quiz{margin-top:10px;background:var(--ta-soft);border-radius:14px;padding:10px 12px}
+.ta-quiz p{margin:0 0 8px;font-weight:600}
+.ta-opts{display:flex;flex-direction:column;gap:7px}
+.ta-opt{text-align:start;border:2px solid var(--ta-line);background:#fff;border-radius:12px;padding:8px 12px;font-size:15px;cursor:pointer;color:var(--ta-ink)}
+.ta-opt:hover{border-color:var(--ta-c)}
+.ta-opt.ok{background:#dcf5e3;border-color:#15803d;font-weight:700}
+.ta-opt.no{background:#fde4da;border-color:#c2410c;text-decoration:line-through}
+.ta-fb{margin-top:8px;font-size:14.5px;border-radius:10px;padding:6px 10px}
+.ta-fb.ok{background:#dcf5e3;color:#0b5a2a}.ta-fb.no{background:#fde4da;color:#8a2a0e}
+.ta-rel{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ta-empty{background:#fff8e6;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+mark.ta-hl{background:#ffe066;color:inherit;border-radius:3px;box-shadow:0 0 0 3px #ffe066;transition:background 1s}
+@media (min-width:1100px){html.ta-open body{padding-right:420px!important;transition:padding .28s}}
+@media print{#ta-root{display:none!important}}
+</style><script type="application/json" id="ta-data">{"course": "Eng 202", "v": [{"w": "clause", "ipa": "/klɔːz/", "senses": [{"pos": "noun", "en": "a group of words with a subject and a verb", "ar": "جملة فرعية / عبارة", "forms": "noun clause; adjective clause", "unit": 5, "lesson": 4, "ex": ["I don’t understand what you’re asking."], "exg": ["clause"], "where": "Grammar guide · Unit 5 · Lesson 4"}], "cam": "https://dictionary.cambridge.org/dictionary/english/clause"}, {"w": "object", "ipa": "/ˈɒbdʒɪkt/", "senses": [{"pos": "noun", "en": "the noun or clause that receives the action of the verb", "ar": "مفعول به", "forms": "noun clause as an object", "unit": 5, "lesson": 4, "ex": ["I stressed that it was risky."], "exg": ["object"], "where": "Grammar guide · Unit 5 · Lesson 4"}], "cam": "https://dictionary.cambridge.org/dictionary/english/object"}, {"w": "essential", "ipa": "/ɪˈsenʃl/", "senses": [{"pos": "adjective", "en": "necessary; needed", "ar": "أساسي / ضروري", "forms": "non-essential information", "unit": 5, "lesson": 8, "ex": ["The extra information is not essential."], "exg": ["essential"], "where": "Grammar guide · Unit 5 · Lesson 8"}], "cam": "https://dictionary.cambridge.org/dictionary/english/essential"}, {"w": "decline", "ipa": "/dɪˈklaɪn/", "senses": [{"pos": "verb", "en": "to become less or lower", "ar": "ينخفض / يتراجع", "forms": "decline in popularity", "unit": 5, "lesson": 8, "ex": ["Design was the only subject to decline in popularity."], "exg": ["decline"], "where": "Grammar guide · Unit 5 · Lesson 8"}], "cam": "https://dictionary.cambridge.org/dictionary/english/decline"}, {"w": "narrate", "ipa": "/nəˈreɪt/", "senses": [{"pos": "verb", "en": "to tell a story", "ar": "يروي / يسرد", "forms": "narrate past events", "unit": 6, "lesson": 4, "ex": ["Use past forms to narrate past events."], "exg": ["narrate"], "where": "Grammar guide · Unit 6 · Lesson 4"}], "cam": "https://dictionary.cambridge.org/dictionary/english/narrate"}, {"w": "interrupt", "ipa": "/ˌɪntəˈrʌpt/", "senses": [{"pos": "verb", "en": "to stop something for a short time", "ar": "يقاطع", "forms": "interrupt a long action", "unit": 6, "lesson": 4, "ex": ["The phone rang and interrupted my dinner."], "exg": ["interrupt"], "where": "Grammar guide · Unit 6 · Lesson 4"}], "cam": "https://dictionary.cambridge.org/dictionary/english/interrupt"}, {"w": "habitat", "ipa": "/ˈhæbɪtæt/", "senses": [{"pos": "noun", "en": "the natural home of a plant or animal", "ar": "الموطن الطبيعي", "forms": "natural habitat", "unit": 6, "lesson": 8, "ex": ["Sartore had taken photos of animals in their natural habitat."], "exg": ["habitat"], "where": "Grammar guide · Unit 6 · Lesson 8"}], "cam": "https://dictionary.cambridge.org/dictionary/english/habitat"}, {"w": "portrait", "ipa": "/ˈpɔːtreɪt/", "senses": [{"pos": "noun", "en": "a picture or photograph of a person", "ar": "صورة شخصية", "forms": "take portraits", "unit": 6, "lesson": 8, "ex": ["He decided to take portraits instead."], "exg": ["portrait"], "where": "Grammar guide · Unit 6 · Lesson 8"}], "cam": "https://dictionary.cambridge.org/dictionary/english/portrait"}, {"w": "reduce", "ipa": "/rɪˈdjuːs/", "senses": [{"pos": "verb", "en": "to make something shorter or smaller", "ar": "يختصر / يقلل", "forms": "reduced adjective clause", "unit": 7, "lesson": 4, "ex": ["We can reduce some adjective clauses."], "exg": ["reduce"], "where": "Grammar guide · Unit 7 · Lesson 4"}], "cam": "https://dictionary.cambridge.org/dictionary/english/reduce"}, {"w": "advertiser", "ipa": "/ˈædvətaɪzə/", "senses": [{"pos": "noun", "en": "a person or company that advertises", "ar": "المعلن", "forms": "advertisers design ads", "unit": 7, "lesson": 4, "ex": ["Advertisers designing ads understand human psychology."], "exg": ["advertiser"], "where": "Grammar guide · Unit 7 · Lesson 4"}], "cam": "https://dictionary.cambridge.org/dictionary/english/advertiser"}, {"w": "habit", "ipa": "/ˈhæbɪt/", "senses": [{"pos": "noun", "en": "something you do regularly", "ar": "عادة", "forms": "past habits", "unit": 7, "lesson": 8, "ex": ["Used to and would describe past habits."], "exg": ["habit"], "where": "Grammar guide · Unit 7 · Lesson 8"}], "cam": "https://dictionary.cambridge.org/dictionary/english/habit"}, {"w": "document", "ipa": "/ˈdɒkjumənt/", "senses": [{"pos": "noun", "en": "an official paper or file", "ar": "وثيقة / مستند", "forms": "write documents by hand", "unit": 7, "lesson": 8, "ex": ["People used to write their documents by hand."], "exg": ["document"], "where": "Grammar guide · Unit 7 · Lesson 8"}], "cam": "https://dictionary.cambridge.org/dictionary/english/document"}, {"w": "modal", "ipa": "/ˈməʊdl/", "senses": [{"pos": "noun", "en": "a verb like can, must or should", "ar": "فعل ناقص", "forms": "passive voice with modals", "unit": 8, "lesson": 4, "ex": ["Use modal + be + past participle."], "exg": ["modal"], "where": "Grammar guide · Unit 8 · Lesson 4"}], "cam": "https://dictionary.cambridge.org/dictionary/english/modal"}, {"w": "obligation", "ipa": "/ˌɒblɪˈɡeɪʃn/", "senses": [{"pos": "noun", "en": "something you must do", "ar": "إلزام / واجب", "forms": "must = obligation", "unit": 8, "lesson": 4, "ex": ["Everyone must wear safety helmets."], "exg": ["obligation"], "where": "Grammar guide · Unit 8 · Lesson 4"}], "cam": "https://dictionary.cambridge.org/dictionary/english/obligation"}, {"w": "founded", "ipa": "/ˈfaʊndɪd/", "senses": [{"pos": "verb", "en": "started or established (a company or organisation)", "ar": "تأسس / أُسس", "forms": "founded in 2012", "unit": 8, "lesson": 8, "ex": ["Tappsi, founded in 2012, merged with another company."], "exg": ["founded"], "where": "Grammar guide · Unit 8 · Lesson 8"}], "cam": "https://dictionary.cambridge.org/dictionary/english/founded"}, {"w": "entrepreneur", "ipa": "/ˌɒntrəprəˈnɜː/", "senses": [{"pos": "noun", "en": "a person who starts a business", "ar": "رائد أعمال", "forms": "an entrepreneur from Colombia", "unit": 8, "lesson": 8, "ex": ["Andrés Gutiérrez, an entrepreneur from Colombia, has received funding."], "exg": ["entrepreneur"], "where": "Grammar guide · Unit 8 · Lesson 8"}], "cam": "https://dictionary.cambridge.org/dictionary/english/entrepreneur"}], "g": [{"id": "g-u5l4", "t": "Noun Clauses as an Object", "unit": "Unit 5 · Lesson 4", "aliases": ["noun clause", "noun clauses", "object clause", "statement word order", "الجملة الاسمية", "جملة اسمية", "مفعول به"], "en": "A noun clause works like a noun. As an object it follows the verb, with statement word order.", "ar": "تعمل الجملة الاسمية مثل الاسم، وتأتي مفعولًا به بعد الفعل بترتيب الجملة العادية.", "form": "that / wh-word + subject + verb\nI know where she lives.", "ex": ["I expect that she’ll complete the course.", "I don’t remember what kind of shoes he was wearing.", "I was amazed at how quickly he learned."], "tip": "No did/does inversion inside the noun clause.", "mis": "❌ I don’t know where does he live. ✅ I don’t know where he lives.", "q": [["I don’t understand _____ left early.", ["why he", "why did he", "why did"], 0, "Statement order: why + subject + verb."]], "src": "file"}, {"id": "g-u5l8", "t": "Non-Defining Adjective Clauses", "unit": "Unit 5 · Lesson 8", "aliases": ["non-defining", "non defining", "adjective clause", "relative pronoun", "who which where when", "جملة وصفية", "غير معرفة", "ضمير وصل"], "en": "Extra information about a noun, between commas. who = people, which = things, where = places, when = times. Never that.", "ar": "معلومة إضافية عن الاسم بين فاصلتين. who للأشخاص وwhich للأشياء وwhere للأماكن وwhen للأوقات، ولا نستخدم that.", "form": "Noun, + who/which/where/when + clause, + rest of sentence", "ex": ["The chart, which includes data for two years, shows changes in online learning.", "My friends, who are living in Chile now, used to live in South Korea."], "tip": "Use the removal test: the sentence must stay complete without the clause.", "mis": "❌ This chart, that is based on data…, shows… ✅ This chart, which is based on data…, shows…", "q": [["The teacher, ___ is retiring next year, has taught for 30 years.", ["who", "that", "which"], 0, "who for people; never that between commas."]], "src": "file"}, {"id": "g-u6l4", "t": "Past Forms for Narrating Past Events", "unit": "Unit 6 · Lesson 4", "aliases": ["past forms", "narrating", "simple past", "past continuous", "story past", "أزمنة الماضي", "سرد الأحداث", "الماضي المستمر"], "en": "Simple past = completed; past continuous = in progress; past perfect = before another past event; past perfect continuous = duration before.", "ar": "الماضي البسيط للحدث المكتمل، والماضي المستمر للحدث الجاري، والماضي التام لما حدث قبل حدث ماضٍ آخر، والماضي التام المستمر للمدة قبله.", "form": "was/were + verb-ing · had + V3 · had been + verb-ing", "ex": ["He was finishing work when he found some money.", "He went back to the hotel where he had dropped off his last passenger."], "tip": "The interrupting event is usually simple past.", "mis": "❌ While I walked, I was hearing a noise. ✅ While I was walking, I heard a noise.", "q": [["While I ___ dinner, the phone rang.", ["was having", "had", "have"], 0, "Long action in progress: past continuous."]], "src": "file"}, {"id": "g-u6l8", "t": "Past Perfect & Past Perfect Continuous", "unit": "Unit 6 · Lesson 8", "aliases": ["past perfect", "past perfect continuous", "had been", "الماضي التام", "الماضي التام المستمر"], "en": "Both show events before another past event. Past perfect = completed result; past perfect continuous = duration/activity.", "ar": "كلاهما لحدث قبل حدث ماضٍ آخر. الماضي التام لنتيجة مكتملة، والماضي التام المستمر لمدة النشاط.", "form": "had + V3 · had been + verb-ing", "ex": ["She had visited Bali several times before the tsunami.", "Jamal had been working in the tech industry for ten years."], "tip": "for + period / all day → continuous; a total number / already / never → simple.", "mis": "❌ She studied drawing for 10 years by the time she was 18. ✅ She had been studying…", "q": [["He ___ for the bus for over thirty minutes before it arrived.", ["had been waiting", "had waited", "was wait"], 0, "Duration before a past moment."]], "src": "file"}, {"id": "g-u7l4", "t": "Reduced Adjective Clauses", "unit": "Unit 7 · Lesson 4", "aliases": ["reduced adjective", "reduce clause", "shortened clause", "اختصار الجملة الوصفية", "الجملة الوصفية المختصرة"], "en": "Shorten a subject adjective clause: active → verb-ing; passive (be + V3) → V3 only.", "ar": "نختصر الجملة الوصفية: الفعل النشط يصبح verb-ing، والمبني للمجهول يبقى التصريف الثالث فقط.", "form": "who design → designing · which were made → made", "ex": ["Advertisers designing ads understand human psychology.", "Photos shared digitally cost nothing."], "tip": "Ask: is the noun doing (-ing) or receiving (V3) the action?", "mis": "❌ The novels which written by… ✅ The novels written by…", "q": [["Articles ___ online reach a wider audience.", ["published", "publishing", "publish"], 0, "Passive: published."]], "src": "file"}, {"id": "g-u7l8", "t": "Past with used to and would", "unit": "Unit 7 · Lesson 8", "aliases": ["used to", "would", "past habits", "عادات الماضي", "اعتاد"], "en": "Past habits that no longer occur. used to = actions and states; would = repeated actions only. Both + base verb.", "ar": "عادات ماضية توقفت. used to للأفعال والحالات، وwould للأفعال المتكررة فقط، وبعدهما فعل مجرد.", "form": "used to / would + base verb · didn’t use to", "ex": ["He used to live in Belgium.", "When I was young, I would visit my grandparents every summer."], "tip": "State verbs (be, live, love, have) take used to only.", "mis": "❌ He would love chemistry. ✅ He used to love chemistry.", "q": [["As a teenager, she ___ be much thinner.", ["used to", "would", "is used to"], 0, "A state: used to only."]], "src": "file"}, {"id": "g-u8l4", "t": "Passive Voice with Modals", "unit": "Unit 8 · Lesson 4", "aliases": ["passive modal", "passive voice", "modal passive", "must be done", "المبني للمجهول", "الأفعال الناقصة"], "en": "Modal or semi-modal + be + past participle. must = obligation, should = advice, can = general possibility, might/may = future possibility.", "ar": "فعل ناقص + be + التصريف الثالث. must للإلزام وshould للنصيحة وcan للإمكانية العامة وmight/may لإمكانية مستقبلية.", "form": "modal / semi-modal + be + V3\nThe job should be finished by Friday.", "ex": ["That work can be done by one person.", "Employees have to be paid on time."], "tip": "Never drop be.", "mis": "❌ The job must done today. ✅ The job must be done today.", "q": [["The report ___ finished by tomorrow.", ["must", "must be", "must done"], 1, "must be + V3."]], "src": "file"}, {"id": "g-u8l8", "t": "Reduced Non-Essential Adjective Clauses", "unit": "Unit 8 · Lesson 8", "aliases": ["reduced non-essential", "non-essential", "nonessential", "reduced clause commas", "غير أساسية", "اختصار"], "en": "Extra information between commas, shortened: passive → V3, be + noun → noun phrase, be + -ing → -ing. Keep the commas.", "ar": "معلومة إضافية بين فاصلتين مختصرة: المبني للمجهول يصبح التصريف الثالث، وbe + اسم يصبح الاسم فقط، مع بقاء الفاصلتين.", "form": "Tappsi, founded in 2012, merged… · Founded in 2012, Tappsi merged…", "ex": ["Sandhya Sriram, a cell biologist, was able to grow shrimp in a lab.", "My brother, doing business in Kuala Lumpur, will join us."], "tip": "Keep both commas after reducing.", "mis": "❌ Bezos born in Albuquerque graduated… ✅ Bezos, born in Albuquerque, graduated…", "q": [["The Bahrain Grand Prix, ___ at the Sakhir Circuit, attracts many tourists.", ["held", "holding", "is held"], 0, "Passive reduction: held."]], "src": "file"}], "s": [{"id": "s-g1", "skill": "Grammar", "t": "Grammar in the exam — 10 marks", "src": "file", "aliases": ["grammar marks", "how many marks grammar", "exam grammar", "درجات القواعد", "امتحان القواعد"], "exam": "Part 3: Use of English (20 marks) — A) Grammar (10 marks). Past papers test past forms, used to/would, relative pronouns and passive modals most often.", "steps": ["Read the whole sentence before you choose.", "Find the time clue: while, when, before, by the time, every weekend.", "Check the form, then check the meaning.", "If two options look right (used to / would), check for a state verb."], "warn": "Do not choose by one word only — the commas and time words decide.", "ar": "القواعد عليها 10 درجات. اقرأ الجملة كاملة وابحث عن كلمات الزمن والفاصلتين قبل الاختيار.", "test": [["Grammar is worth how many marks in past papers?", ["10 marks", "20 marks", "30 marks"], 0, "Part 3 Use of English is 20; Grammar is 10."]], "time": "Grammar is 10 marks in past papers (Part 3: Use of English, 20 marks)"}, {"id": "s-g2", "skill": "Grammar", "t": "Choosing the past form", "src": "file", "aliases": ["which past tense", "past tense choice", "اختيار زمن الماضي"], "exam": "Fill in the blanks with the correct past tense of the verbs in parentheses.", "steps": ["Completed single event → simple past.", "In progress / background → past continuous.", "Before another past event → past perfect.", "Duration before → past perfect continuous."], "warn": "while usually introduces the long action; when the short interrupting one.", "ar": "الحدث المكتمل بالماضي البسيط، والجاري بالماضي المستمر، والأسبق بالماضي التام، والمدة بالماضي التام المستمر.", "test": [["While I ___ dinner, the phone rang.", ["was having", "had", "have"], 0, "Long action in progress."]], "time": "Grammar is 10 marks in past papers (Part 3: Use of English, 20 marks)"}, {"id": "s-g3", "skill": "Grammar", "t": "Relative pronoun: who / which / where / whom", "src": "file", "aliases": ["who or which", "relative pronoun choice", "ضمير الوصل"], "exam": "Choose the correct option to complete each sentence.", "steps": ["Person as subject → who.", "Thing → which.", "Place where something happens → where.", "Person as object (formal) → whom."], "warn": "Between commas, never choose that.", "ar": "who للشخص الفاعل، وwhich للشيء، وwhere للمكان، وwhom للشخص المفعول به.", "test": [["The restaurant, ___ we ate dinner, is busy.", ["where", "which", "whom"], 0, "A place where we ate: where."]], "time": "Grammar is 10 marks in past papers (Part 3: Use of English, 20 marks)"}, {"id": "s-g4", "skill": "Grammar", "t": "Reduced clause check", "src": "file", "aliases": ["reduce check", "ing or ed", "اختصار"], "exam": "Rewrite with a reduced adjective clause.", "steps": ["Find who/which/that + verb.", "Active verb → verb-ing.", "be + V3 → V3 only.", "Keep commas if the information is extra."], "warn": "Never keep who/which/that with the reduced form.", "ar": "الفعل النشط يصبح verb-ing والمبني للمجهول يبقى التصريف الثالث، مع بقاء الفاصلتين للمعلومة الإضافية.", "test": [["Photos that are shared digitally → Photos ___ digitally", ["shared", "sharing", "share"], 0, "Passive: shared."]], "time": "Grammar is 10 marks in past papers (Part 3: Use of English, 20 marks)"}, {"id": "s-g5", "skill": "Grammar", "t": "Passive modal meaning", "src": "file", "aliases": ["modal meaning", "obligation possibility", "معنى الفعل الناقص"], "exam": "Match each sentence with the correct modal meaning: obligation / future obligation / future possibility / general possibility.", "steps": ["must / have to → obligation.", "will have to → future obligation.", "might / may / could → future possibility.", "can → general possibility."], "warn": "Check the modal first, then the time (will = future).", "ar": "must للإلزام، وwill have to لإلزام مستقبلي، وmight لإمكانية مستقبلية، وcan لإمكانية عامة.", "test": [["The game can be played by anyone.", ["General possibility", "Obligation", "Future obligation"], 0, "can = general possibility."]], "time": "Grammar is 10 marks in past papers (Part 3: Use of English, 20 marks)"}, {"id": "s-g6", "skill": "Grammar", "t": "used to or would?", "src": "file", "aliases": ["used to or would", "past habit choice", "الاختيار بين"], "exam": "Choose the best option using either used to or would (or another past form if only one fits).", "steps": ["State (be, live, love, have) → used to only.", "Repeated action → used to or would.", "Negative → didn’t use to.", "Single past fact → simple past."], "warn": "am/is used to means ‘accustomed to’ — a different meaning.", "ar": "الحالة تأخذ used to فقط، والفعل المتكرر يناسبه الاثنان، والنفي didn’t use to.", "test": [["She ___ be much thinner as a teenager.", ["used to", "would", "am used to"], 0, "A state: used to."]], "time": "Grammar is 10 marks in past papers (Part 3: Use of English, 20 marks)"}, {"id": "s-g7", "skill": "Grammar", "t": "Noun clause word order", "src": "file", "aliases": ["word order noun clause", "ترتيب الجملة الاسمية"], "exam": "Choose the correct option to complete the sentence.", "steps": ["Find that / the wh-word.", "After it, use subject + verb.", "Remove did/does inversion.", "what/which + noun; how + adjective/adverb."], "warn": "If it looks like a question, it is wrong inside a noun clause.", "ar": "بعد أداة الاستفهام نضع الفاعل ثم الفعل دون صيغة السؤال.", "test": [["I don’t know where ___ .", ["he lives", "does he live", "did he live"], 0, "Statement order."]], "time": "Grammar is 10 marks in past papers (Part 3: Use of English, 20 marks)"}, {"id": "s-g8", "skill": "Grammar", "t": "Comma check for extra information", "src": "file", "aliases": ["commas", "comma check", "الفاصلتان"], "exam": "Combine the pair of sentences into one sentence using a non-defining adjective clause.", "steps": ["Decide which sentence is extra information.", "Put it right after the noun.", "Add commas on both sides.", "Choose who/which/where/when — never that."], "warn": "One comma only is a common mistake — extra information needs two.", "ar": "ضع المعلومة الإضافية بعد الاسم مباشرة بين فاصلتين، ولا تستخدم that.", "test": [["Albert Einstein, ___ developed relativity, was brilliant.", ["who", "that", "which"], 0, "who for a person."]], "time": "Grammar is 10 marks in past papers (Part 3: Use of English, 20 marks)"}], "groups": {"Grammar": {"t": "Grammar – all 8 grammar points", "ar": "القواعد كلها", "words": ["grammar", "grammer", "قواعد", "القواعد", "جرامر", "قرامر"]}, "Vocabulary": {"t": "Vocabulary – key grammar words", "ar": "كلمات القواعد الأساسية", "words": ["vocabulary", "vocab", "words", "meaning", "مفردات", "كلمات", "معنى"]}, "Exam": {"t": "Grammar in the exam", "ar": "القواعد في الامتحان", "words": ["exam", "marks", "past paper", "امتحان", "درجات", "الامتحان"]}}, "notcovered": {"words": ["listening", "listen", "speaking", "speak", "استماع", "محادثة"]}, "examples": ["used to or would", "how do I reduce an adjective clause", "what does essential mean", "passive with modals", "who or which", "كيف أستخدم الماضي التام؟", "ما معنى كلمة clause؟", "شرح قاعدة المبني للمجهول"], "footer": "Prepared by \u003cb>Muataz Azar\u003c/b> · Isa Town Boys Secondary School · English Department\u003cbr>Eng 202 · Reflect 11 · Revision Guides"}</script><script>/* Teacher Assistant – works offline from the data inside this file. Prepared by Muataz Azar. */
+(function () {
+  "use strict";
+  function TA() {
+  var old = document.getElementById("ta-root");
+  if (old) old.parentNode.removeChild(old);
+  var D;
+  try { D = JSON.parse(document.getElementById("ta-data").textContent); } catch (e) { return; }
+  if (D.footer && !document.getElementById("e3-foot")) {
+    var ft = document.createElement("footer"); ft.id = "e3-foot"; ft.className = "ta-skip"; ft.innerHTML = D.footer; document.body.appendChild(ft);
+  }
+
+  /* ---------- text helpers ---------- */
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function arNorm(s) {
+    return s.replace(/[ً-ٰٟـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/[ىی]/g, "ي")
+      .replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/[کگ]/g, "ك").replace(/ڤ/g, "ف").replace(/چ/g, "ج");
+  }
+  /* light Arabic stemming: drop the article so الضمير = ضمير, والكتابة = كتابه */
+  function arTok(t) {
+    if (!/^[؀-ۿ]/.test(t)) return t;
+    if (t.length > 5 && /^(وال|بال|فال|كال)/.test(t)) return t.slice(3);
+    if (t.length > 4 && t.indexOf("ال") === 0) return t.slice(2);
+    if (t.length > 4 && t.indexOf("لل") === 0) return t.slice(2);
+    return t;
+  }
+  function norm(s) {
+    s = arNorm(String(s || "").toLowerCase());
+    s = s.replace(/[’‘`´]/g, "'").replace(/[،؛؟٫٬٪«»…]/g, " ").replace(/[^a-z0-9؀-ۿ'+ ]+/g, " ").replace(/\s+/g, " ").trim();
+    return s ? s.split(" ").map(arTok).join(" ") : s;
+  }
+  var STOP_EN = ("what does do did is are was the a an of mean means meaning meant definition define word words how can i use using to answer answering solve deal with question questions type types explain explanation tell me about please rule rules grammar in for my this that with when should we you it plz pls help show give example examples on vs or and write writing strategy strategies tip tips kind kinds").split(" ");
+  var STOP_AR = ("ما ماذا معني معنى معاني كلمه كلمة يعني تعني ايه إيه اية اشرح شرح اشرحلي شرحلي وضح وضحلي قاعده قاعدة القاعده قواعد كيف كيفيه كيفية طريقه طريقة احل أحل نحل يحل تحل حل حلها حله اجاوب أجاوب اجيب أجيب جاوب سؤال اسئله أسئلة السؤال الاسئله نوع انواع أنواع في من عن على هو هي هذا هذه اكتب أكتب نكتب يكتب يعنى الكلمه لو سمحت ممكن اعرف أعرف بالعربي بالانجليزي شلون وشلون اشلون شنو شنهو شنهي وش ايش إيش اش ليش ابي أبي ابغى أبغى ابغي ابا عطني اعطني علمني فهمني قولي تقولي اسوي أسوي نسوي يسوي استاذ أستاذ مستر مس يا طال عمرك سالفه").split(" ");
+  var STOP = {};
+  STOP_EN.concat(STOP_AR).forEach(function (w) { STOP[norm(w)] = 1; });
+  var GENERIC_RAW = ("how to do does did i we you can should solve answer answering deal with the a an all about question questions type types kind kinds part section exam exams test strategy strategies tip tips help me please pls plz show explain in for of my on skill skills task tasks way ways what are is there which every each guide " +
+    "كيف شلون وشلون اشلون شنو وش ايش إيش ابي أبي ابغى أبغى احل أحل حل نحل يحل اجاوب أجاوب اجيب أجيب سؤال اسئله أسئلة السؤال الاسئله نوع انواع أنواع طريقه طريقة كيفيه كيفية في عن على من ما ماذا هي هو كل جميع امتحان الامتحان اختبار مهارات مهاره مهارة استراتيجيه استراتيجيات نصايح نصائح ممكن لو سمحت اشرح شرح عطني اسوي أسوي يعني ايه إيه حق مال").split(" ");
+  var GENERIC = {};
+  GENERIC_RAW.forEach(function (w) { GENERIC[norm(w)] = 1; });
+  function core(q) { return norm(q).split(" ").filter(function (t) { return t && !STOP[t]; }).join(" "); }
+  function intent(q) {
+    var n = norm(q);
+    if (/\b(mean|meaning|means|define|definition|pronounce|pronunciation|synonym of)\b|معني|معنى|يعني|تعني|نطق|ترجمه/.test(n)) return "v";
+    if (/\b(rule|grammar|grammer|tense|form of|structure)\b|قاعده|قواعد|زمن|جرامر|قرامر/.test(n)) return "g";
+    if (/\b(answer|solve|deal with|strategy|strategies|tips?|question|questions|essay|write|paragraph)\b|احل|نحل|سؤال|اسئله|استراتيجي|نصائح|نصايح|اكتب|مقال|تعبير|اجاوب|اجيب|اسوي/.test(n)) return "s";
+    return "";
+  }
+  function lev(a, b) {
+    if (a === b) return 0;
+    var m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+    var d = [], i, j;
+    for (i = 0; i <= m; i++) { d[i] = [i]; }
+    for (j = 1; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) {
+      var c = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[m][n];
+  }
+  function stem(w) {
+    if (/^[؀-ۿ]/.test(w)) return w.replace(/(ات|ون|ين|ه)$/, "");
+    return w.replace(/(ies)$/, "y").replace(/(ing|ed|es|s|ly)$/, "").replace(/(.)\1$/, "$1");
+  }
+  /* similarity 0..100 between a query core and one key */
+  function sim(q, k) {
+    if (!q || !k) return 0;
+    if (q === k) return 100;
+    var qs = " " + q + " ", ks = " " + k + " ";
+    if (qs.indexOf(ks) > -1) return 86 + Math.min(10, k.length / 2);
+    if (ks.indexOf(qs) > -1) return q.length >= 3 ? 70 + Math.min(12, q.length) : 30;
+    if (q.length >= 3 && k.indexOf(q) === 0) return 58 + Math.min(14, q.length * 2);
+    if (q.indexOf(" ") < 0 && k.indexOf(" ") < 0) {
+      if (stem(q) === stem(k) && stem(q).length >= 3) return 92;
+      var d = lev(q, k), L = Math.max(q.length, k.length);
+      if (L >= 4 && d === 1) return 80;
+      if (L >= 7 && d === 2) return 70;
+      if (L >= 10 && d === 3) return 62;
+      if (k.length >= 4 && q.indexOf(k) === 0) return 72;
+      return 0;
+    }
+    var qt = q.split(" "), kt = k.split(" "), hit = 0;
+    kt.forEach(function (t) {
+      if (qt.some(function (x) { return x === t || (x.length > 3 && t.length > 3 && (stem(x) === stem(t) || lev(x, t) <= 1)); })) hit++;
+    });
+    if (!hit) return 0;
+    var r = hit / kt.length;
+    return r === 1 ? 84 : Math.round(30 + 45 * r * (hit / Math.max(qt.length, 1) > .5 ? 1 : .8));
+  }
+
+  /* ---------- index ---------- */
+  var ITEMS = [];
+  D.v.forEach(function (w, i) {
+    var keys = [norm(w.w)];
+    w.senses.forEach(function (s) {
+      (s.forms || "").split(/[;,–\-]/).forEach(function (f) {
+        f = norm(f.replace(/\(.*?\)/g, "").replace(/\bsb\b|\bsth\b/g, "")); if (f && f.split(" ").length <= 3 && f.length > 2) keys.push(f);
+      });
+      keys.push(norm(s.ar));
+      s.ar.split("/").forEach(function (a) { a = norm(a.replace(/\(.*?\)/g, "")); if (a) keys.push(a); });
+    });
+    if (w.w.indexOf("(") > -1) { keys.push(norm(w.w.replace(/\(.*?\)\s*/g, ""))); keys.push(norm(w.w.replace(/[()]/g, ""))); }
+    ITEMS.push({ k: "v", i: i, label: w.w, sub: w.senses[0].en, keys: keys, main: norm(w.w.replace(/\(.*?\)\s*/g, "")) });
+  });
+  D.g.forEach(function (g, i) {
+    ITEMS.push({ k: "g", i: i, label: g.t, sub: g.unit, keys: [norm(g.t)].concat(g.aliases.map(norm)), main: norm(g.t) });
+  });
+  D.s.forEach(function (s, i) {
+    ITEMS.push({ k: "s", i: i, label: s.t, sub: s.skill, keys: [norm(s.t)].concat(s.aliases.map(norm)), main: norm(s.t) });
+  });
+  var GROUPS = D.groups || {}, GKEYS = {};
+  Object.keys(GROUPS).forEach(function (name) {
+    GKEYS[name] = GROUPS[name].words.map(norm);
+    ITEMS.push({ k: "t", i: name, label: GROUPS[name].t, sub: GROUPS[name].ar, keys: [norm(GROUPS[name].t)].concat(GKEYS[name]), main: norm(name) });
+  });
+  var NOTC = ((D.notcovered || {}).words || []).map(norm);
+
+  function search(q, limit) {
+    var c = core(q), whole = norm(q), it = intent(q), res = [];
+    if (!c && !whole) return res;
+    ITEMS.forEach(function (x) {
+      var best = 0;
+      x.keys.forEach(function (k) {
+        var s = Math.max(sim(c, k), sim(whole, k) - 4);
+        if (k.length <= 2) s = Math.min(s, c === k ? 100 : 0);
+        if (s > best) best = s;
+      });
+      if (!best) return;
+      if (it && it === x.k) best += 12;
+      if (x.k === "v" && c === x.main) best += 10;
+      if (x.k === "t") best -= 6;
+      res.push({ x: x, s: best });
+    });
+    res.sort(function (a, b) { return b.s - a.s || a.x.label.length - b.x.label.length; });
+    return res.slice(0, limit || 8);
+  }
+  /* closest spellings when nothing matches (e.g. a word that is not in the list) */
+  function nearest(q, n, have) {
+    var c = core(q) || norm(q); if (!c) return [];
+    var seen = {}; (have || []).forEach(function (r) { seen[r.x.k + r.x.i] = 1; });
+    return ITEMS.filter(function (x) { return x.k !== "t" && !seen[x.k + x.i]; }).map(function (x) {
+      var m = x.main, d = lev(c, m.length > c.length + 3 ? m.slice(0, c.length + 1) : m) / Math.max(c.length, 1);
+      if (m.charAt(0) === c.charAt(0)) d -= .15;
+      return { x: x, s: 0, d: d };
+    }).sort(function (a, b) { return a.d - b.d; }).slice(0, n);
+  }
+  /* which tokens are left after the generic words are taken away */
+  function rest(q) { return norm(q).split(" ").filter(function (t) { return t && !GENERIC[t]; }); }
+  function inList(t, list) {
+    return list.some(function (w) { return w === t || (t.length >= 5 && w.length >= 5 && lev(t, w) <= 1); });
+  }
+  /* a general question such as “writing”, “how to do reading questions”, “شلون أكتب مقال” */
+  function groupOf(q) {
+    var r = rest(q); if (!r.length) return "";
+    var found = {}, ok = r.every(function (t) {
+      var hit = false;
+      Object.keys(GKEYS).forEach(function (g) { if (inList(t, GKEYS[g])) { found[g] = 1; hit = true; } });
+      return hit;
+    });
+    if (!ok) return "";
+    var gs = Object.keys(found);
+    if (found.Essay && gs.every(function (g) { return g === "Essay" || g === "Writing"; })) return "Essay";
+    if (gs.length === 2 && found.Writing && found.Vocabulary) return "Writing";
+    return gs.length === 1 ? gs[0] : "";
+  }
+  /* a skill that is not in these guides (listening, speaking) */
+  function notCovered(q) {
+    var r = rest(q); if (!r.length) return false;
+    var nc = r.filter(function (t) { return inList(t, NOTC); });
+    if (!nc.length) return false;
+    return r.every(function (t) { return inList(t, NOTC) || t === "and" || t === "و" || Object.keys(GKEYS).some(function (g) { return inList(t, GKEYS[g]); }); });
+  }
+
+  /* ---------- build the widget ---------- */
+  var HELP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z"/><path d="M9.6 8.2a2.5 2.5 0 0 1 4.8.9c0 1.6-2.4 2-2.4 3.2"/><circle cx="12" cy="13.6" r=".4" fill="currentColor"/></svg>';
+  var SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+  var root = document.createElement("div");
+  root.id = "ta-root";
+  root.innerHTML =
+    '<button id="ta-fab" type="button" aria-label="Teacher Assistant" aria-haspopup="dialog" aria-expanded="false">' + HELP + '<span class="ta-lbl">Teacher Assistant</span></button>' +
+    '<div id="ta-panel" role="dialog" aria-modal="false" aria-label="Teacher Assistant">' +
+    '<div class="ta-head">' + HELP + '<div class="ta-tt"><b>Teacher Assistant</b><small>' + esc(D.course) + ' · words, grammar rules &amp; exam strategies</small></div><button class="ta-x" type="button" aria-label="Close">&times;</button></div>' +
+    '<div class="ta-search"><form class="ta-inrow" autocomplete="off"><input id="ta-q" type="search" enterkeyhint="search" placeholder="Ask a question… / اكتب سؤالك" aria-label="Type your question"><button class="ta-go" type="submit">Ask</button></form><div class="ta-sugg" hidden></div></div>' +
+    '<div class="ta-body" aria-live="polite"></div></div>';
+  document.body.appendChild(root);
+  var fab = root.querySelector("#ta-fab"), panel = root.querySelector("#ta-panel"), body = root.querySelector(".ta-body"),
+      inp = root.querySelector("#ta-q"), sugg = root.querySelector(".ta-sugg"), form = root.querySelector("form");
+
+  /* ---------- draggable button ---------- */
+  var POS_KEY = "ta-fab-pos";
+  function clampPos(x, y) {
+    var w = window.innerWidth, h = window.innerHeight, s = 52;
+    return [Math.max(6, Math.min(w - s - 6, x)), Math.max(6, Math.min(h - s - 6, y))];
+  }
+  function placeFab(x, y) {
+    var p = clampPos(x, y);
+    fab.style.left = p[0] + "px"; fab.style.top = p[1] + "px"; fab.style.bottom = "auto";
+    fab.classList.toggle("right", p[0] > window.innerWidth / 2);
+  }
+  try { var sp = JSON.parse(localStorage.getItem(POS_KEY) || "null"); if (sp) placeFab(sp[0] * window.innerWidth, sp[1] * window.innerHeight); } catch (e) {}
+  var drag = null;
+  fab.addEventListener("pointerdown", function (e) {
+    var r = fab.getBoundingClientRect();
+    drag = { x: e.clientX, y: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, moved: false, id: e.pointerId };
+    try { fab.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  fab.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    if (!drag.moved && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 7) return;
+    drag.moved = true; fab.classList.add("drag");
+    placeFab(e.clientX - drag.ox, e.clientY - drag.oy);
+  });
+  function endDrag(e) {
+    if (!drag) return;
+    var moved = drag.moved; drag = null; fab.classList.remove("drag");
+    if (moved) {
+      var r = fab.getBoundingClientRect();
+      try { localStorage.setItem(POS_KEY, JSON.stringify([r.left / window.innerWidth, r.top / window.innerHeight])); } catch (er) {}
+      fab.dataset.justDragged = "1"; setTimeout(function () { delete fab.dataset.justDragged; }, 50);
+    }
+  }
+  fab.addEventListener("pointerup", endDrag);
+  fab.addEventListener("pointercancel", endDrag);
+  fab.addEventListener("click", function () {
+    if (fab.dataset.justDragged) return;
+    open();
+  });
+  var scT = null;
+  window.addEventListener("scroll", function () {
+    fab.classList.add("scrolling"); clearTimeout(scT);
+    scT = setTimeout(function () { fab.classList.remove("scrolling"); }, 700);
+  }, { passive: true });
+  window.addEventListener("resize", function () {
+    if (fab.style.top) { var r = fab.getBoundingClientRect(); placeFab(r.left, r.top); }
+  });
+
+  var lastFocus = null;
+  function open() {
+    lastFocus = document.activeElement;
+    panel.classList.add("open"); document.documentElement.classList.add("ta-open"); fab.setAttribute("aria-expanded", "true"); fab.style.visibility = "hidden";
+    if (!body.firstChild) home();
+    setTimeout(function () { if (window.innerWidth > 700) inp.focus(); }, 280);
+  }
+  function close() {
+    panel.classList.remove("open"); document.documentElement.classList.remove("ta-open"); fab.setAttribute("aria-expanded", "false"); fab.style.visibility = "";
+    sugg.hidden = true;
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+    fab.focus();
+  }
+  root.querySelector(".ta-x").addEventListener("click", close);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("open")) close(); });
+
+  /* ---------- home / examples ---------- */
+  var EXAMPLES = D.examples;
+  function chips(list) {
+    return '<div class="ta-chips">' + list.map(function (q) { return '<button class="ta-chip" type="button" dir="auto" data-ask="' + esc(q) + '">' + esc(q) + "</button>"; }).join("") + "</div>";
+  }
+  function home() {
+    body.innerHTML = '<div class="ta-hello"><p>Hi! Type a <b>word</b>, a <b>grammar rule</b> or a <b>type of exam question</b>. You can write in English or Arabic.</p>' +
+      '<p dir="rtl" lang="ar" style="text-align:right">اكتب كلمة أو قاعدة أو نوع سؤال، بالإنجليزي أو بالعربي.</p></div>' +
+      '<div class="ta-h3">Try these</div>' + chips(EXAMPLES) +
+      '<div class="ta-h3">All question types</div><div class="ta-chips">' + Object.keys(GROUPS).map(function (g) { return groupChip(g); }).join("") + "</div>" +
+      '<div class="ta-h3">What I know</div><p style="margin:0;color:#5b6478;font-size:14.5px">' + D.v.length + " vocabulary words · " + D.g.length + " grammar rules · " + D.s.length + " question types and strategies from the " + esc(D.course) + " revision guides.</p>";
+  }
+  function groupChip(g) { return '<button class="ta-chip" type="button" data-open="t:' + esc(g) + '"><span class="ta-kind t">Topic</span> ' + esc(GROUPS[g].t) + "</button>"; }
+
+  /* ---------- suggestions while typing ---------- */
+  var sIdx = -1, sList = [];
+  function kindLabel(k) { return k === "v" ? "Word" : k === "g" ? "Grammar" : k === "t" ? "Topic" : "Strategy"; }
+  inp.addEventListener("input", function () {
+    var q = inp.value.trim();
+    if (q.length < 2) { sugg.hidden = true; return; }
+    sList = search(q, 7).filter(function (r) { return r.s >= 45; });
+    var g = groupOf(q);
+    var nq = norm(q);
+    if (!g && nq.length >= 3 && nq.indexOf(" ") < 0) Object.keys(GKEYS).forEach(function (k) { if (!g && GKEYS[k].some(function (w) { return w.indexOf(nq) === 0; })) g = k; });
+    if (g) { sList = sList.filter(function (r) { return !(r.x.k === "t" && r.x.i === g); }); sList.unshift({ x: { k: "t", i: g, label: GROUPS[g].t, sub: GROUPS[g].ar }, s: 100 }); }
+    sList = sList.slice(0, 7);
+    sIdx = -1;
+    if (!sList.length) { sugg.hidden = true; return; }
+    sugg.innerHTML = sList.map(function (r, j) {
+      return '<button type="button" data-j="' + j + '"><span class="ta-kind ' + r.x.k + '">' + kindLabel(r.x.k) + '</span><span dir="auto">' + esc(r.x.label) + '</span><span class="ta-sub" dir="auto">' + esc(r.x.sub) + "</span></button>";
+    }).join("");
+    sugg.hidden = false;
+  });
+  inp.addEventListener("keydown", function (e) {
+    if (sugg.hidden) return;
+    var bs = sugg.querySelectorAll("button");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      sIdx = (sIdx + (e.key === "ArrowDown" ? 1 : -1) + bs.length) % bs.length;
+      bs.forEach(function (b, j) { b.classList.toggle("on", j === sIdx); });
+    } else if (e.key === "Enter" && sIdx > -1) {
+      e.preventDefault(); showItem(sList[sIdx].x, inp.value);
+    }
+  });
+  sugg.addEventListener("mousedown", function (e) { e.preventDefault(); });
+  sugg.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    showItem(sList[+b.dataset.j].x, inp.value);
+  });
+  inp.addEventListener("blur", function () { setTimeout(function () { sugg.hidden = true; }, 150); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); ask(inp.value); });
+  body.addEventListener("click", function (e) {
+    var c = e.target.closest("[data-ask]");
+    if (c) { inp.value = c.dataset.ask; ask(c.dataset.ask); return; }
+    var o = e.target.closest("[data-open]");
+    if (o) { var p = o.dataset.open.split(":"); showItem({ k: p[0], i: p[0] === "t" ? p.slice(1).join(":") : +p[1] }, ""); }
+  });
+
+  /* ---------- answering ---------- */
+  function relChips(list) {
+    return list.map(function (r) { return '<button class="ta-chip" type="button" data-open="' + r.x.k + ":" + esc(r.x.i) + '"><span class="ta-kind ' + r.x.k + '">' + kindLabel(r.x.k) + "</span> " + esc(r.x.label) + "</button>"; }).join("");
+  }
+  function ask(q) {
+    q = (q || "").trim(); sugg.hidden = true;
+    if (!q) { home(); return; }
+    if (notCovered(q)) { notCoveredMsg(); return; }
+    var g = groupOf(q);
+    if (g) { renderGroup(g); return; }
+    var res = search(q, 8);
+    if (res.length && res[0].s >= 60) {
+      var top = res[0];
+      if (top.x.k === "t") { renderGroup(top.x.i); return; }
+      var rel = res.slice(1).filter(function (r) { return r.s >= 60 && r.s >= top.s - 25; }).slice(0, 4);
+      render(top.x, rel);
+    } else {
+      var close5 = res.filter(function (r) { return r.s >= 25; }).slice(0, 5);
+      if (close5.length < 3) close5 = close5.concat(nearest(q, 5 - close5.length, close5));
+      body.innerHTML = '<div class="ta-empty"><b>I could not find exactly “' + esc(q) + '” in the ' + esc(D.course) + ' guides.</b><br>' +
+        '<span dir="rtl" lang="ar">لم أجد هذا بالضبط في كتيبات المراجعة. جرّب أحد الاقتراحات التالية.</span></div>' +
+        (close5.length ? '<div class="ta-h3">Closest results</div><div class="ta-chips">' + relChips(close5) + "</div>" : "") +
+        '<div class="ta-h3">All question types</div><div class="ta-chips">' + Object.keys(GROUPS).map(groupChip).join("") + "</div>" +
+        '<div class="ta-h3">You can ask, for example</div>' + chips(EXAMPLES);
+      body.scrollTop = 0;
+    }
+  }
+  function notCoveredMsg() {
+    body.innerHTML = '<div class="ta-empty"><b>Listening and speaking are not covered in these ' + esc(D.course) + ' revision guides yet.</b> The guides cover Reading, Writing, Vocabulary and Grammar.<br>' +
+      '<span dir="rtl" lang="ar">الاستماع والمحادثة غير موجودة في كتيبات المراجعة هذه حتى الآن. الكتيبات تغطي القراءة والكتابة والمفردات والقواعد.</span></div>' +
+      '<div class="ta-h3">You can ask about</div><div class="ta-chips">' + Object.keys(GROUPS).map(groupChip).join("") + "</div>" + chips(EXAMPLES.slice(0, 6));
+    body.scrollTop = 0;
+  }
+  function showItem(x, q) {
+    sugg.hidden = true;
+    if (x.k === "t") { renderGroup(x.i); return; }
+    render(x, []);
+  }
+  function cardHtml(x) { return x.k === "v" ? wordCard(D.v[x.i]) : x.k === "g" ? grammarCard(D.g[x.i]) : stratCard(D.s[x.i]); }
+  function render(x, rel) {
+    var h = '<div class="ta-one" data-x="' + x.k + ":" + x.i + '">' + cardHtml(x) + "</div>";
+    if (rel && rel.length) h += '<div class="ta-h3">Related</div><div class="ta-rel">' + relChips(rel) + "</div>";
+    body.innerHTML = h; body.scrollTop = 0;
+    wireAll();
+  }
+  function renderGroup(name) {
+    var G = GROUPS[name]; if (!G) { home(); return; }
+    var list = [], extra = [];
+    D.s.forEach(function (s, i) {
+      var inG = name === "Essay" ? /^s-w[1234]$/.test(s.id) : s.skill === name;
+      if (inG) list.push({ k: "s", i: i });
+    });
+    D.s.forEach(function (s, i) { if (name !== "Essay" && s.skill !== name && (s.also || []).indexOf(name) > -1) list.push({ k: "s", i: i }); });
+    if (name === "Essay") D.s.forEach(function (s, i) { if (/^s-w[5678]$/.test(s.id)) extra.push({ x: { k: "s", i: i, label: s.t } }); });
+    if (name === "Grammar") D.g.forEach(function (g, i) { extra.push({ x: { k: "g", i: i, label: g.t } }); });
+    var h = '<div class="ta-grp"><b>' + esc(G.t) + " (" + list.length + ")</b>" +
+      '<div dir="rtl" lang="ar" style="text-align:right">' + esc(G.ar) + "</div>" +
+      '<div class="ta-rel" style="margin-top:8px">' + list.map(function (x, j) { return '<button class="ta-chip" type="button" data-jump="' + j + '">' + (j + 1) + ". " + esc(D.s[x.i].t) + "</button>"; }).join("") + "</div></div>";
+    h += list.map(function (x, j) { return '<div class="ta-one" id="ta-g' + j + '" data-x="' + x.k + ":" + x.i + '">' + cardHtml(x) + "</div>"; }).join("");
+    if (extra.length) h += '<div class="ta-h3">' + (name === "Grammar" ? "The grammar rules in " + esc(D.course) : "Also useful for essays") + '</div><div class="ta-rel">' + relChips(extra) + "</div>";
+    body.innerHTML = h; body.scrollTop = 0;
+    body.querySelectorAll("[data-jump]").forEach(function (b) {
+      b.addEventListener("click", function () { var t = body.querySelector("#ta-g" + b.dataset.jump); if (t) body.scrollTop = t.offsetTop - body.offsetTop - 6; });
+    });
+    wireAll();
+  }
+  function plainW(w) { return w.w.replace(/\(.*?\)\s*/g, "").trim(); }
+  function hlWord(sent, w, form) {
+    var e = esc(sent);
+    if (form) {
+      var i = sent.toLowerCase().indexOf(form.toLowerCase());
+      if (i > -1) return esc(sent.slice(0, i)) + "<b>" + esc(sent.slice(i, i + form.length)) + "</b>" + esc(sent.slice(i + form.length));
+    }
+    var base = plainW(w).split(" ")[0].toLowerCase(), st = base.length > 5 ? base.slice(0, base.length - 2) : base.replace(/e$/, "");
+    var re = new RegExp("\\b(" + st.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[a-z]*)", "i");
+    return e.replace(re, "<b>$1</b>");
+  }
+  function wordCard(w) {
+    var h = '<div class="ta-card v"><div class="ta-w"><h4 lang="en">' + esc(w.w) + '</h4><span class="ta-ipa">' + esc(w.ipa) + "</span>" +
+      (window.speechSynthesis ? '<button class="ta-icon ta-say" type="button" aria-label="Listen to the word" title="Listen">' + SPK + "</button>" : "") + "</div>";
+    w.senses.forEach(function (s, j) {
+      h += (j ? '<hr style="border:0;border-top:1px dashed #e3e7ef;margin:10px 0">' : "") +
+        '<div style="margin-top:6px"><span class="ta-pos">' + esc(s.pos) + '</span></div><div class="ta-mean"><b>Meaning:</b> ' + esc(s.en) + "</div>" +
+        '<div class="ta-ar" lang="ar">' + esc(s.ar) + "</div>" +
+        (s.forms ? '<div class="ta-meta"><b>Forms &amp; collocations:</b> ' + esc(s.forms) + "</div>" : "") +
+        '<ul class="ta-ex">' + s.ex.map(function (e, k) { return "<li>" + hlWord(e, w, (s.exg || [])[k]) + "</li>"; }).join("") + "</ul>" +
+        '<div class="ta-meta">📍 ' + esc(s.where) + "</div>";
+    });
+    var cam = w.cam || ("https://dictionary.cambridge.org/dictionary/english/" + encodeURIComponent(plainW(w).replace(/\s+/g, "-")));
+    h += '<div class="ta-acts"><button class="ta-btn ta-test" type="button">✍️ Test me</button>' +
+      '<button class="ta-btn ghost ta-find" type="button">🔎 Find on this page</button>' +
+      '<a class="ta-btn ghost small" href="' + esc(cam) + '" target="_blank" rel="noopener noreferrer">Cambridge Dictionary ↗</a></div><div class="ta-qz"></div></div>';
+    var inG = D.g.map(function (g, i) { return { g: g, i: i }; }).filter(function (o) {
+      var t = (o.g.ex.join(" ") + " " + (o.g.q || []).map(function (q) { return q[0] + " " + q[1].join(" "); }).join(" ")).toLowerCase();
+      return new RegExp("\\b" + plainW(w).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(t);
+    });
+    if (inG.length) h += '<div class="ta-h3">Also in a grammar rule</div><div class="ta-rel">' + inG.map(function (o) { return '<button class="ta-chip" type="button" data-open="g:' + o.i + '"><span class="ta-kind g">Grammar</span> ' + esc(o.g.t) + "</button>"; }).join("") + "</div>";
+    return h;
+  }
+  function grammarCard(g) {
+    return '<div class="ta-card g"><div class="ta-meta" style="margin:0 0 4px">' + esc(g.unit) + '</div><h4 style="margin:0;font-size:22px">' + esc(g.t) + "</h4>" +
+      '<div class="ta-mean">' + esc(g.en) + "</div>" + '<div class="ta-ar" lang="ar">' + esc(g.ar) + "</div>" +
+      '<div class="ta-h3" style="margin-top:10px">Form</div><div class="ta-form">' + esc(g.form) + "</div>" +
+      '<div class="ta-h3">Examples</div><ul class="ta-ex">' + g.ex.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul>" +
+      (g.tip ? '<div class="ta-meta" style="margin-top:8px">💡 <b>Exam tip:</b> ' + esc(g.tip) + "</div>" : "") +
+      (g.mis ? '<div class="ta-warn"><b>Common mistake:</b> ' + esc(g.mis) + "</div>" : "") +
+      '<div class="ta-acts">' + (g.q && g.q.length ? '<button class="ta-btn ta-test" type="button">✍️ Test me</button>' : '') + '<button class="ta-btn ghost ta-find" type="button">🔎 Find on this page</button></div><div class="ta-qz"></div></div>';
+  }
+  function stratCard(s) {
+    return '<div class="ta-card s"><div class="ta-meta" style="margin:0 0 4px">' + esc(s.skill) + ' · question type</div><h4 style="margin:0;font-size:21px">' + esc(s.t) + "</h4>" +
+      (s.exam ? '<div class="ta-meta" style="margin-top:6px"><b>In the exam:</b> <i>' + esc(s.exam) + "</i></div>" : "") +
+      '<div class="ta-h3" style="margin-top:10px">Step by step</div><ol class="ta-steps">' + s.steps.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" +
+      (s.warn ? '<div class="ta-warn"><b>Watch out!</b> ' + esc(s.warn) + "</div>" : "") +
+      (s.time ? '<div class="ta-meta">⏱️ <b>Time and length:</b> ' + esc(s.time) + "</div>" : "") +
+      '<div class="ta-ar tip" lang="ar">💡 ' + esc(s.ar) + "</div>" +
+      (s.src !== "file" ? '<span class="ta-mine">Strategy written for this assistant</span>' : "") +
+      '<div class="ta-acts"><button class="ta-btn ta-test" type="button">✍️ Test me</button></div><div class="ta-qz"></div></div>';
+  }
+
+  /* ---------- Test me ---------- */
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function others(w, n, f) {
+    var s0 = w.senses[0];
+    var pool = D.v.filter(function (x) { return x !== w && x.senses.some(function (s) { return s.unit === s0.unit && s.lesson === s0.lesson; }); });
+    if (pool.length < n) pool = D.v.filter(function (x) { return x !== w; });
+    return shuffle(pool.slice()).slice(0, n).map(f);
+  }
+  function vocabQ(w) {
+    var s = pick(w.senses), kind = pick(["mean", "ar", "gap", "gap"]), q, opts, ans, why;
+    if (kind === "gap") {
+      var k = Math.floor(Math.random() * s.ex.length), ex = s.ex[k], used = (s.exg || [])[k], at = used ? ex.toLowerCase().indexOf(used.toLowerCase()) : -1;
+      if (at > -1) {
+        used = ex.slice(at, at + used.length);
+        q = "Complete the sentence: “" + ex.slice(0, at) + "_____" + ex.slice(at + used.length) + "”";
+        opts = [used].concat(others(w, 3, function (x) { return (x.senses[0].exg || [x.w])[0]; }));
+        ans = used; why = "“" + used + "” means: " + s.en + ".";
+      } else kind = "mean";
+    }
+    if (kind === "mean") {
+      q = "What does “" + w.w + "” mean?"; ans = s.en;
+      opts = [s.en].concat(others(w, 3, function (x) { return x.senses[0].en; })); why = w.w + " = " + s.en + " (" + s.ar + ").";
+    } else if (kind === "ar") {
+      q = "Which word means «" + s.ar + "»?"; ans = w.w;
+      opts = [w.w].concat(others(w, 3, function (x) { return x.w; })); why = s.ar + " = " + w.w + ": " + s.en + ".";
+    }
+    opts = shuffle(opts.filter(function (o, i, a) { return a.indexOf(o) === i; }));
+    return { q: q, o: opts, a: opts.indexOf(ans), why: why };
+  }
+  function listQ(arr, last) {
+    var pool = arr.length > 1 ? arr.filter(function (x) { return x !== last; }) : arr;
+    var t = pick(pool), idx = shuffle(t[1].map(function (_, i) { return i; }));
+    return { src: t, q: t[0], o: idx.map(function (i) { return t[1][i]; }), a: idx.indexOf(t[2]), why: t[3] };
+  }
+  function wireAll() { body.querySelectorAll(".ta-one").forEach(function (box) { var p = box.dataset.x.split(":"); wire(box, { k: p[0], i: +p[1] }); }); }
+  function wire(box, x) {
+    var card = box.querySelector(".ta-card"); if (!card) return;
+    var qz = card.querySelector(".ta-qz"), last = null;
+    var say = card.querySelector(".ta-say");
+    if (say) say.addEventListener("click", function () { var w = D.v[x.i]; speak(w.say || plainW(w)); });
+    var find = card.querySelector(".ta-find");
+    if (find) find.addEventListener("click", function () {
+      var term = x.k === "v" ? plainW(D.v[x.i]) : D.g[x.i].t;
+      var terms = x.k === "v" ? [term] : [term].concat(D.g[x.i].aliases.filter(function (a) { return /^[a-z]/i.test(a) && a.length > 5; }));
+      if (!findOnPage(terms)) { find.textContent = "Not on this page"; find.disabled = true; }
+    });
+    var tbtn = card.querySelector(".ta-test"); if (tbtn) tbtn.addEventListener("click", function () {
+      var Q;
+      if (x.k === "v") Q = vocabQ(D.v[x.i]);
+      else { Q = listQ(x.k === "g" ? D.g[x.i].q : D.s[x.i].test, last); last = Q.src; }
+      var arWhy = x.k === "g";
+      qz.innerHTML = '<div class="ta-quiz"><p dir="auto">' + esc(Q.q) + '</p><div class="ta-opts">' + Q.o.map(function (o, i) { return '<button class="ta-opt" type="button" data-i="' + i + '" dir="auto">' + esc(o) + "</button>"; }).join("") + "</div><div class=\"ta-fbx\"></div></div>";
+      this.textContent = "✍️ Another question";
+      var done = false;
+      qz.querySelectorAll(".ta-opt").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (done) return;
+          var i = +b.dataset.i, ok = i === Q.a;
+          if (ok) { done = true; b.classList.add("ok"); }
+          else { b.classList.add("no"); b.disabled = true; }
+          var fb = qz.querySelector(".ta-fbx");
+          fb.innerHTML = '<div class="ta-fb ' + (ok ? "ok" : "no") + '"' + (arWhy ? ' dir="rtl" lang="ar" style="text-align:right"' : "") + ">" + (ok ? (arWhy ? "✅ صحيح! " : "✅ Correct! ") : (arWhy ? "❌ حاول مرة أخرى. " : "❌ Not quite – try again. ")) + esc(Q.why) + "</div>";
+          beep(ok);
+        });
+      });
+      qz.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+  }
+  var ac = null;
+  function beep(ok) {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      var o = ac.createOscillator(), g = ac.createGain(); o.connect(g); g.connect(ac.destination);
+      o.frequency.value = ok ? 880 : 220; o.type = ok ? "sine" : "triangle";
+      g.gain.setValueAtTime(.12, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .25);
+      o.start(); o.stop(ac.currentTime + .26);
+    } catch (e) {}
+  }
+  function speak(t) {
+    try {
+      var u = new SpeechSynthesisUtterance(t), vs = speechSynthesis.getVoices();
+      var v = vs.filter(function (x) { return /^en[-_]GB/i.test(x.lang); })[0] || vs.filter(function (x) { return /^en/i.test(x.lang); })[0];
+      if (v) u.voice = v; u.lang = v ? v.lang : "en-GB"; u.rate = .85;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  if (window.speechSynthesis) { try { speechSynthesis.getVoices(); } catch (e) {} }
+
+  /* ---------- find on this page ---------- */
+  function findOnPage(terms) {
+    var olds = document.querySelectorAll("mark.ta-hl");
+    olds.forEach(function (m) { var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); });
+    for (var t = 0; t < terms.length; t++) {
+      var term = terms[t].toLowerCase(); if (!term) continue;
+      var stemT = term.length > 5 && term.indexOf(" ") < 0 ? term.slice(0, term.length - 2) : term;
+      var re = new RegExp("\\b" + stemT.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          var p = n.parentNode;
+          if (!p || p.closest("#ta-root,script,style,#e3-top,.ta-skip,[hidden],textarea,select,option")) return NodeFilter.FILTER_REJECT;
+          return re.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+        }
+      });
+      var n;
+      while ((n = walker.nextNode())) {
+        var el = n.parentNode, r = el.getBoundingClientRect();
+        if (!r.width && !r.height) continue;
+        var m = re.exec(n.nodeValue), after = n.splitText(m.index); after.splitText(m[0].length);
+        var mk = document.createElement("mark"); mk.className = "ta-hl"; mk.textContent = after.nodeValue;
+        after.parentNode.replaceChild(mk, after);
+        if (window.innerWidth <= 700) close();
+        mk.scrollIntoView({ block: "center", behavior: "smooth" });
+        setTimeout(function () { if (mk.parentNode) { var p = mk.parentNode; p.replaceChild(document.createTextNode(mk.textContent), mk); p.normalize(); } }, 6000);
+        return true;
+      }
+    }
+    return false;
+  }
+  window.__TA = { search: search, groupOf: groupOf, notCovered: notCovered, ask: ask, open: open, norm: norm };
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", TA); else TA();
+})();
+</script><style>@media (max-width:480px){.icols,.icards{grid-template-columns:1fr!important}.il{overflow:visible;text-overflow:clip;white-space:normal}}</style>
+<style id="fix202">
+/* 4) all practice buttons next to the QR codes: same size and shape */
+@media screen{
+  .ptiles{align-items:flex-start}
+  .ptile{width:170px;max-width:170px}
+  .pbtn{display:flex;align-items:center;justify-content:center;width:100%;height:96px;padding:6px 10px;border-radius:16px;font-size:14.5px;line-height:1.28;overflow:hidden}
+  .pbtn .pbt{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+  .ptitle{width:100%}
+}
+@media screen and (max-width:480px){.ptile{width:calc(50% - 5px);max-width:none}.qrimg{width:110px;height:110px}.pbtn{height:116px;font-size:14px;padding:6px 8px}.pbtn .pbt{-webkit-line-clamp:6}}
+/* External links take the unit colour */
+.unit .xl{--xl-c:var(--u)}
+/* ===== External links (numbered extra-practice slots) ===== */
+.xl{--xc:var(--xl-c,#24707a);margin:18px 0 6px;background:color-mix(in srgb,var(--xc) 7%,#fff);border:2px dashed color-mix(in srgb,var(--xc) 45%,#fff);border-radius:20px;padding:12px clamp(12px,3vw,20px) 14px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Noto Sans Arabic","Segoe UI Arabic",Tahoma,sans-serif;color:#1c1d22;text-align:left;break-inside:avoid}
+.xl[hidden]{display:none!important}
+.xl *{box-sizing:border-box}
+.xl .xl-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.15rem;line-height:1.2;color:var(--xc);margin:0 0 10px}
+.xl .xl-h small{font-weight:400;font-size:.85rem;color:#5b6478}
+.xl .xl-ic{width:20px;height:20px;flex:none}
+.xl .xl-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.xl .xl-item{margin:0;padding:0;display:flex;flex-direction:column;min-width:0}
+.xl a.xl-btn{display:flex;align-items:center;gap:10px;width:100%;height:64px;padding:8px 14px;border-radius:16px;background:var(--xc);color:#fff;text-decoration:none;font-weight:700;font-size:16px;line-height:1.25;box-shadow:0 2px 6px rgba(20,24,40,.14);overflow:hidden}
+.xl a.xl-btn:hover{filter:brightness(1.08)}
+.xl a.xl-btn:focus-visible{outline:3px solid #f5b800;outline-offset:2px}
+.xl .xl-num{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--xc);font-weight:800;font-size:15px}
+.xl .xl-tt{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word;text-align:left}
+.xl .xl-url{display:none}
+.xl .xl-prev{margin:10px 0 6px;font-size:.85rem;color:#5b6478;border-top:1px dashed #cfd5df;padding-top:8px}
+.xl .xl-note{margin:0 0 8px;font-size:.88rem;color:#1d4ed8}
+.xl .xl-row{display:grid;grid-template-columns:24px 1fr 1.3fr 36px;gap:8px;align-items:center;margin:0 0 8px}
+.xl .xl-row input{font:inherit;font-size:15px;width:100%;min-width:0;padding:7px 9px;border:1.5px solid #c9d1de;border-radius:10px;background:#fff;color:#1c1d22}
+.xl .xl-row input:focus{outline:none;border-color:#2f80ed}
+.xl .xl-rn{color:#2f80ed;text-align:right}
+.xl .xl-clr{font:inherit;width:36px;height:36px;border:1.5px solid #c9d1de;border-radius:10px;background:#fff;color:#b91c1c;cursor:pointer}
+.xl .xl-warn{grid-column:2/-1;color:#b91c1c;font-size:.8rem}
+.xl .xl-warn:empty{display:none}
+body.xl-editing .xl,body.editing .xl{border-color:#2f80ed;background:#f5f9ff}
+#xl-tbar{position:relative;z-index:60;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:#111827;color:#f9fafb;font:14px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px}
+#xl-tbar b{margin-right:auto}
+#xl-tbar label{display:flex;gap:6px;align-items:center;cursor:pointer}
+#xl-tbar button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:6px 14px;cursor:pointer;background:#f59e0b;color:#111827}
+#xl-tbar button.alt{background:#374151;color:#f9fafb}
+#xl-tbar .xl-tbnote{width:100%;font-size:12px;opacity:.75}
+#xl-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);z-index:2147483002;max-width:92vw;background:#111827;color:#fff;border-radius:14px;padding:10px 16px;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;opacity:0;pointer-events:none;transition:.25s}
+#xl-toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:640px){
+  .xl .xl-list{grid-template-columns:1fr}
+  .xl .xl-row{grid-template-columns:22px 1fr 36px}
+  .xl .xl-row input[type=url]{grid-column:2/4;grid-row:2}
+  .xl .xl-row .xl-clr{grid-row:1;grid-column:3}
+}
+@media print{
+  #xl-tbar,#xl-toast,.xl .xl-edit,.xl .xl-prev{display:none!important}
+  .xl.xl-empty{display:none!important}
+  .xl{background:#fff;border-width:1pt;padding:6pt 9pt;margin:8pt 0 0}
+  .xl .xl-h{font-size:11pt;margin-bottom:4pt}
+  .xl .xl-list{grid-template-columns:1fr 1fr;gap:4pt 10pt}
+  .xl a.xl-btn{height:auto;background:none;color:#111;box-shadow:none;padding:0;font-size:10pt}
+  .xl .xl-num{border:1pt solid #333;color:#111;width:16pt;height:16pt;font-size:8.5pt}
+  .xl .xl-ic{display:none}
+  .xl .xl-url{display:block;font-size:7.5pt;color:#333;word-break:break-all;padding-left:26pt}
+}
+
+</style>
+</head>
+<body><header id="e3-top" class="ta-skip"><div class="e3-row"><div class="e3-l"><b>Isa Town Boys Secondary School</b>English Department</div><div class="e3-r">Prepared by<b>Muataz Azar</b></div></div><div class="e3-bar"><a class="e3-home" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 10v10h12V10"/></svg>Home</a><h1 class="e3-title">Eng 202 <span>·</span> Grammar</h1></div></header>
+
+<div id="toolbar" hidden="">
+  <span class="tb-title">🛠️ Teacher tools</span>
+  <label><input type="checkbox" id="editToggle"> Edit</label>
+  <button type="button" id="saveStudent">Save student copy (.html)</button>
+  <button type="button" id="saveMaster" class="sec">Save master copy (.html)</button>
+  <span class="tb-note" id="tbNote">Tick “Edit” to add practice links and QR codes under each rule card. Your edits are kept in this browser; the saved copies carry them inside the file.</span>
+</div>
+
+<div class="wrap">
+  <div class="school">
+    <div>
+      <div class="sname">Isa Town Boys Secondary School</div>
+      <div class="dept">English Department</div>
+    </div>
+    <div class="fill">
+      <label>Name: <input type="text" class="fillin name" autocomplete="name" aria-label="Student name"></label>
+      <label>Class: <input type="text" class="fillin" aria-label="Class"></label>
+      <label>Date: <input type="text" class="fillin" aria-label="Date"></label>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="bubbles" aria-hidden="true"><span style="width:160px;height:160px;right:-40px;top:-60px"></span><span style="width:90px;height:90px;right:120px;bottom:-50px"></span><span style="width:50px;height:50px;left:42%;top:-18px"></span></div>
+    <h1>Eng 202 Grammar in a Nutshell <span class="nut" aria-hidden="true">🌰</span></h1>
+    <p>Reflect 11 · Units 5–8 · Lessons 4 &amp; 8 · Last-minute revision</p><p>🎓 Unit 5 Learn to Change · 📷 Unit 6 Photo Stories · 🏛️ Unit 7 Changing History · 💼 Unit 8 Leading Businesses</p>
+  </header>
+</div>
+
+<nav id="stickyNav" aria-label="Units">
+  <div class="wrap">
+    <div class="tabs" id="tabs"></div>
+    <div class="scorebar">
+      <span class="lbl" id="scoreLbl">Score 0 / 0</span>
+      <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progWrap"><i id="prog"></i></div>
+      <button type="button" id="mute" aria-pressed="false" title="Sound on/off">🔊</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="content"></main>
+
+<div class="wrap printbar"><button type="button" id="printBtn">Print</button></div>
+
+<footer class="wrap">Based on <i>Reflect</i> 11 (Bahrain Edition): Student’s Book, Workbook and answer keys · Units 5–8, Lessons 4 &amp; 8 · Prepared by Muataz Azar.</footer>
+
+<div class="wm" aria-hidden="true">Created by Muataz Azar</div>
+
+<script type="application/json" id="xl-data">{"v": 1, "student": true, "saved": 0, "units": {"u5": [], "u6": [], "u7": [], "u8": []}}</script>
+<script>window.XL_CFG={"host": "grammar", "key": "xl-g202", "name": "Eng 202 Grammar", "studentFrom": "mp-data"};</script>
+<script>/* External links – numbered extra-practice slots (1, 2, 3) at the end of each unit/section.
+   Works offline. Teacher edits them in the master copy (or by adding #teacher to the address),
+   students only see the finished, clickable links. Prepared by Muataz Azar. */
+(function () {
+'use strict';
+var CFG = window.XL_CFG || { host: 'self', key: 'xl202', name: 'Eng 202' };
+var SLOTS = 3;
+/* Snapshot of the untouched page (self-hosted pages only). Everything above this script is
+   still exactly as it is in the file; the scripts after it are added when the page has loaded. */
+var ME = document.currentScript, HEAD_SNAP = null;
+if (CFG.host === 'self') HEAD_SNAP = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+function pristine() {
+  if (!HEAD_SNAP) return '';
+  var tail = '', n = ME ? ME.nextSibling : null;
+  for (; n; n = n.nextSibling) {
+    if (n.nodeType === 1 && /^(SCRIPT|STYLE)$/.test(n.nodeName)) tail += '\n' + n.outerHTML;
+  }
+  return HEAD_SNAP.replace(/<\/body>\s*<\/html>\s*$/i, function () { return tail + '\n</body></html>'; });
+}
+
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function safeUrl(u) {
+  if (typeof u !== 'string') return ''; u = u.trim(); if (!u) return '';
+  if (!/^[a-z][a-z0-9+.\-]*:/i.test(u)) { if (/^[\w\-]+(\.[\w\-]+)+/.test(u)) u = 'https://' + u; else return ''; }
+  try { var x = new URL(u); return (x.protocol === 'http:' || x.protocol === 'https:') ? x.href : ''; } catch (e) { return ''; }
+}
+function str(x, m) { return (typeof x === 'string' ? x : '').slice(0, m); }
+function readJSON(id) { try { var n = document.getElementById(id); var o = JSON.parse((n && n.textContent) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
+function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
+function has(e) { return !!safeUrl(e.u); }
+function hostName(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'Link'; } }
+
+var EMB = null, STUDENT = true;
+var IDS = [], DATA = null;
+
+function teacher() {
+  if (CFG.host === 'vocab') return !STUDENT;
+  return !STUDENT || location.hash === '#teacher';
+}
+function editing() {
+  if (!teacher()) return false;
+  return CFG.host === 'self' ? document.body.classList.contains('xl-editing') : document.body.classList.contains('editing');
+}
+function clean(b) {
+  var o = {}; b = (b && typeof b === 'object') ? b : {};
+  IDS.forEach(function (id) {
+    var a = Array.isArray(b[id]) ? b[id].slice(0, SLOTS) : [];
+    a = a.map(function (e) { e = (e && typeof e === 'object') ? e : {}; return { t: str(e.t, 120), u: str(e.u, 2000) }; });
+    while (a.length < SLOTS) a.push({ t: '', u: '' });
+    o[id] = a;
+  });
+  return o;
+}
+var pt = null;
+function persist() { DATA.saved = Date.now(); clearTimeout(pt); pt = setTimeout(function () { lsSet(CFG.key, JSON.stringify(DATA)); }, 250); }
+
+var LINKIC = '<svg class="xl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+var CHAIN = '<svg class="xl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>';
+
+function renderView(id) {
+  var host = document.querySelector('.xl[data-xl="' + id + '"]'); if (!host) return;
+  var view = host.querySelector('.xl-view'); view.textContent = '';
+  var arr = DATA.units[id], valid = arr.filter(has), ed = editing();
+  host.hidden = !ed && !valid.length;
+  host.classList.toggle('xl-empty', !valid.length);
+  if (ed) view.appendChild(el('p', 'xl-prev', valid.length ? 'Preview – what students will see:' : 'Nothing added yet – students will not see this box until you add a link.'));
+  if (!valid.length) return;
+  var ol = el('ol', 'xl-list');
+  valid.forEach(function (e, i) {
+    var url = safeUrl(e.u), title = e.t.trim() || hostName(url);
+    var li = el('li', 'xl-item');
+    var a = el('a', 'xl-btn'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = title;
+    a.appendChild(el('span', 'xl-num', String(i + 1)));
+    a.appendChild(el('span', 'xl-tt', title));
+    a.insertAdjacentHTML('beforeend', LINKIC);
+    li.appendChild(a);
+    li.appendChild(el('span', 'xl-url', url));
+    ol.appendChild(li);
+  });
+  view.appendChild(ol);
+}
+function renderEditor(id) {
+  var host = document.querySelector('.xl[data-xl="' + id + '"]'); if (!host) return;
+  var ed = host.querySelector('.xl-edit'); ed.textContent = '';
+  if (!editing()) return;
+  ed.appendChild(el('p', 'xl-note', 'Type a title and paste a link (https://…) in any slot. Empty slots stay hidden for students.'));
+  DATA.units[id].forEach(function (e, i) {
+    var row = el('div', 'xl-row');
+    row.appendChild(el('b', 'xl-rn', (i + 1) + '.'));
+    var ti = el('input'); ti.type = 'text'; ti.maxLength = 120; ti.placeholder = 'Title, e.g. Wordwall quiz'; ti.value = e.t; ti.setAttribute('aria-label', 'Slot ' + (i + 1) + ' title');
+    var ui = el('input'); ui.type = 'url'; ui.placeholder = 'https://… (link)'; ui.value = e.u; ui.setAttribute('aria-label', 'Slot ' + (i + 1) + ' link');
+    var clr = el('button', 'xl-clr', '✕'); clr.type = 'button'; clr.title = 'Clear this slot';
+    var warn = el('span', 'xl-warn');
+    function chk() { warn.textContent = (e.u.trim() && !safeUrl(e.u)) ? '⚠️ Only http:// or https:// links work – this link will not be shown.' : ''; }
+    ti.oninput = function () { e.t = ti.value; persist(); renderView(id); };
+    ui.oninput = function () { e.u = ui.value.slice(0, 2000); persist(); chk(); renderView(id); };
+    clr.onclick = function () { e.t = ''; e.u = ''; persist(); renderAll(id); };
+    row.appendChild(ti); row.appendChild(ui); row.appendChild(clr); row.appendChild(warn); chk();
+    ed.appendChild(row);
+  });
+}
+function renderAll(id) { renderEditor(id); renderView(id); }
+function renderEverything() { IDS.forEach(renderAll); }
+
+function json(student) {
+  var payload = { v: 1, student: !!student, saved: DATA.saved || Date.now(), units: {} };
+  IDS.forEach(function (id) {
+    var a = DATA.units[id].map(function (e) { return { t: e.t, u: e.u }; });
+    payload.units[id] = student ? a.filter(has) : a;
+  });
+  return JSON.stringify(payload).replace(/</g, '\\u003c').split(String.fromCharCode(0x2028)).join('\\u2028').split(String.fromCharCode(0x2029)).join('\\u2029');
+}
+function buildCopy(student) {
+  var doc = new DOMParser().parseFromString(pristine(), 'text/html');
+  var n = doc.getElementById('xl-data'); if (n) n.textContent = json(student);
+  return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+}
+function toast(msg) {
+  var t = document.getElementById('xl-toast'); if (!t) { t = el('div'); t.id = 'xl-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('on'); }, 3800);
+}
+function download(student) {
+  var html = buildCopy(student), blob = new Blob([html], { type: 'text/html;charset=utf-8' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = CFG.name + (student ? ' - STUDENT.html' : ' - MASTER.html');
+  document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  toast(student ? '🎓 Student copy saved – students only see the finished links.' : '💾 Master copy saved with all your external links inside.');
+}
+function toolbar() {
+  var old = document.getElementById('xl-tbar'); if (old) old.remove();
+  if (!teacher()) { document.body.classList.remove('xl-editing'); return; }
+  var tb = el('div'); tb.id = 'xl-tbar';
+  tb.innerHTML = '<b>🛠️ Teacher tools</b><label><input type="checkbox" id="xl-edit"> Edit external links</label>' +
+    '<button type="button" id="xl-master">💾 Save master copy (.html)</button><button type="button" id="xl-student" class="alt">🎓 Save student copy (.html)</button>' +
+    '<span class="xl-tbnote">Students never see this bar. Edits are kept in this browser; the saved copies carry them inside the file.</span>';
+  document.body.insertBefore(tb, document.body.firstChild);
+  var tog = tb.querySelector('#xl-edit');
+  tog.checked = document.body.classList.contains('xl-editing');
+  tog.onchange = function () { document.body.classList.toggle('xl-editing', tog.checked); renderEverything(); };
+  tb.querySelector('#xl-master').onclick = function () { download(false); };
+  tb.querySelector('#xl-student').onclick = function () { download(true); };
+}
+
+function init() {
+  EMB = readJSON('xl-data');
+  STUDENT = readJSON(CFG.studentFrom || 'xl-data').student === true;
+  var hosts = document.querySelectorAll('.xl[data-xl]');
+  IDS = Array.prototype.map.call(hosts, function (h) { return h.getAttribute('data-xl'); });
+  Array.prototype.forEach.call(hosts, function (h) {
+    h.textContent = '';
+    var hd = el('div', 'xl-h'); hd.innerHTML = CHAIN; hd.appendChild(document.createTextNode('External links'));
+    hd.appendChild(el('small', null, '· extra practice'));
+    h.appendChild(hd); h.appendChild(el('div', 'xl-edit')); h.appendChild(el('div', 'xl-view'));
+  });
+  DATA = { saved: +EMB.saved || 0, units: clean(EMB.units) };
+  if (teacher()) {
+    try { var d = JSON.parse(lsGet(CFG.key) || 'null'); if (d && (+d.saved || 0) > DATA.saved) DATA = { saved: +d.saved, units: clean(d.units) }; } catch (e) {}
+  }
+  if (CFG.host === 'self') {
+    if (!STUDENT) document.body.classList.add('xl-editing');
+    toolbar();
+    window.addEventListener('hashchange', function () { toolbar(); renderEverything(); });
+  } else {
+    /* grammar / vocabulary pages: follow the page's own Edit switch */
+    new MutationObserver(function () { renderEverything(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('hashchange', function () { setTimeout(renderEverything, 0); });
+  }
+  renderEverything();
+}
+window.__XL = { json: function (student) { return DATA ? json(student) : null; } };
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<script type="application/json" id="mp-data">{"v": 1, "student": true, "saved": 1796161807946, "blocks": {"u5l4": [{"t": "🎮 Game · Noun Clauses as an Object (Educaplay)", "u": "https://www.educaplay.com/learning-resources/27577893-using_noun_clauses_as_an_object.html", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQ4AAAEOAQAAAABQysQIAAACLElEQVR42u1aQW7EQAhDnQfMk/L1eVIegETBhuyqPfTYWmq0Wk2mOcQ1GMOsxU+X2/8jv/3IbXmtOHFfb2tzu+rGLv+wH6+/9IgVkIhE4fvgNv8Nx3bk/or6VkSURCwStE9Cy80kyGvTljCifHkEKb4Xok4c0ZUEVeDtyNs3mLJ5VKTUJznK9OG+bB5B3+7r+0dV63iVLAQEwRwLclcCL5lHFWngpQDWbuaU9b4iR/XaRc1I9y50jpDTjDoAgcQ9hcmRWcJRVzEGobZaBxdgzTU5QuJQsW2Nu0s4tEOS6r1pUzPMTqcVAJJBRY7oVJFHbSFKvWv/SOYRsBQpEIdWCXjv4k4TERIHpEDfrNxdEdQyrqjed3OEwnQBCIuRiWpdwC28nANwAamJRt2j2KMJAfuNUrtD06keOO2LVWlKbZQvku34EHg03senAVT1dXBxj7jF2O+AXIh675dbGMvNwOO0QZGjmifA3WFR/mEBIMiSzKPn/R/XypBzU+WIZpXvv3oaGa0Ykv2RtcoZRw09RfEZHev6ugWTUCGHPBrbIJtH6I/8C2WwEJITyLubcZSkbpeaqa06Z+DxCmnqCSSdqmzUcVjH9GFVcv5Z1alOAdoUB7pxUiY796ZVuOdEzOZsQnNex7MJqoH1SR8NuUmf8a1p/djxsTGXPuOjYXgNgnoIGcJnfEZNqDyaCmuhm0czR52GIjhOcdEpsfWxMuHQirMrV+1h/3+58qcf+QTQJv2f53tMWwAAAABJRU5ErkJggg=="}, {"t": "🎮 Game · Noun Clauses (Educandy)", "u": "https://www.educandy.com/site/resource.php?activity-code=136eff", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAAB3klEQVR42u1ZUarDMAwzLwfokXp1H6kHCGSW5HTbz/4eQ7DQja5hoDiKLLuxPo4Zv/l/nr+ixrjOsdZYOaP+kfNYeBrn/IvP49vzhf9cQn7UamIeWbC1nJqywA/AtYQLe1EL6ScXNsUG/7UjD1alI34hr4+Yb4R/iTxgTu3C4k8j/m/9eb9s9EcD8UfY6xTMOOPY+mrBHx6Bwgz8FXPc9JRF/IvqFfahw0vwzAVYiAV+KmeIPIHMS+SHC38CoY7+DqRg7QIY5aH/CDsiz1OcPAVIxC7+h8xPKY9utC8e/AH/izA3bLEI+j888Od4GuZOZNIfE/x0CyX4Eh/qj4yoif+R5yH5SR5lAT23wE+pCZYAHXn6h3Th/3Y72Rf5Ly554A+QX8WjxEeLGib597kKsigopMwFHvmXxVfu+jHpRXP66D/0hwUXnVu7UHUhLPC32qtgpIoqqbn4NyF/9f9MYTb5VxYUBxm2X16CVZgJfhkGyQ61dLGEPF38wzY/Obb/l6ia5K/uP4At1E9IEIt6F/8j2xy3/8dGbBft039uzaTsL1HIpf6NbrhJc/o4h1X/lrZn7PwlOk2j+K/s/v8uZ/qNhg//gy24fn/h1P+59WfdLYi4s7CL/v/eb35n/gGs8kEHm+bNbAAAAABJRU5ErkJggg=="}, {"t": "▶️ YouTube · Unit 5 Lesson 4", "u": "https://www.youtube.com/watch?v=KiveAvxnCsw&list=PLv5AKiPiQctDUFMJClYOY78J6jeQ_aLYO&index=25", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQ4AAAEOAQAAAABQysQIAAACOklEQVR42u1aW2rDQAwU3QPskfbqeyQfYEGVZiTH0I98NgMxxiSuPyJGmodc83fHse8j//3IZXEM3yO/b36Nq18rP9k6P/b2+KRH8pdHJSOLW6worlHIwM34q2JF+fsBypk7PtjcWeOVN4dyRXGcycZbUVRipF3RQo8ZMYoOPCaMkRMOMoM/Gk91jsB11/p7qnIdj8ACdblzghaoDwQvOUdW7J3U7Qfy9LqvOEc4o5DkhOlxEqMDVVLsOsjQQss53IIRL0PjKTJDAjFJ3RSm0KOyEAmZHkabenpSYXfJEMaK2ElihDlKDSqPFzU6KV0So3QLm1VQag+6jpZVlOtGEx31iHRH9hbVI4Yjkraz5WBZDz4osjd5oAIFZIhDlKSn6YIq313lwIvM274qsnd6njsNYYLoulNqJbmOkhpTs+/dAjJFp3VFhX34VWRz+jrQuOjmBNEVJRSZQ20NAVCS60hxVjJkp9ibvkhyjljOAChoOUA2OwlqJj7UlXPEjRBIb5sqRgRo4ffTrBKpSkyKXcfGY2Il441aO6j6Otoe43U6rTj86rapumeAr1vsOuzrkugqzGp6b5tMsvs0b3snJsmuayVKh/DchMtWRKIbbU3TjVeBot6bSmq3BmXvwdFVvBXdeyMTYYG/6V3rpZLoTrXD0WAt88bIZPfe5be5Su03Rybsgmz1Fgg0brUGP1N1u8WRyTmCEQLX1TQN3TnqJOuUoYqBS3bP0O/CsPxpC1GQqerR9z9XPveRX0EdGvcuQ4wSAAAAAElFTkSuQmCC"}], "u5l8": [{"t": "🎮 Game · Non-defining Adjective Clauses (Educaplay)", "u": "https://www.educaplay.com/learning-resources/27578268-eng_202.html", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAAB10lEQVR42u1ZwW3EMAwj6gE8UlbXSBnAgCuRclr0cb/iQOCMPBL7I8sURTPYL8fCZ/2f12/kGPcFXDmBGTmz5q5ZXOsLr8e71zP+CnvsyGjHXZ9DT87eHvFX5BVtpj13UcnPz9zLMIo/M7+jADULQjwCr/gTRcHMB0/BKf7Cf4Y6Q2VL8Bjhv/nnz2PDPxoM+CAnz+LwqwV+TgkUcrIFEPxacsm/Ml8USkTpBdMi/1mwSZikfXHOLBZVXTvkn7SfpQpuJPkTAlK45J8BV+fNzrVIOzoUF/0DAmYxeNVCV4EJ/wgqfRA3aZ9wcsHPYZtgzcZDRx76QYKHDWuwF+xuBDFc+F/KmVtAvRT+C0IW+Dkx81HxFv4bSBb9i1RD5YDmT95ffOq39I9of4t/eBzDhD+PiutG1rdIF/zfVA5UPkWh6l/cgkn+K9Vifvzo/1ZBFvzP5AP4pf+Po+JSv4/tI9hTQpjon76tx2rPgebb3GwB26T/NuE/+l8ukAt+DtuINkEV1KaEj/8AJhy6i7WQM+HPx/+R//Z82vgnok0JBrpwasde/m0TPovXCf/tn8c5hfafdR1z8//3uciEerET/lv8d/8y0v/o/1/ysvoWZtO/Pv8337n+DRcFPlskOEjaAAAAAElFTkSuQmCC"}, {"t": "🎮 Game · Defining & Non-Defining Adjective Clauses (Educandy)", "u": "https://www.educandy.com/site/resource.php?activity-code=136f06", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAAB30lEQVR42u1ZQYoDMQwzmwfkSfm6nzQPGMhakjPtqbelCDZMC5NQkB1blt3YH9cd/+d/fH5FrXEtPnFH/SLvubEb6/6Jz+vb54V/lR1jJ8wp/DMLNmzBqwd+AKYJ5XwYop0Ll2KD//E8riEN8Tfy+ijyjfAj/vu7bmHr1Sf+3/nn9djwjxYdjoCZlcUr5uFXi/hhCsRM4C+fTwSSjiz8D58DfJHnjtlZIEMs8NPzUchBoai8RD5d4idIPihbN3cgHnALyAKL+Kfb4fmypQxhFqAQu+ifcZ0siEXxlroXj/jZ+/gf+udEEfh/uMQ/TCjCgXhW8RL/uOCX/lHZEv/QqDTRP9LMwfxddzOqegET/zNhdQsyh/ohPeKnOy+WAD2Mf8WSBX5SDciHFIqL2LwCF/+3iuCiBMIOa4EH/tEUqv6RuTDVC3vkbyFX/FO5JSvablL16F9S8xNVAfYyKRYy8f9mC/Om/9sKE/3zzE+mepluAYzwK4R6i81LCyGP/iUU8OPofw0lTOrXa/5AzZlNR9ey0T+UzS/9z3QeNvg1f96aQh8Vt6RInea37NxBoXzVpRjNzxtwrJ5okUh98Ke6mDPCTSayUfznw6J0vtH85+GffSYnHTxO8+f//ze/c/4LzixGsKvDVrMAAAAASUVORK5CYII="}, {"t": "▶️ YouTube · Unit 5 Lesson 8", "u": "https://www.youtube.com/watch?v=CriJzyomaNk", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAN4AAADeAQAAAAB6HIMaAAABh0lEQVR42u1YQWoEMQwznQfkSfl6npQHBFxLcpZe2ksL1WHDMMwkFyEUyXbk9+vE+/B3hztqPXs+mf3OxFbM8xE/rP84LLQzgROw9U4Crn1PtEUj4cWp/7Fq5wFya7TiE5hH+qMtYs9YEK03Wgp1idjMpbvmqtvrCV8eX0/otV7fhbPtzRHtShksRMvvsejErkoY4JYXbRbU8gR4rye3GwjjIuR106apEsq4YF9wMNFrnLxEy5sF3T70MXMHU0ZcN1ik1zbLZLmRTWwxHK66TXkCAldmuxnBrkpobKwTDq/YIeeu6YCLBnj0W6gC0WaqW5WIKm5hYnh8lcBomJQuQLIgt+10QiDJJ+OM/c7xdbB51Qt/6GrctU5QlkX3DmBYsF2rmmSpAIYhACaFr25DLYNSDGhDFY5t77DbHAh1skm37svYL3QuqJH07nnj6nYa+63mCbLclN+yVLBGq/GXYuLE9J7VrPaxW94c7xlj3LmonMH1loVKRA3BenirSsx3VvOex//54SfUn4VBGMF0FwAAAABJRU5ErkJggg=="}], "u6l4": [{"t": "🎮 Game · Past Forms for Narrating Past Events (Educaplay)", "u": "https://www.educaplay.com/learning-resources/27578537-eng_202_unit_6_lesson_4_non_defining_adjective_clauses.html", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASYAAAEmAQAAAADnvwB3AAACi0lEQVR42u1awY3DMAwTzgNkJK/ukTKAAZ1E0unnHn22xBltkLT5ELJISnLkG2vH/1sf/9YdtUauusm69lq7f8m8Z/8Xc//EO+tT3yqMs9AMfPa1xj13/xj7qsckUgOMFanRSFc/Cqlg1s3wwUhQjS6utftTG3maYTzXXgWwHsMIY+djp2Fv134E1ZB/XPIRvHrPPz8mvMqFZAzkYIJayatSGId8bH0EOoW1JRLCgb++H2NLxqT017dIlZyjDMXVAKNIphKwMfa+LTqlcAQ38PfnYwGBrZu0cJ2MYCFIpMtePX6GgRswrrB2PtoBXu3UAzoZ1wiy63LwAE01NKidj+MpQ5CbIy3yERF8nIBwKR9rx65hoY9Nob1FFwsN8AzCdykrDfaqKkcoPvB2vUzPw+rDwpODYVpBFhRkUjjCJ47Yn3CnB2bQjXPrWvQ65FFhaZYKDUDWvYWXC7hxKj49aoJgybce+qheR6vkq7dDG0A1cfCrMZ8OJO4n9dEojgmAk6Q67seop3o74dGzCpb86lld8qu0eS791WAODlpWVcqy6B762LKotqoE8QSX7db06FlRKCv1jk1ddHeIr4Nf7a44orbV6KCRY41skY/oVrH/L1z0byyTL5d8VDdgHV6ViNCWhwtG8gzLRo0gz0a1yEf05cCfLDoQx9AgMk3iyNEVtyhbWGwgc2BngVEe9VhWlh6B2RxbkdOjn0Orw3YHSVXGIEzyUbacmsiY5nPvMWNVVYURADvJcuM+9aPmyC9l5EwnNbcyPA/AHGSv9SWgLmdXdJwDQ6tzjkW0YxNHHdEB1dAPPAF1OWfFCR2OOoB/nqNlFvMO8CocOBWkY5rqr2oc4KGP/6cjv/utX0o52fyjv6L4AAAAAElFTkSuQmCC"}, {"t": "🎮 Game · Past Tenses (Educandy)", "u": "https://www.educandy.com/site/resource.php?activity-code=136f0b", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAAB3ElEQVR42u1ZW44DIQyLlgPMkbg6R5oDIGVjO1Sj/ejfqrJUhKoBfkzqOA8i344d3/N/Pr+jxshVMzExRiZ2Y+6feD8+fV74pwAX+LhWLWtzx8TO7YG/7Dxwi8W71C2y5rhjOOHn4gJ/+GGHH4Qp/Ju0r00j/OA/fzeW5fHLiv/Un3v+mTb6o1Gmhs0hQRTP2frqwX/ov2QT5IEXaDMt7L8l+1d9tOwoHNTSwv6wNm2OeSksQ0JN+L8oOCH7b/py65KJ/hR+cqZdgBSC+JjkP4WZE+Q/FLqjiWThv8wcxt1XkIryUh7638iRPzAQ0AtC7mzCHzIfgt+JHPG75D80ONx2d9hdDArpof8UnyZS0guiKzIX/pBCcNts503JkYf+N+enwJ/6BX+ES/5zXHhmV2GpoGai/21qgL/UglgMvjb6v1tFS4gQuaj8Wprk/8SsQphdiNjcCRP86lyNfOT/CAprpI/9gXYd5dFOmug/TL3puVJ+VjQnLnvUX6xZFLZevSwX/p/+w+hEAmZXLDCxv7Id6X/KefN0gYz6b69aXpkP8yKn/u0mlx4n06v/PJ7xS+Bd4i/xM2eDF4j/qgt83l9WIz/Jm1H/B/rD5JOvYCd5ZlFgo//f983PnP8C7ek1td7ZoNYAAAAASUVORK5CYII="}, {"t": "▶️ YouTube · Unit 6 Lesson 4", "u": "https://www.youtube.com/watch?v=oFt_w_ZvM-0&list=PLv5AKiPiQctDUFMJClYOY78J6jeQ_aLYO&index=18", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQ4AAAEOAQAAAABQysQIAAACOElEQVR42u1aQW7kMAwT1g/Ik/x1P2keIEAVSblToIcetwRqBDpMcoggiSKZifrpZPw98r8feUWf9dr5HMV67dV3nsKN2Pkvfjy/6ZHOaHdmq048uDqpznHNj9V3HTPqQizEyNidFHLpwj2IyzejOtm9p7qwZOg974zYeLdGHdO5RmyzzqUADkyNl+8cDdZ9v1yxbk432wEaqF7EigF4w65bGJzBt2QuHRNNWKZz1G+uqK2U9xaW7FOWc6Q3xzR1Fke5kDx4Yl1NClxJuwh66EMmazlHXKYNBVhDjHlhYZkiA5aO8iLz6U3E0mjtemIdaQNIwhEyYJqCA/V4blguILE4TVDGvmQVXMixRsMQwOgA3YokrsAKxxqB6nBqoCaEe69BddcNi0Q2mw30e1aSfnFVEyFNlG81wTKB7Jmi92abUeIRxsX0gp6DJ3q/4ZrQjSak+jOdI4pxqKSxgHKGyBgZ4r6/dhOnqQh6x1Qf5ZhaWzEvuwuKdE/OMCpJio/6aA8ymNaI7z/tx0RGw4apPrpQQKzLcSOvifeUp+KTX1cyTC4LGl7kWaMtp05SQmbd7CNfffTFQoGlT3yoOqZzRFiY9pMwl5sqoPDkDGddVa4aiReFKffWEUcl/Z71JF8ofH3vGGQjHRKL0OX7jQ8F4m79JHvoPcs5mu9HNVbJp7sVAgrjb3wChKfejEgd6PodNuQFxTVPUg1pPEcaJegjQYSYg6mnSqzbUnzaqlcrhfE++vvnyu995ANNJQsBI5ccowAAAABJRU5ErkJggg=="}], "u6l8": [{"t": "🎮 Game · Past Perfect vs Past Perfect Continuous (Educaplay)", "u": "https://www.educaplay.com/learning-resources/27578881-past_perfect_vs_past_perfect_continuous.html", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQ4AAAEOAQAAAABQysQIAAACLUlEQVR42u1awW0DMQwT6gFuJK+ukTKAAVck5UvRT54Nixh5XJz7EJQoSkrsV2fF55W/fuURdUY9Xns8YtWXKwcuJ36Iub7i5XmnVwrRLGQD8LKwFEA8RPTlwxJREQFSrqIJ7ABjXZKy4Yyo2CEp4Ei4/gGi4ghMBThaYYwIKaMw2wmC9ta9bR5R6xBjvz+uWqdDjnhyncBrgbfMo9KEVCUqOKGHmF2nPBGtH5WIpRbKQHFwjboBxZbozU3noFQyjTqEFrFA5UDWZMhN/eqodaeYBj0DOFJC0Rdtx6iDyjHGhELBdjNoqQyorVth1hyJOxTcbeoZqAZKpRytFcwpU2VgEtHRxR1v65ZxwzwSkNVVtYIwo7WOVcmyHjUEKXlLBI23ZdRRotXAws7Jb8vXQc8tEdHRdex1Tt1ewrXjg9CJKWUT26XUvanWSRAUaft0fOovTCvsswdnlzdOV+7JkWprm4QhHy63QHdn6lT7w/5INk+tnzFH4kX1iI25cR5xPswaFJoCqddj0xemiE5zBGsa7RaiOwtXp9qirZlq55Gvr5P3prWj307OhSYJMtW6ebxQTx1ZYadiz7g/4vBEbVFc8gwhJbedqXJkd+qR/IOyyXXuzTxiSWpf10bCds4guV7RkcbGdspO2O6PziYitEXKe2dhvBGjeYirx3fqlUw3y80Rp3aElit6qj988+iM6bSN1XZvmM4Z7h0fTcIxQqkZ19i29ejzz5X3feUbytIOGepOhycAAAAASUVORK5CYII="}, {"t": "🎮 Game · Past Perfect vs Past Perfect Continuous (Educandy)", "u": "https://www.educandy.com/site/resource.php?activity-code=136f15", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAAB20lEQVR42u1ZUa7DIAyLxgE4Uq+eI3EApCyxQ1+/9vc0WRpi0lp+HDCOk1p8HNt+6/+8vizHWFfObZYzwveMemvXftnn8e31xH9lHAOYgdwTdoWTT0sDfwHOEJYl+Ayk36w6FBn8BM9tDxfE38jzR+YL4Q+QJ5mDUwg8CvH/T3+eU0Z/OHAKteHTt102j75K8AdXIGfhzz2fRScuKew/NbP4X5d3UkiDgUjwp3IW0hb+hBH5VOEP7inZgjdlHuoU6hZo6D/SLgQTdEIgA1lMgj9kPpXnWCBDLBL8dxLGCv/NotL/IYKfgmMwz22koT8i+IP51yg+0J9oO6Hif7zNJ8jDLBDMAgr6CcNs1EzuPPyDq/C/3Q4CCdQv50aL4IfaV/ELCTKoaB2HzP47ay5qJryEIRdo8B/VikP/8afugm8V/QfbcW3pOZmLg0WlRv4t/b9bQFUFwA65in9rqzwf/r+j0Mi/5P9GCigJOiWACn7SnjWjdRTRdNLQH+bcCoH+n00JkfzVyZf6g0aos6hX8T/Hf8ZDTo+Lluk/c3j3EkkhlfoX3c6+thH9aFL9W7ZAT/5iUb+F9j/81iJW8fyiIfT95Z7sf+r0f5rqg4240xHqLKyi/7/vm99ZfwNS80Wr6RhT0QAAAABJRU5ErkJggg=="}], "u7l4": [{"t": "🎮 Game · Reduced Adjective Clauses (Educaplay)", "u": "https://www.educaplay.com/learning-resources/27579052-eng_202_unit_7_lesson_4_reduced_adjective_clauses.html", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASYAAAEmAQAAAADnvwB3AAACjUlEQVR42u1aQW4DQQhDnQfsk+brPGkesBIFG7ap1EOPjdVVFCWbvTgGY2AsfnHd9v/Un3/qWF4rPF/5GXf9vvJrxNn1m+37w35z/dWnEuNONIXx7IKW74B8X5EvIhXAmEytZPMKEBpAWvwWxmNLB+NOdIWRYC/wCOxCGIu1Sj1jegYg62CsfCyMDuJ2ICXzK/JUIx9B3Nk/vkR0ldehlnoiGh6DFFeFUchHm+yDwBZwZ+FopX1/HvneAC/mZqBQklOBWKW2uCFQizvUx7uLZt5XiNWFvIOQIh9h54rBKpESsXpYEzctK8OVflXJywUiEyRaKWp/LuyoLFsjVhcAUnmK1qvilaZOIh9LWJI7ePJ8d9Bq3YaECEYaAKN5A49BaNNFSmjOZkFES1Vx2xjrvkvko01L5fADBZmiaqOuAh4AOUhXAxcHe2PGsYCGrho9KrTUeZODDtbNW2OegxJJkSGJyMogswo98nQczEraVHq5vq+Qj+Srm45JRlvDr8o8x7rfhwFocjGmg7tTiFW0/NAc4kVifmtA3h/jgr1hWPZEjr3k6X9AQ3OYj0SK2uEc6dTN0NAc6xErsw+WgCZnHZH62E4ADXIvPtCGoEd2jfkq+8eXEmkoi3Djl4hfZR1k0Q82U892gLZcYS7nNtzBwvVubsGfa+gqsdgzNH7mAE+zLLALYJQ+WgqT08aVBk+gf7QeiWOy0S3zsCniVxGoTrPKYSN3rKuPCoTK3mr3GQD2jNxIyvSPL+c66HCwGvAxP1tj3xHD2gt39kx4tM48+NDacftlaGXOrsyaY8TWqEJS5zq4Te69wJgfCpHIOavoMfLpATJR8yeZcx2ceHApgI1VC5GGX/0/Hfn+T30CxzK97prIHm0AAAAASUVORK5CYII="}, {"t": "🎮 Game · Reduced Adjective Clauses (Educandy)", "u": "https://www.educandy.com/site/resource.php?activity-code=136f1b", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAAB50lEQVR42u1ZQW4EIQyLygN40nw9T+IBSCm2w1bqobdqZWnRrDQDlwSM7WSj/hw7Puv/vL7ijLGeWs+OOE9V7lmYjWd/xd/j3esn/ufkMSrxsmLPPGGfdMaZXR7xI+CqmGfbU4kwBRyKTfwLsOltrzSMvyM/PyHfKH7gf/GiA//FTyP8N//8emz4R4MbDsCcWxxPzMuvFvjhFQByIAF4GauXLPYfnMmHLIrgTwpKxAQ/iQ0/0R7xgvIy8umCn2jlDfiHM2AecAq4BR78T9klYbaKnUQGVcwifuFfmOdL9rlY4Eduk8jf4hwyP0TBBP+Ik7S/r5DpLIbJ/sv/iHbEP0wqTfwP2Z62X+ApqkDPW/AnjiDkH7Tz9A9pg592O63CtS6Qpgv+secofnGLQT5KyoV/5CL0qUISKowsPPwPq5UUhVJ2I3gQJvgvOWceAfy/ZkSqFv5Bhr/rF7Io7VCa+Dc65/hh/kEvqorMAz8oGFOcg1twSwCj+CFb606xeGkjZOHfAKFEFXD9v0g1bOrH7j+IP0FBaufO8un/xI//J50Om/jVfy41IrqXKAi51L/sdm4CflT7fzXlvPrn9dIvFvXbaP9B/iku2m3+0wr/ebsoeVX4CSf+eVTFvzpCrcIu/P/5f/M9698q41CjplX4yQAAAABJRU5ErkJggg=="}, {"t": "▶️ YouTube · Unit 7 Lesson 4", "u": "https://www.youtube.com/watch?v=NT13Q8fyzuA&list=PLv5AKiPiQctDUFMJClYOY78J6jeQ_aLYO&index=11", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQ4AAAEOAQAAAABQysQIAAACh0lEQVR4Xu1aW24bMRCjIgH+1AI9QI6ivUGOFPhIvYH2KLmB9tOAFhOQs65bIGi++jGohcDIwx9Lc4bkjJIM35zj5bt3AM+3fH2en8v/9LkknrVgS2kFNuzJv1JKJV6TwMyymY020WY1G8ijZbM8mv9pRizvnVzkATJS+7HgWLYJiLLIQlY7sDkoG791XTCOiMDP8eOn7W/Y11mSoT0gBUOkx602gfzxXoBZrdSOfS1ssR606o6U0nKyVfbVoYHSlwIiotb5yYMEnfoGUAB1omkdEaH2TPWGUbcpC8bXoOpNRHKiPiuhiaZOXOdrSI7ES3PRnlK5LJ/12gtZdWBI0PP3WckOC280L7yIiMz6JKju1IgsEjRrD8qRglyXsImgkynOgkE5mnSdMyRMZqFGbz0lImTVeYGx2O5MMXuzCNVfwVKQO6z3EWXcMyp/R92LqnWzag6Sz9JwhcsdKm4f0WRBUsiL2HGColad+kVxiMOsu60iRFREfHKlBeE6849sN6ofwenwhODlJ92L6UeU5smZiCuFsqc8OJVf9GMeLeAuiIgudp31Smhox4KLBiUAt2ULOvFBlabX5nOfp/GY2y3t6waF2lvJJz6XbqWIcJmBVXcswJ7mvk5sNy7r2mXgttw3eAFTkJuRZr1GxdNw5G0V1GF/7RZ8pnC580k2YNX9sQvyhYkmC7IT04+0C5LQeaV59pboaZ8fTxkedxM+urLSlOscTlREfsMiJ9Lop1bylX48jh7SfLwa71w+Vhu4vZ7Lk4Ap6O6ww5eQJIjfaCd5br2C+dHjbqIAhSq3KUJcNV9EzHXKDLqb0OHVni4mmLpdwKNlhvT8D40vT8RW+/t5IvqXTH8CaXZkLpy9IJAAAAAASUVORK5CYII="}], "u7l8": [{"t": "🎮 Game · Used to & Would — Past Habits (Educaplay)", "u": "https://www.educaplay.com/learning-resources/27582339-eng_202_unit_7_lesson_8_unit_7_lesson_8_used_to_would_past_habits.html", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAT4AAAE+AQAAAAA8Q0GdAAAC7ElEQVR42u1b223DMBATqgE0klbXSBpAwFVH8uz8FOhviRpB0CT+oe9F8tQWv7tO+7/x79+42736nm2sMyL2PPnF/X72WPcdn+b5ar+8/sKNie6i7zufEwHi1fAE8mMPPAo71IC2bogT/o1vXiux3+jfn3Zmgidq5DmA3zxP4DfWjLgz6ljI5EawWch6CLaokdjRAf8i7VngWc4H76Z1rR7+08uzh/PaCGtm+EKs84/8edSI86vrC3DEUTlXcAcrne3dMNYcWx3hzqaN4ZUdjNh3RtwPNcK61McS5oyq6BzcwzHDGes7o3dDxFnLIC2Z/IFR7pfhi2nM+YV5rVnGMr/fnGHYzTqiXExMfewk9kVSajivJawmRxUL+SRYDC+E3jLWiXGob6OBL7Y1RrmZxhryKiFDcCP6Lyen8PTMcLasrtk9UdQZbrD01S15OOY1XAV1sFbETPnfLNXHK7WgsqfYC3i45LYd6ih5xXAfcPKOZm6LGoz0ACDbGlsZ4bPXOU4uSWw1bXkpTRZKsRfDeZ0TOXsasZd/wt9nWPLwTSOlETtD3MtqkPgyVJqL7Asv5HaIjROya6yJ66HiMI7Wsx3wrOsiJ8zw0llQYRDdlJ+GGQ4yFtQdnNpS2am7ObgN5zUmsswEuWdSXlyCWO65DskJjTK9i5HKPrLUXCm7GgV1e7W2ehpMck8HiSObXLRMwik2Dj3iN7lO0VFZ38/TQDc7ls5wGcKvUVY73HgSwNQP58EMVLdUdq32kP/h6RZWM68eDpOczY2LP0P1EaLcgD87NfVH6B0znIRkfXJyOociKnuaMtI4ZaDRI2U3A3Ux7WZbPiFrWV7K4ybxUWzbswoMOo/ltDq5cXy9FLpkJCpc8PVadHJ+HduzhfMxDOmlaBMk0R2u582YyQDbiPo9ezZMUde85qqL1U1H5VijPvLNZu16cFjFlaXobCFPzy6exmkfO00dXXDt4UGTcD5IaR5q+WU5r///acD/xm9htrTowFPe8QAAAABJRU5ErkJggg=="}, {"t": "🎮 Game · used to vs would (Educandy)", "u": "https://www.educandy.com/site/resource.php?activity-code=136f1e", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAAB50lEQVR42u1ZwW3EMAwT6gE8klf3SBnAgCqSyl3bx/2KA4EzgiCxP4xDUZQc+XKc+Kz/8/oVNUbuUQ9za3pkYjbW+YrX493rhX8JcPIT6rUmTyzMXB74a59HQQ39qx0z66pvGU74+UL+8MEOfxGmdn4f0r4mjfCD/8X8wo9XPFjxn/pzrT+Xjf5oIH6bQhTP1frqwX/ovzYc5EEUaDIt9h9hO/P8kE2lA0w67L/Ep/Yc11RahoSa8L9lE2yZQK7ghS6Z6A/Nz1IInJDyIxZc9l8BW3e6CFLoiiaSQ/wycgke8ftMxMdE/xs5hIiJgFEQCmcT/xDUTxmJe6zh4h+mDA/ustAilYf+F1rVLKAQShiSJzojWOgn1Qbmv4MX/D/TxH/CvCFnCfxdv+BHDBP/BrVntsquwlJVgIv/HCnmL9aPm4VMV/EW/D8sGMl5ZC4qfygRW+iPnA9t56Ic8UPqF3j4Z0llSPDb/1+0Qy7119x3/SXlwQxVdLngPxD/kPIrFtoIOeDvmkVp69HLcuH/3X8YNKJB2VEuMNl/uZ0UfxS8eXeBfPpvjy5uVzHJXrRR/7N7KWHn/7v//Ct/CfxMI/xHhy+XYmHxOMPo/GWr/0A7kV79H+iPukAE3+aZLSAb/f+cb75n/RvBWDZgPy9BQAAAAABJRU5ErkJggg=="}, {"t": "▶️ YouTube · Unit 7 Lesson 8", "u": "https://www.youtube.com/watch?v=EMTVkxupzxQ&list=PLv5AKiPiQctDUFMJClYOY78J6jeQ_aLYO&index=8", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQ4AAAEOAQAAAABQysQIAAACOUlEQVR42u2a0W3EMAxDhXoAj+TVM1IGMKCKpJwe0I/77BFocCgSJx8hJD9RSiPfHTv+H/nrR+6oY9yxZ+pvrYy6MxM3Yu2veHt80iOlaJWyca9dL18q5jXyqsvSUrrqrqMivHzp4knpgqhejOGrKFNCJA1hQuCcFd3YUNhEeeF3Rzorwsvz/WOKFhCiRc99JNat3z9X1vWhZAMZBs6TGciQGWbd5gmSLS+WoaXLpp8nGVSSUGFraULXnpdg7ph1qqqQNpF7DFlpJMwts44pVxaIWlSPtAiBnvSW+aGE1OWDdEsyMN9QUpVjdA46H7KshlmnGG1soqT/uWhcY8jBOpKBrNvcTewpFs1DI8KUDEEtO0TvfKwdFg0VjeMWKGpp+4xnZxmSoRQFrcJg7kUHCxpNneqmSZBhaI9Kz+AaI76/yutTWxE1WlZP1nWLJz60WaXxbgYaxkit0LFzKYMKesPvpalTTcCh/epgnQUDWXw999F1GqX1YLzXPeuRcCd6a/a4X2ZEnh0fdhCsHcvQeFokFllH1kWnGVjXlKMpIgCXb4x2D1Qf4yrceXYTfPmeFQvaWiTYTRWxHi2Z7aFkk+XzVNS4O4mn1i/UqrvSu+dasqzRc61QHrrOVO/eNXF681C1nWk89z5jkzhf92wnJy/f+HpW/MQodhh/48NHsZ46qj+ikTBW1P5Hg/0tRzfT1XurXT0DBwUI3DNl3c9A+NJ59tfYnjnYsu5M6g7ARW/Puff/f658+CPfnHkH4MK8Bk4AAAAASUVORK5CYII="}], "u8l4": [{"t": "🎮 Game · Passive Voice with Modals (Educaplay)", "u": "https://www.educaplay.com/learning-resources/27582726-eng_202_unit_8_lesson_4_passive_voice_with_modals.html", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASYAAAEmAQAAAADnvwB3AAAChklEQVR42u1awY3DMAwTzgN4JK/ukTyAAZ1FSkkPuEefDdEgCNw0H4KWRFE2f+Pa9v3q479adq62RvPpa2wb1r25n5fnZ/xnY//YO9enfhVADta2bPdpAXAemB54z5sAG8Cfj/FAOzwejIfKgws8HqTAuIJiEYw+QZmd54EWJB6MgV0I42L4Bn0W6AKaCWGMeARAByLHHWy6TDxWXv3vFsmreU3mGfBosXVXUhwV5vl7FTGYlPHpFZ6M1ufzmKUfGXVy91ISoFxGmhXYq6yMLTLMvAVPD6mDp0LO4c1iEa8odVArmVol6qNR58S6U8amMKCik6gdkXZ8pRLYoBJplrQq8MhIZLHAdkUu7XecasRjwEEAJkagQ2BK8Ig9maUf9YLF0dhh4V8FDdDnZh0EwI28GlQCuApGZ61HYKJfLq2ORKSgV1vp1VY5loUjgJtp1EdAiy3qN8xRa5PxOqJKwuLAmo1VinON2lH9vqU4J7oIzFxL1MdRrQeV6mDmuTiV6K3o4QCO2W3jWBIqwGP7a+BYSrjpWGto8nTh0kOOOmJ2m1cKPIIsh3vccj4wYJtTGEyNeCSD7JG5YxmhRjNZQpOTtWuaQwGAqHTqAZm8ShmAGUeKHJfROaVtIipLD9D0SHXnMv1jkJj37a96ygMFHil1kj765NCuvCRmAas6qX7V/Ul/lSlXJR7tRaOiB4Egx0sJH8ASDqCldq05iITXUbmF1fDSrlb2jol4yEwyzulGDeayE9HwOtgOp3Vc1txrnMqc66hNWz3jZQgInXmgzsGRFU46BiWB0tkVWnM0dnZOeap9FjnXgUaDg490A3yXtNM518HpVYUk0yzbSZVzHd/TkY/+6hdt28yFwxiaKwAAAABJRU5ErkJggg=="}, {"t": "🎮 Game · Passive Voice with Modals (Educandy)", "u": "https://www.educandy.com/site/resource.php?activity-code=136f29", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAAB5klEQVR42u1ZQWpFIRAb6gE8klf3SB5AsJNkdNHF35USqLTlvyeFOMYk44/zcez4n//l+RU52ho7RjtzR/7H3P3gbYz9FZ/HX88n/pHrSORcTyKfCTuX0/JpeeAH4FzCiiw+FqI3i5vign+BNlX2Mw3xF/L8FfON8IP/+JvMiTy5evThf+nPjx8b/dFg/UGYnhI6ol99teAPj0B0KE+CTwq1VVMO9Z+JnGXHXgTB5xK0EAv+JH6oTbIlzQvOS+TdhT/kCWm/+QbhAbuAU+Ch/yg7Kn+ui8mIXfRH5qstuBGI+3I8+A/akDNbmkPlhyl44J/txs5nZNIfF/xxk79Obj4eyNF0yT+qPyP0eC6gLOShn7QwMUeVZ36YPvynW3EhTKGjiNRd+K+2K5QigioKC7M5v3HbFmhmUP/pBcfEvwZhHwkR3nIjmot/MTlLSPGZx0FNpUt+Q4RYdQskRZUKufS/Ww37y/+1CpP8X80XUhAk6LYALvjPsy0NNi8VhBz4j24X+WG+WyxdSpj4l+4fghGuspCaepf8w9gct20Zwt9s8Ov+WZeHU7KvE2HT/xKzWuB25Fx1KWd0f777fP6lpn4b1Z+GKy1SF8+DbMT/StGCbXX/U1SX+So5x3NhF/3//37zb+a/AX0pSPnhmtxAAAAAAElFTkSuQmCC"}, {"t": "▶️ YouTube · Unit 8 Lesson 4", "u": "https://www.youtube.com/watch?v=fc8CBy0A0JI", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAN4AAADeAQAAAAB6HIMaAAABkElEQVR42u2YQWrFMAxERX2AHMlX95F8AIGqmdGHbtpNC51CzSc4P5uJMnqSHPX5yvh/+L2HN3qtG6vOuhvXKvwVO9/ii/UbD1vtbtWttje84uVacN96qu0wdkghr++fI9nLWi3jiZBGxh9Qm+NeyHZWS6Mebk4xy4x9Kybsjz9fJsw6yq8CvvbgzVHtKQH2OYt7XTNcnfCUGNsKW3M+IMNyje0EdoBwipWiX8HTt9nxDJSGjirDW85Z1mphhk6xKziEN8G2Pv16sZfhda0Od4CQofDiZ+vbEAQuuwWKTySdLcEOzQCRyRRLxty0OlAnO8YBAqzr6ttEfiHXIJV8sHYCmYABRyIRZ1/ekl3yKqczecPWCWi60INxU8o40z6Bn15zLltxghcGtlVbwwQSTCOPKxM0Nu6liqbJVx2O7exwp0wAuUKE91ymCULdgqqw88yrwyXYlUywrWU6q2FmhVzBVsFc7eZEtuVe77OaoUG+6kV6nzHKtBokgVzTLAuhgMW3WNQ48Drz9v88/ucfvgP8G4dmqsbmugAAAABJRU5ErkJggg=="}], "u8l8": [{"t": "🎮 Game · Reduced Non-essential Adjective Clauses (Educaplay)", "u": "https://www.educaplay.com/learning-resources/27583066-eng_202_unit_8_lesson.html", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAAByElEQVR42u1Z240EIQyLjgKmJFqnpCkAKRfbYe7xcX+nlaVFaLSCnwCOY2cj/xw73vv/vH9HjZFrXzUzYtYcmViNuT/i7/Hq/Yp/1jkq/sw17sC3zsIj1JZF/LjwO/rC63PluLEynOLHLAhV8BtwSr/4mQJ4ggvIMYof+Gf8TyJY4Z/8c89f04Z/NIiWJG1upMBsfvXAfzzgYQoDP1z0iF8Xzi8uX8ULb3FZxF8xr9GvkMplUagJ/oGZJwUe8q91G/7B/Qs5kEBPLTbRP0qBJRQpEXQcD/7hwC+KB1TeChuFOFzwQx0NwIhCqeL6IUzyV2VrHf5sI+Chf8Q/ZFGFLfzrXBb41w9hHrLz4N/FfwH5TUHZitSJ/ydLQJ4sSMmhISKywL9sY7tI+Rcj/C/VXx1ELn4rI0zwL6sVMo9H//e06Z9IPJ8W0GkEmdRfVi5euIhUXix9/IsaPo+KDiP9T82pttv3FlDrUhP/24l8f5VjH/2j/sNkwQ0mAnKhdalL/4ee8TuQmAVO/bctLF0dPBVpGvU/j3OfZvj/0b+VkTzmJZziR/AthJTOaaUflvw7iq/6bzb8T/5pF7Ao55qCnPrP7/83X7P/CRCzMzYv1JzaAAAAAElFTkSuQmCC"}, {"t": "🎮 Game · Reduced Non-essential Adjective Clauses (Educandy)", "u": "https://www.educandy.com/site/resource.php?activity-code=136f2c", "q": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAAB20lEQVR42u1ZwW3EMAwTmgE8klf3SBnAgCqSiq/o437FgUCNIMjZ96AdiqKUyLdjx//6H6/fUePKlbmuu/9+ZWI25v6K9+PT64V/CnDh18+675iYuT3w1zlfBXWs1C5G1lXv4nLCX2gjuAXM+uEHYQr/Ju1r0gg/+A/84n+F8LLiP/Xnnr8uG/3RqKOmihaFKJ6z9dWD/0BenCHstYeeazItzn+PpOzMIztKBzXvoj+9kSL8UFqGhJrwH5zfpD0OnLHcumSiP3Q+rZ/75DKGgwV+BmzdkQWaQph00R+cuSJXW5CKbr4LC/7TvKX4n3yWi9g2/JF4IoTJfI3p4n9EdcWsLLSSgof+Q3agOfRsiw9xMrIFf1A2PprP4E3JkYf+w7w9nj9P/YIX4eJ/aPhfXjqo/x0FDvEL2RHzUT8uRUS46L9gyzAMZC4qfygRe/hPNhzkP3H+3JHstIf+NObcx/+znXKZ8F8WujMvHkSkNOE/jrpDgMqvWriNkAX+6JpxP/5f/seD/91/CEooaxbauY4Il/5PNn8YvEwK9/Tqvz3MV/2F87fqP4dKmB8r063/PF/5qzvqaYRfho2BnEoKTvzv70fzmDej/g/0R/qJ6zHPdHQ2+v//ffMz69/UuDipHAh8NwAAAABJRU5ErkJggg=="}]}}</script>
+<script>
+(function () {
+'use strict';
+/* Snapshot of the untouched page source, taken before anything is rendered,
+   so saved copies never contain generated content twice. */
+var PRISTINE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+/* ================= CONTENT ================= */
+var UNITS = [
+ {
+  "n": 5,
+  "title": "Learn to Change",
+  "ico": "🎓",
+  "blurb": "Noun clauses as an object · Non-defining adjective clauses"
+ },
+ {
+  "n": 6,
+  "title": "Photo Stories",
+  "ico": "📷",
+  "blurb": "Past forms for narrating past events · Past perfect & past perfect continuous"
+ },
+ {
+  "n": 7,
+  "title": "Changing History",
+  "ico": "🏛️",
+  "blurb": "Reduced adjective clauses · Past with used to and would"
+ },
+ {
+  "n": 8,
+  "title": "Leading Businesses",
+  "ico": "💼",
+  "blurb": "Passive voice with modals · Reduced non-essential adjective clauses"
+ }
+];
+
+var ITEMS = [
+ {
+  "id": "u5l4",
+  "unit": 5,
+  "lesson": 4,
+  "title": "Noun Clauses as an Object",
+  "obj": "🎯 I can use noun clauses as an object correctly — with statement word order.",
+  "rule": "<p>A <b>noun clause</b> is used in the same way as a noun or a pronoun. As an <b>object</b>, it answers <i>what?</i> after the verb.</p><p><span class=\"formula\">that / wh-word (who, what, which, where, when, why, how) + subject + verb</span></p><ul><li><span class=\"ex\">I stressed <u>that it was risky</u>.</span> · <span class=\"ex\">I don’t understand <u>what you’re asking</u>.</span></li><li><span class=\"ex\">I expect <u>that she’ll complete the course</u>.</span> · <span class=\"ex\">I know <u>where she lives</u>.</span></li><li><span class=\"ex\">She explained <u>why we had to listen to the lecture twice</u>.</span></li><li>Noun clauses with wh-words use <b>statement word order</b>, not question word order.</li><li><b>what / which</b> can be followed immediately by a noun: <span class=\"ex\">I don’t remember <u>what kind of shoes</u> he was wearing.</span></li><li><b>how</b> can be followed immediately by an adjective or adverb: <span class=\"ex\">how <b>old</b> the building is</span> · <span class=\"ex\">how <b>quickly</b> he learned</span></li></ul>",
+  "visual": "<div class=\"vis\"><h4>🧩 Build it</h4><div class=\"chips\"><span class=\"c c-s\"><small>subject</small>I</span><span class=\"c c-v\"><small>verb</small>don’t know</span><span class=\"c c-k\"><small>wh-word</small>which university</span><span class=\"c c-s\"><small>subject</small>he</span><span class=\"c c-v\"><small>verb</small>goes to</span><span class=\"c c-g\">.</span></div><p class=\"note\">Question: <span class=\"ex\">Which university <b>does he go</b> to?</span> → Noun clause: <span class=\"ex\">I don’t know which university <b>he goes</b> to.</span> No <b>does / did</b>, no inversion.</p></div><div class=\"vis\"><h4>⚖️ what / which + noun · how + adjective/adverb</h4><div class=\"vgrid\"><div class=\"panel a\"><h5>what / which + noun</h5><p class=\"ex\">what <b>kind of shoes</b> he was wearing</p><p class=\"ex\">which <b>university</b> he goes to</p></div><div class=\"panel b\"><h5>how + adjective / adverb</h5><p class=\"ex\">how <b>easy</b> it is to make friends</p><p class=\"ex\">how <b>quickly</b> he learned</p></div></div></div><div class=\"vis\"><h4>🔀 Noun phrase → noun clause</h4><div class=\"chips\"><span class=\"c c-g\">I stressed</span><span class=\"c c-o\"><small>noun phrase</small>the risks</span><span class=\"arrow\">→</span><span class=\"c c-o\"><small>noun clause</small>that it was risky</span></div><div class=\"chips\"><span class=\"c c-g\">I don’t understand</span><span class=\"c c-o\"><small>noun phrase</small>your question</span><span class=\"arrow\">→</span><span class=\"c c-o\"><small>noun clause</small>what you’re asking</span></div></div>",
+  "tip": "After the wh-word, keep <b>subject + verb</b> in statement order. If you see <b>did / does / is</b> jumping in front of the subject, it is a question — not a noun clause.",
+  "bad": "I don’t know where does he live.",
+  "good": "I don’t know where he lives.",
+  "qs": [
+   {
+    "q": "I don’t understand _____ left early.",
+    "o": [
+     "why he",
+     "why did",
+     "why did he",
+     "why he did"
+    ],
+    "h": "ترتيب الجملة العادية بعد أداة الاستفهام: فاعل ثم فعل، دون did."
+   },
+   {
+    "q": "I remember _____ I felt that day.",
+    "o": [
+     "how",
+     "how did",
+     "what did",
+     "how was"
+    ],
+    "h": "نستخدم how لوصف الشعور أو الطريقة، وبعدها فاعل وفعل."
+   },
+   {
+    "q": "We know _____ he lives.",
+    "o": [
+     "where",
+     "where does",
+     "where did",
+     "where is"
+    ],
+    "h": "بعد where نضع الفاعل قبل الفعل."
+   },
+   {
+    "q": "I can’t stress enough _____ important this is.",
+    "o": [
+     "how",
+     "how much",
+     "how does",
+     "how is"
+    ],
+    "h": "تأتي how قبل الصفة مباشرة، ثم الفاعل والفعل بترتيب الجملة العادية."
+   },
+   {
+    "q": "I don’t remember _____ shoes he was wearing.",
+    "o": [
+     "what kind of",
+     "what was",
+     "which was",
+     "what did"
+    ],
+    "h": "تأتي what kind of قبل الاسم مباشرة."
+   },
+   {
+    "q": "I was amazed at _____ he finished the test.",
+    "o": [
+     "how quickly",
+     "how quick",
+     "how did quickly",
+     "how was quickly"
+    ],
+    "h": "تأتي how قبل الحال quickly لوصف الفعل."
+   },
+   {
+    "q": "I couldn’t remember _____ . (Final Revision 2025)",
+    "o": [
+     "what her name was",
+     "what was her name",
+     "what name her was",
+     "what is her name"
+    ],
+    "h": "داخل الجملة الاسمية نستخدم ترتيب الجملة العادية."
+   },
+   {
+    "q": "Which sentence is correct?",
+    "o": [
+     "She explained why we had to repeat the task.",
+     "She explained why did we have to repeat the task.",
+     "She explained why had we to repeat the task.",
+     "She explained why we did have to repeat the task?"
+    ],
+    "h": "بعد why نضع الفاعل ثم الفعل، ولا نستخدم صيغة السؤال."
+   }
+  ]
+ },
+ {
+  "id": "u5l8",
+  "unit": 5,
+  "lesson": 8,
+  "focus": true,
+  "title": "Non-Defining Adjective Clauses",
+  "obj": "🎯 I can identify and write non-defining adjective clauses correctly — with commas.",
+  "rule": "<p>A <b>non-defining adjective clause</b> gives <b>extra information</b> about a noun. It comes right after the noun it describes and is separated from the rest of the sentence by <b>commas</b>.</p><ul><li><b>who</b> for people · <b>when</b> for days and times · <b>where</b> for places · <b>which</b> for things.</li><li>Unlike defining adjective clauses, <b>that cannot be used</b> as the relative pronoun.</li><li><span class=\"ex\">The chart, <u>which includes data for two years</u>, shows changes in online learning.</span></li><li>The extra information can be <b>removed</b> and the sentence is still correct and clear: <span class=\"ex\">The graph has interesting information.</span></li><li>Do not add a subject after <b>who / which</b> when the relative pronoun is the subject: <span class=\"ex\">Greta Thunberg, who <s>she</s> comes from Sweden, …</span></li></ul>",
+  "visual": "<div class=\"vis\"><h4>✂️ The removal test</h4><div class=\"chips\"><span class=\"c c-s\"><small>noun</small>The graph</span><span class=\"c c-x\"><small>, extra info ,</small>, which shows how education has changed,</span><span class=\"c c-v\"><small>verb</small>has</span><span class=\"c c-o\"><small>object</small>interesting information.</span></div><p class=\"note\">Remove the part between the commas → <b>The graph has interesting information.</b> ✔ Still complete = non-defining.</p></div><div class=\"vis\"><h4>👥 Choose the relative pronoun</h4><div class=\"vgrid4\"><div class=\"panel a\"><h5>who</h5><p>people</p><p class=\"ex\">My friends, <b>who</b> are living in Chile now, …</p></div><div class=\"panel b\"><h5>which</h5><p>things</p><p class=\"ex\">Design, <b>which</b> was the only subject to decline, …</p></div><div class=\"panel c3\"><h5>where</h5><p>places</p><p class=\"ex\">the restaurant, <b>where</b> we ate dinner, …</p></div><div class=\"panel d\"><h5>when</h5><p>days / times</p><p class=\"ex\">Friday, <b>when</b> we first met, …</p></div></div><p class=\"note\">🚫 Never <b>that</b> between commas.</p></div>",
+  "tip": "Two commas = extra information. Check three things: <b>commas</b>, the right pronoun (<b>who / which / where / when</b>), and <b>no repeated subject</b> after who/which.",
+  "bad": "This chart, that is based on data from 2012, shows six main concerns.",
+  "good": "This chart, which is based on data from 2012, shows six main concerns.",
+  "qs": [
+   {
+    "q": "The teacher, ___ is retiring next year, has taught for 30 years.",
+    "o": [
+     "who",
+     "that",
+     "which",
+     "whose"
+    ],
+    "h": "نستخدم who للأشخاص، ولا نستخدم that بين الفاصلتين."
+   },
+   {
+    "q": "The restaurant, ___ we ate dinner last night, has the best pasta in town. (End Sem 2024/2025)",
+    "o": [
+     "where",
+     "which",
+     "whom",
+     "who"
+    ],
+    "h": "المطعم مكان، وأكلنا فيه، فنستخدم where."
+   },
+   {
+    "q": "The museum, ___ I visited last week, is located in the city center. (Blind 2024/2025)",
+    "o": [
+     "which",
+     "where",
+     "whom",
+     "who"
+    ],
+    "h": "المتحف شيء مفعول به لفعل visited، فنستخدم which."
+   },
+   {
+    "q": "Which sentence is punctuated correctly?",
+    "o": [
+     "My sister, who lives abroad, is visiting.",
+     "My sister who lives abroad, is visiting.",
+     "My sister, who lives abroad is visiting.",
+     "My sister who, lives abroad, is visiting."
+    ],
+    "h": "المعلومة الإضافية تكون بين فاصلتين."
+   },
+   {
+    "q": "Which sentence contains a mistake?",
+    "o": [
+     "My cousin, who she lives abroad, is visiting.",
+     "The invention, which uses body heat, is impressive.",
+     "The school, which opened in 1990, is expanding.",
+     "The movie, which we watched, was exciting."
+    ],
+    "h": "لا نكرر الفاعل بعد who؛ فهي نفسها الفاعل."
+   },
+   {
+    "q": "Combine: Albert Einstein was a brilliant scientist. He developed the theory of relativity. (Resit 1 2025/2026)",
+    "o": [
+     "Albert Einstein, who developed the theory of relativity, was a brilliant scientist.",
+     "Albert Einstein, that developed the theory of relativity, was a brilliant scientist.",
+     "Albert Einstein who developed the theory of relativity was a brilliant scientist.",
+     "Albert Einstein, who he developed the theory of relativity, was a brilliant scientist."
+    ],
+    "h": "نضع المعلومة الإضافية بين فاصلتين ونستخدم who للشخص."
+   },
+   {
+    "q": "Greta Thunberg, ___ is a climate activist, inspires many people.",
+    "o": [
+     "who",
+     "which",
+     "where",
+     "that"
+    ],
+    "h": "نستخدم who للأشخاص."
+   },
+   {
+    "q": "Almost 12% of the students chose biology, ___ is up from the previous year.",
+    "o": [
+     "which",
+     "who",
+     "where",
+     "that"
+    ],
+    "h": "المعلومة الإضافية عن شيء أو حقيقة نستخدم لها which."
+   }
+  ]
+ },
+ {
+  "id": "u6l4",
+  "unit": 6,
+  "lesson": 4,
+  "focus": true,
+  "title": "Past Forms for Narrating Past Events",
+  "obj": "🎯 I can use past forms to narrate past events correctly and complete a story.",
+  "rule": "<ul><li><b>Simple past</b> — a completed action in the past: <span class=\"ex\">When my grandparents first got married, they <b>lived</b> in a one-room apartment.</span></li><li><b>Past continuous</b> (was/were + verb-ing) — an action in progress in the past: <span class=\"ex\">At the time, my grandfather <b>was working</b> as a taxi driver.</span></li><li>The simple past often <b>interrupts</b> the past continuous: <span class=\"ex\">He <b>was finishing</b> work one day when he <b>found</b> some money in the taxi.</span></li><li><b>Past perfect</b> (had + V3) — one past event happened <b>before</b> another: <span class=\"ex\">He went back to the hotel where he <b>had dropped off</b> his last passenger.</span></li><li><b>Past perfect continuous</b> (had been + verb-ing) — an event was in progress for a period of time before another past event: <span class=\"ex\">He went back even though he <b>had been driving</b> all day.</span></li></ul>",
+  "visual": "<div class=\"vis\"><h4>⏳ Timeline: which happened first?</h4><div class=\"tl\"><div class=\"tl-axis\"><span>Earlier past</span><span class=\"line\"></span><span class=\"now\">Later past</span></div><div class=\"tl-row real\"><span class=\"who\">1st · had + V3</span><span class=\"bub\">He <b>had dropped off</b> his last passenger.</span><span class=\"lock\">📌</span></div><div class=\"tl-row unreal\"><span class=\"who\">2nd · simple past</span><span class=\"bub\">Then he <b>went back</b> to the hotel.</span><span class=\"lock\">➡️</span></div></div></div><div class=\"vis\"><h4>🎬 Long action interrupted</h4><div class=\"chips\"><span class=\"c c-v\"><small>past continuous · long</small>He was finishing work</span><span class=\"c c-k\"><small>when</small>when</span><span class=\"c c-o\"><small>simple past · short</small>he found some money</span></div><p class=\"note\"><b>while + past continuous</b> · <b>when + simple past</b> (in this pattern).</p></div><div class=\"vis\"><h4>🧭 Four past forms</h4><div class=\"vgrid4\"><div class=\"panel a\"><h5>simple past</h5><p>completed</p><p class=\"ex\">they <b>lived</b> there</p></div><div class=\"panel b\"><h5>past continuous</h5><p>in progress</p><p class=\"ex\">he <b>was working</b></p></div><div class=\"panel c3\"><h5>past perfect</h5><p>before another past</p><p class=\"ex\">he <b>had dropped</b> off</p></div><div class=\"panel d\"><h5>past perfect continuous</h5><p>duration before</p><p class=\"ex\">he <b>had been driving</b> all day</p></div></div></div>",
+  "tip": "Ask two questions: <b>Was it in progress?</b> (past continuous) and <b>Did it happen before the other past event?</b> (past perfect). The interrupting event is usually simple past.",
+  "bad": "While I walked to school, I suddenly was hearing a strange noise.",
+  "good": "While I was walking to school, I suddenly heard a strange noise.",
+  "qs": [
+   {
+    "q": "While I ___ to school, I suddenly ___ a strange noise. (Blind 2025/2026)",
+    "o": [
+     "was walking / heard",
+     "walked / was hearing",
+     "had walked / hear",
+     "was walking / was hearing"
+    ],
+    "h": "الحدث الطويل المستمر بالماضي المستمر، والحدث المفاجئ بالماضي البسيط."
+   },
+   {
+    "q": "Last Saturday, while I ___ (arrive) at the station, my phone rang. (End Sem 2025/2026)",
+    "o": [
+     "was arriving",
+     "arrived",
+     "had arrived",
+     "am arriving"
+    ],
+    "h": "حدث مستمر قاطعه رنين الهاتف."
+   },
+   {
+    "q": "By the time the train came, I ___ a ticket online. (End Sem 2025/2026)",
+    "o": [
+     "had already bought",
+     "already buy",
+     "was already buying",
+     "have already bought"
+    ],
+    "h": "شراء التذكرة حدث قبل وصول القطار."
+   },
+   {
+    "q": "She ___ her homework before she went out.",
+    "o": [
+     "had finished",
+     "has finished",
+     "was finishing",
+     "finishes"
+    ],
+    "h": "إنهاء الواجب حدث أولًا."
+   },
+   {
+    "q": "While we ___ dinner, I heard a big noise in the garden.",
+    "o": [
+     "were having",
+     "have had",
+     "had had",
+     "have"
+    ],
+    "h": "حدث مستمر أثناء سماع الصوت."
+   },
+   {
+    "q": "It was late evening, and I was tired. I ___ through the mountains all day.",
+    "o": [
+     "had been hiking",
+     "hike",
+     "was hike",
+     "have hiked"
+    ],
+    "h": "مدة طويلة قبل لحظة ماضية."
+   },
+   {
+    "q": "He got back in his taxi even though he ___ all day.",
+    "o": [
+     "had been driving",
+     "drives",
+     "was drive",
+     "has driven"
+    ],
+    "h": "القيادة استمرت مدة قبل العودة."
+   },
+   {
+    "q": "She ___ to music when someone knocked on the door. (Resit 1 2025/2026)",
+    "o": [
+     "was listening",
+     "listened",
+     "is listening",
+     "were listening"
+    ],
+    "h": "حدث مستمر قاطعه الطرق على الباب."
+   }
+  ]
+ },
+ {
+  "id": "u6l8",
+  "unit": 6,
+  "lesson": 8,
+  "focus": true,
+  "title": "Past Perfect & Past Perfect Continuous",
+  "obj": "🎯 I can identify and write the past perfect and past perfect continuous correctly.",
+  "rule": "<p>Both forms show actions and events that happen <b>before</b> other past actions or events.</p><ul><li><b>Past perfect</b> (had + V3) makes the <b>order</b> of two past events clear: <span class=\"ex\">Sartore <b>had taken</b> thousands of photos of animals in their natural habitat, but then <b>decided</b> to take portraits instead.</span></li><li>Both can give <b>background information or explanations</b>: <span class=\"ex\">The woman in the photo was smiling because she <b>had just received</b> good news.</span></li><li>Past perfect is often used with specific past times and time words (<b>by Monday, since he was a child, already, never, before</b>): <span class=\"ex\">She <b>had visited</b> Bali several times before the tsunami.</span></li><li><b>Past perfect continuous</b> (had been + verb-ing) emphasises a <b>continuous activity / duration</b>, often interrupted by another past event: <span class=\"ex\">Jamal <b>had been working</b> in the tech industry for ten years when he started looking into other careers.</span></li></ul>",
+  "visual": "<div class=\"vis\"><h4>⚖️ Completed result vs duration</h4><div class=\"vs\"><div class=\"panel a\"><h5>past perfect · had + V3</h5><p>completed / number / result</p><p class=\"ex\">She <b>had visited</b> Bali several times.</p></div><div class=\"mid\">vs</div><div class=\"panel b\"><h5>past perfect continuous · had been + -ing</h5><p>duration / activity</p><p class=\"ex\">He <b>had been working</b> for ten years.</p></div></div><p class=\"note\">Clue words: <b>for + period, all day, more than an hour</b> → continuous. <b>already, never, several times, a total number</b> → simple.</p></div><div class=\"vis\"><h4>⏳ Before the past moment</h4><div class=\"tl\"><div class=\"tl-axis\"><span>1st</span><span class=\"line\"></span><span class=\"now\">2nd · past moment</span></div><div class=\"tl-row real\"><span class=\"who\">had received</span><span class=\"bub\">She <b>had just received</b> good news.</span><span class=\"lock\">💌</span></div><div class=\"tl-row unreal\"><span class=\"who\">was smiling</span><span class=\"bub\">So the woman in the photo <b>was smiling</b>.</span><span class=\"lock\">😊</span></div></div></div>",
+  "tip": "First find the <b>later past moment</b>. Then ask: completed result/number → <b>had + V3</b>; long activity with <b>for / all day</b> → <b>had been + verb-ing</b>.",
+  "bad": "By the time Gabriela was 18, she studied drawing for more than 10 years.",
+  "good": "By the time Gabriela was 18, she had been studying drawing for more than 10 years.",
+  "qs": [
+   {
+    "q": "She ___ her report before the deadline, which made her very relieved. (Blind 2025/2026)",
+    "o": [
+     "had finished",
+     "had been finishing",
+     "finished",
+     "has finished"
+    ],
+    "h": "إنهاء التقرير نتيجة مكتملة قبل الموعد النهائي."
+   },
+   {
+    "q": "When I finally found the keys, I realized I ___ them on the bus that morning. (End Sem 2025/2026)",
+    "o": [
+     "had lost",
+     "had been losing",
+     "lost",
+     "was losing"
+    ],
+    "h": "فقدان المفاتيح حدث قبل إدراك ذلك."
+   },
+   {
+    "q": "He ___ for the bus for over thirty minutes before it finally arrived. (Resit 1 2025/2026)",
+    "o": [
+     "had been waiting",
+     "had waited",
+     "was wait",
+     "has been waiting"
+    ],
+    "h": "الانتظار استمر أكثر من ثلاثين دقيقة."
+   },
+   {
+    "q": "Jamal ___ in the tech industry for ten years when he started looking into other careers.",
+    "o": [
+     "had been working",
+     "has worked",
+     "was working",
+     "worked"
+    ],
+    "h": "التركيز على مدة عشر سنوات."
+   },
+   {
+    "q": "The tourists ___ to see the exhibition, but when they arrived it was too late.",
+    "o": [
+     "had hoped",
+     "hoping",
+     "hope",
+     "were hope"
+    ],
+    "h": "أمل سابق لم يتحقق قبل لحظة الوصول."
+   },
+   {
+    "q": "We were disappointed because we ___ more than an hour for a chance to talk to the photographer.",
+    "o": [
+     "had been waiting",
+     "waiting",
+     "wait",
+     "were wait"
+    ],
+    "h": "مدة الانتظار هي سبب خيبة الأمل."
+   },
+   {
+    "q": "When the research study finally ended, the participants ___ more than a thousand images.",
+    "o": [
+     "had described",
+     "had been describing",
+     "describe",
+     "were describe"
+    ],
+    "h": "عدد إجمالي مكتمل."
+   },
+   {
+    "q": "By the time she was 30, she ___ to all seven continents.",
+    "o": [
+     "had travelled",
+     "had been travelling",
+     "travels",
+     "was travelling"
+    ],
+    "h": "إنجاز مكتمل قبل سن الثلاثين."
+   }
+  ]
+ },
+ {
+  "id": "u7l4",
+  "unit": 7,
+  "lesson": 4,
+  "title": "Reduced Adjective Clauses",
+  "obj": "🎯 I can use and write reduced adjective clauses correctly.",
+  "rule": "<p>An <b>adjective clause</b> gives more information about a noun. Subject adjective clauses begin with a relative pronoun (<b>who, which, that, whose</b>) followed by a verb.</p><ul><li><span class=\"ex\">Take a look at the text <u>that describes</u> the benefits of using the soap.</span></li><li>We can <b>reduce (shorten)</b> some subject adjective clauses: take out the relative pronoun and <b>be</b> (if there is one), and use the <b>-ing form</b> of the main verb.</li><li><span class=\"ex\">Advertisers <u>who design</u> ads → Advertisers <b>designing</b> ads</span> understand human psychology.</li><li><span class=\"ex\">The man <u>who is cleaning</u> the dishes → The man <b>cleaning</b> the dishes</span> looks unhappy.</li><li>If the verb is <b>passive</b>, take out the relative pronoun and <b>be</b> — keep the past participle: <span class=\"ex\">Photos <u>that are shared</u> digitally → Photos <b>shared</b> digitally</span> cost nothing.</li></ul>",
+  "visual": "<div class=\"vis\"><h4>✂️ Active → -ing</h4><div class=\"chips\"><span class=\"c c-s\"><small>noun</small>Advertisers</span><span class=\"c c-x\"><small>remove</small>who</span><span class=\"c c-v\"><small>verb → -ing</small>designing</span><span class=\"c c-o\">ads</span><span class=\"arrow\">→</span><span class=\"c c-g\">Advertisers <b>designing ads</b> understand human psychology.</span></div></div><div class=\"vis\"><h4>✂️ Passive → V3 only</h4><div class=\"chips\"><span class=\"c c-s\"><small>noun</small>The ads</span><span class=\"c c-x\"><small>remove</small>which were</span><span class=\"c c-v\"><small>V3 stays</small>made</span><span class=\"c c-o\">in the past</span><span class=\"arrow\">→</span><span class=\"c c-g\">The ads <b>made in the past</b> had fewer visuals.</span></div><p class=\"note\">Ask: is the noun <b>doing</b> the action (-ing) or <b>receiving</b> it (V3)?</p></div><div class=\"vis\"><h4>🚫 Which clauses can be reduced?</h4><div class=\"vgrid\"><div class=\"panel c3\"><h5>✔ Subject clause</h5><p class=\"ex\">people <b>who live</b> in cities → people <b>living</b> in cities</p></div><div class=\"panel b\"><h5>✘ Object / whose clause</h5><p class=\"ex\">the bottle <b>that she is holding</b> · children <b>whose parents</b> want…</p><p>Do not reduce these in this lesson.</p></div></div></div>",
+  "tip": "Check the verb after who/which/that: <b>active → -ing</b>; <b>be + V3 (passive) → V3 only</b>. Never keep who/which/that with the reduced form.",
+  "bad": "The novels which written by Naguib Mahfouz were realistic.",
+  "good": "The novels written by Naguib Mahfouz were realistic.",
+  "qs": [
+   {
+    "q": "The novels ___ by Naguib Mahfouz were realistic.",
+    "o": [
+     "written",
+     "writing",
+     "which written",
+     "write"
+    ],
+    "h": "الروايات مكتوبة، أي مبنية للمجهول."
+   },
+   {
+    "q": "The taxi ___ outside is for me.",
+    "o": [
+     "waiting",
+     "waited",
+     "that waiting",
+     "wait"
+    ],
+    "h": "سيارة الأجرة تنتظر، فهي فاعل."
+   },
+   {
+    "q": "People ___ near the river should be careful of floods.",
+    "o": [
+     "living",
+     "live",
+     "lived",
+     "who living"
+    ],
+    "h": "الناس يسكنون، فعل مبني للمعلوم."
+   },
+   {
+    "q": "Articles ___ online reach a wider audience.",
+    "o": [
+     "published",
+     "publishing",
+     "publish",
+     "which publishing"
+    ],
+    "h": "المقالات منشورة، مبنية للمجهول."
+   },
+   {
+    "q": "Look at this video ___ how to reduce waste.",
+    "o": [
+     "explaining",
+     "explained",
+     "explain",
+     "which explaining"
+    ],
+    "h": "الفيديو يشرح، فعل مبني للمعلوم."
+   },
+   {
+    "q": "Reduce: All magazines now rely on the money that is earned from advertising.",
+    "o": [
+     "All magazines now rely on the money earned from advertising.",
+     "All magazines now rely on the money earning from advertising.",
+     "All magazines now rely on the money that earned from advertising.",
+     "All magazines now rely on the money is earned from advertising."
+    ],
+    "h": "المال مكتسَب، أي مبني للمجهول، فنكتفي بالتصريف الثالث."
+   },
+   {
+    "q": "Reduce: Social media stars who are followed by a lot of people are often paid to post about a product.",
+    "o": [
+     "Social media stars followed by a lot of people are often paid to post about a product.",
+     "Social media stars following by a lot of people are often paid to post about a product.",
+     "Social media stars who followed by a lot of people are often paid to post about a product.",
+     "Social media stars are followed by a lot of people are often paid to post about a product."
+    ],
+    "h": "النجوم متابَعون من الناس."
+   },
+   {
+    "q": "Which adjective clause can be reduced?",
+    "o": [
+     "The man who is cleaning the dishes looks unhappy.",
+     "The sofa that the family is sitting on is old-fashioned.",
+     "The bottle that she is holding contains perfume.",
+     "Children whose parents want to buy them a present are targeted."
+    ],
+    "h": "نختصر فقط عندما يكون ضمير الوصل فاعل الجملة."
+   }
+  ]
+ },
+ {
+  "id": "u7l8",
+  "unit": 7,
+  "lesson": 8,
+  "focus": true,
+  "title": "Past with used to and would",
+  "obj": "🎯 I can identify and write sentences using used to and would for past habits.",
+  "rule": "<p><b>used to</b> and <b>would</b> describe <b>past habits that no longer occur</b>. Both are followed by the <b>base form</b> of the verb.</p><ul><li><b>used to</b> can describe an action <b>or state</b> that happened repeatedly or continued for a long time: <span class=\"ex\">He <b>used to live</b> in Belgium.</span> · <span class=\"ex\">I <b>used to love</b> writing letters.</span></li><li><b>would</b> only describes actions that happened <b>repeatedly</b> — not states or long situations: <span class=\"ex\">NOT: He <s>would live</s> in Belgium.</span></li><li><span class=\"ex\">In the 18th century, people <b>used to / would write</b> their documents by hand.</span></li><li>In longer passages, we often <b>begin with used to</b> and continue with <b>would</b> or the simple past: <span class=\"ex\">People <b>used to write</b> all their documents by hand. They <b>would carefully write</b> each word with pen and ink, and then they <b>let</b> the ink dry.</span></li><li>Negative / question: <b>didn’t use to</b> · <b>Did you use to …?</b></li></ul>",
+  "visual": "<div class=\"vis\"><h4>⚖️ used to vs would</h4><div class=\"vs\"><div class=\"panel a\"><h5>used to + base</h5><p>actions ✔ · states ✔ · long situations ✔</p><p class=\"ex\">I <b>used to live</b> in Riyadh.</p><p class=\"ex\">She <b>used to be</b> much thinner.</p></div><div class=\"mid\">vs</div><div class=\"panel b\"><h5>would + base</h5><p>repeated actions only</p><p class=\"ex\">When I was young, I <b>would visit</b> my grandparents every summer.</p></div></div></div><div class=\"vis\"><h4>📖 In a longer story</h4><div class=\"flow\"><div class=\"fstep\"><span class=\"q\">Start the past habit</span><span class=\"ans\">used to</span><span>①</span></div><div class=\"fstep\"><span class=\"q\">Continue with repeated actions</span><span class=\"ans\">would</span><span>②</span></div><div class=\"fstep\"><span class=\"q\">Single past events</span><span class=\"ans\">simple past</span><span>③</span></div></div></div>",
+  "tip": "State verbs (<b>be, live, love, have</b>) → <b>used to only</b>. Repeated action with a time marker (<b>when I was a child, every summer</b>) → used to or would.",
+  "bad": "As a boy, he would love chemistry and physics.",
+  "good": "As a boy, he used to love chemistry and physics.",
+  "qs": [
+   {
+    "q": "He ___ play soccer every weekend when he was younger. (End Sem 2024/2025)",
+    "o": [
+     "used to",
+     "was used to",
+     "used",
+     "would to"
+    ],
+    "h": "عادة ماضية توقفت: used to + فعل مجرد."
+   },
+   {
+    "q": "When they were kids, they ___ go to the beach every summer. (End Sem 2024/2025)",
+    "o": [
+     "would",
+     "used",
+     "were used to",
+     "use to"
+    ],
+    "h": "فعل متكرر في الماضي."
+   },
+   {
+    "q": "I ___ love writing letters. (Blind 2024/2025)",
+    "o": [
+     "used to",
+     "would",
+     "am used to",
+     "use to"
+    ],
+    "h": "الحب حالة، فنستخدم used to فقط."
+   },
+   {
+    "q": "Before she moved to the city, Maria ___ walk to the village market every morning. (End Sem 2025/2026)",
+    "o": [
+     "would / used to (both fit)",
+     "use to",
+     "used",
+     "was used to"
+    ],
+    "h": "المشي المتكرر يناسبه would وused to معًا."
+   },
+   {
+    "q": "As a teenager, she ___ be much thinner.",
+    "o": [
+     "used to",
+     "would",
+     "is used to",
+     "use"
+    ],
+    "h": "كونها أنحف حالة، فنستخدم used to."
+   },
+   {
+    "q": "We didn’t ___ eat fast food when we were young.",
+    "o": [
+     "use to",
+     "used to",
+     "would",
+     "using to"
+    ],
+    "h": "بعد didn’t يأتي الفعل في صيغته المجردة."
+   },
+   {
+    "q": "Which sentence is incorrect?",
+    "o": [
+     "I would live in Riyadh.",
+     "I used to live in Riyadh.",
+     "I used to play basketball.",
+     "I would play basketball after school."
+    ],
+    "h": "السكن حالة طويلة، لا نستخدم would."
+   },
+   {
+    "q": "In the 1940s, people ___ listen to the news on the radio every night.",
+    "o": [
+     "used to / would (both fit)",
+     "use to",
+     "are used to",
+     "would to"
+    ],
+    "h": "عادة متكررة في الماضي يناسبها الاثنان."
+   }
+  ]
+ },
+ {
+  "id": "u8l4",
+  "unit": 8,
+  "lesson": 4,
+  "focus": true,
+  "title": "Passive Voice with Modals",
+  "obj": "🎯 I can use the passive voice with modals correctly and write sentences with it.",
+  "rule": "<p><span class=\"formula\">modal / semi-modal + be + past participle (V3)</span></p><ul><li>Modals: <b>can, could, may, might, must, should</b> · Semi-modals: <b>have to, has to, need to</b>.</li><li><span class=\"ex\">That work <b>can be done</b> by one person.</span> · <span class=\"ex\">The ads <b>must be designed</b> by an expert.</span></li><li><span class=\"ex\">The relationship with customers <b>has to be improved</b>.</span> · <span class=\"ex\">The team <b>should be given</b> more responsibilities.</span></li><li>We use the passive to focus on the person/thing the action happens to, and to be <b>less direct / more polite</b> by not naming the person responsible.</li><li><span class=\"ex\">Active: You should trust employees… → Passive: Employees <b>should be trusted</b> to do their jobs.</span></li></ul>",
+  "visual": "<div class=\"vis\"><h4>🧩 Build it</h4><div class=\"chips\"><span class=\"c c-s\"><small>subject</small>The job</span><span class=\"c c-k\"><small>modal</small>should</span><span class=\"c c-v\"><small>be</small>be</span><span class=\"c c-o\"><small>V3</small>finished</span><span class=\"c c-g\">by Friday.</span></div><p class=\"note\">Never drop <b>be</b>: <span class=\"bad\">must done</span> → <span class=\"good\">must be done</span>.</p></div><div class=\"vis\"><h4>🎚️ Modal meanings</h4><div class=\"vgrid4\"><div class=\"panel a\"><h5>must / have to</h5><p>obligation</p><p class=\"ex\">Employees <b>have to be paid</b> on time.</p></div><div class=\"panel b\"><h5>should</h5><p>advice / recommendation</p><p class=\"ex\">The job <b>should be finished</b> by Friday.</p></div><div class=\"panel c3\"><h5>can</h5><p>general possibility</p><p class=\"ex\">That work <b>can be done</b> by one person.</p></div><div class=\"panel d\"><h5>may / might / could</h5><p>future possibility</p><p class=\"ex\">The manager <b>might be sacked</b> if profits don’t improve.</p></div></div></div>",
+  "tip": "Three checks: <b>modal + be + V3</b>. Then check the meaning: <b>must</b> = obligation, <b>should</b> = advice, <b>can</b> = general possibility, <b>might / may / could</b> = future possibility.",
+  "bad": "The job must done today.",
+  "good": "The job must be done today.",
+  "qs": [
+   {
+    "q": "The engineers must solve the problem by next week. → Passive: (Blind 2025/2026)",
+    "o": [
+     "The problem must be solved by the engineers by next week.",
+     "The problem must be solving by the engineers by next week.",
+     "The problem must have solved by the engineers by next week.",
+     "The problem must solved by the engineers by next week."
+    ],
+    "h": "الصيغة: must be + التصريف الثالث."
+   },
+   {
+    "q": "The manager must approve the report before Friday. → Passive: (End Sem 2025/2026)",
+    "o": [
+     "The report must be approved by the manager before Friday.",
+     "The report must be being approved by the manager before Friday.",
+     "The report must approve by the manager before Friday.",
+     "The report should be approved by the manager before Friday."
+    ],
+    "h": "نحافظ على must نفسها."
+   },
+   {
+    "q": "The employees ___ to be paid on time.",
+    "o": [
+     "have",
+     "have be",
+     "have been",
+     "has"
+    ],
+    "h": "شبه الفعل الناقص: have to be + التصريف الثالث."
+   },
+   {
+    "q": "Which sentence shows advice?",
+    "o": [
+     "The report should be written today.",
+     "The report must be written today.",
+     "The report may be written today.",
+     "The report can be written today."
+    ],
+    "h": "should تعني النصيحة أو التوصية."
+   },
+   {
+    "q": "Everyone must wear safety helmets on the construction site. What is the meaning? (End Sem 2024/2025)",
+    "o": [
+     "Obligation",
+     "Future obligation",
+     "Future possibility",
+     "General possibility"
+    ],
+    "h": "must تعني الإلزام."
+   },
+   {
+    "q": "The game can be played by anyone. What is the meaning? (End Sem 2024/2025)",
+    "o": [
+     "General possibility",
+     "Obligation",
+     "Future obligation",
+     "Future possibility"
+    ],
+    "h": "can تعني الإمكانية العامة."
+   },
+   {
+    "q": "Management could give employees more control. → Passive:",
+    "o": [
+     "Employees could be given more control.",
+     "Employees could give more control.",
+     "Employees could be give more control.",
+     "Employees could been given more control."
+    ],
+    "h": "الصيغة: could + be + التصريف الثالث."
+   },
+   {
+    "q": "Goals ___ clearly communicated to the team.",
+    "o": [
+     "need to be",
+     "need",
+     "need be",
+     "need been"
+    ],
+    "h": "need to be + التصريف الثالث."
+   }
+  ]
+ },
+ {
+  "id": "u8l8",
+  "unit": 8,
+  "lesson": 8,
+  "title": "Reduced Non-Essential Adjective Clauses",
+  "obj": "🎯 I can identify and write reduced non-essential adjective clauses correctly.",
+  "rule": "<p>A <b>non-essential adjective clause</b> gives additional information about a noun. You can remove it and the sentence will still make sense. Use only <b>who</b> and <b>which</b>, and set the clause off with <b>commas</b>.</p><ul><li><span class=\"ex\">Tappsi, <u>which was founded in 2012</u>, merged with another company in 2015.</span></li><li>A clause with <b>be</b> can be <b>reduced</b> by deleting <b>be</b> and the relative pronoun. Reducing makes writing more natural and varied.</li><li>Passive (be + V3) → <b>V3</b>: <span class=\"ex\">Tappsi, <b>founded in 2012</b>, merged…</span> · Front position: <span class=\"ex\"><b>Founded in 2012</b>, Tappsi merged…</span></li><li>be + noun → <b>noun phrase</b>: <span class=\"ex\">Sandhya Sriram, <u>who is a cell biologist</u>, was able to grow shrimp in a lab. → Sandhya Sriram, <b>a cell biologist</b>, was able…</span></li><li>be + verb-ing → <b>verb-ing</b>: <span class=\"ex\">My brother, <u>who is doing business in Kuala Lumpur</u>, will join us. → My brother, <b>doing business in Kuala Lumpur</b>, will join us.</span></li></ul>",
+  "visual": "<div class=\"vis\"><h4>✂️ Three reductions — keep the commas</h4><div class=\"vgrid3\"><div class=\"panel a\"><h5>passive → V3</h5><p class=\"ex\">which was founded → <b>founded</b></p></div><div class=\"panel b\"><h5>be + noun → noun</h5><p class=\"ex\">who is a cell biologist → <b>a cell biologist</b></p></div><div class=\"panel c3\"><h5>be + -ing → -ing</h5><p class=\"ex\">who is doing business → <b>doing business</b></p></div></div></div><div class=\"vis\"><h4>↩️ Front position</h4><div class=\"chips\"><span class=\"c c-x\"><small>reduced clause</small>Founded in 2012,</span><span class=\"c c-s\"><small>subject</small>Tappsi</span><span class=\"c c-v\"><small>verb</small>merged</span><span class=\"c c-o\">with another company in 2015.</span></div><p class=\"note\">Reduced clauses are often placed <b>in front of the subject</b>, using a comma.</p></div>",
+  "tip": "Keep the <b>commas</b> after reducing. Then check the form: passive → <b>V3</b>, be + noun → <b>noun phrase</b>, be + -ing → <b>-ing</b>.",
+  "bad": "Bezos born in Albuquerque, New Mexico, graduated from Princeton University.",
+  "good": "Bezos, born in Albuquerque, New Mexico, graduated from Princeton University.",
+  "qs": [
+   {
+    "q": "My brother, ___ in Kuala Lumpur, will join us next week.",
+    "o": [
+     "doing business",
+     "who doing business",
+     "does business",
+     "done business"
+    ],
+    "h": "الفعل هنا مبني للمعلوم، فيُختصر إلى verb-ing مع بقاء الفاصلتين."
+   },
+   {
+    "q": "The Bahrain Grand Prix, ___ at the Sakhir Circuit, attracts many tourists.",
+    "o": [
+     "held",
+     "holding",
+     "which held",
+     "is held"
+    ],
+    "h": "السباق يُقام، مبني للمجهول."
+   },
+   {
+    "q": "Tappsi, ___ in 2012, merged with another company in 2015.",
+    "o": [
+     "founded",
+     "founding",
+     "which founded",
+     "is founded"
+    ],
+    "h": "الشركة تأسست، مبني للمجهول."
+   },
+   {
+    "q": "Reduce: Sandhya Sriram, who is a cell biologist, was able to grow shrimp in a lab.",
+    "o": [
+     "Sandhya Sriram, a cell biologist, was able to grow shrimp in a lab.",
+     "Sandhya Sriram, is a cell biologist, was able to grow shrimp in a lab.",
+     "Sandhya Sriram, who a cell biologist, was able to grow shrimp in a lab.",
+     "Sandhya Sriram a cell biologist was able to grow shrimp in a lab."
+    ],
+    "h": "عند اختصار who is + اسم نحذف who is ونُبقي الاسم مع الفاصلتين."
+   },
+   {
+    "q": "Andrés Gutiérrez, who is an entrepreneur from Colombia, has received funding. → Reduced:",
+    "o": [
+     "Andrés Gutiérrez, an entrepreneur from Colombia, has received funding.",
+     "Andrés Gutiérrez, is an entrepreneur from Colombia, has received funding.",
+     "Andrés Gutiérrez, being entrepreneur from Colombia, has received funding.",
+     "Andrés Gutiérrez an entrepreneur from Colombia has received funding."
+    ],
+    "h": "نحتفظ بأداة النكرة an وبالفاصلتين."
+   },
+   {
+    "q": "Kipchoge Keino, who is admired all over the world, retired in 1973. → Reduced, front position:",
+    "o": [
+     "Admired all over the world, Kipchoge Keino retired in 1973.",
+     "Admiring all over the world, Kipchoge Keino retired in 1973.",
+     "Kipchoge Keino admired all over the world retired in 1973.",
+     "Admired all over the world Kipchoge Keino retired in 1973."
+    ],
+    "h": "الفعل مبني للمجهول، فنستخدم التصريف الثالث، مع فاصلة بعد العبارة المختصرة."
+   },
+   {
+    "q": "Which sentence is punctuated correctly?",
+    "o": [
+     "Founded in 2012, Tappsi merged with another company.",
+     "Founded in 2012 Tappsi merged with another company.",
+     "Founded, in 2012 Tappsi merged with another company.",
+     "Founded in 2012, Tappsi, merged with another company."
+    ],
+    "h": "العبارة المختصرة في بداية الجملة تتبعها فاصلة واحدة قبل الفاعل."
+   },
+   {
+    "q": "The building, which was designed by Zaha Hadid, is recognised worldwide. → Reduced:",
+    "o": [
+     "The building, designed by Zaha Hadid, is recognised worldwide.",
+     "The building, designing by Zaha Hadid, is recognised worldwide.",
+     "The building, designed by Zaha Hadid is recognised worldwide.",
+     "The building, was designed by Zaha Hadid, is recognised worldwide."
+    ],
+    "h": "المبنى صُمم، أي مبني للمجهول، فنستخدم التصريف الثالث مع الفاصلتين."
+   }
+  ]
+ }
+];
+
+/* ================= STATE / STORAGE ================= */
+var LS_DATA = 'eng202g11-nutshell-practice-v1', LS_MUTE = 'eng202g11-nutshell-mute';
+function lsGet(k){ try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k,v){ try { window.localStorage.setItem(k,v); return true; } catch (e) { return false; } }
+
+function safeUrl(u){
+  if (typeof u !== 'string') return '';
+  u = u.trim(); if (!u) return '';
+  if (!/^[a-z][a-z0-9+.\-]*:/i.test(u)) { if (/^[\w\-]+(\.[\w\-]+)+/.test(u)) u = 'https://' + u; else return ''; }
+  try { var x = new URL(u); return (x.protocol === 'http:' || x.protocol === 'https:') ? x.href : ''; } catch (e) { return ''; }
+}
+var IMG_RE = /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+\/]+={0,2}$/;
+function safeImg(d){ return (typeof d === 'string' && d.length < 700000 && IMG_RE.test(d)) ? d : ''; }
+function str(x,max){ return (typeof x === 'string' ? x : '').slice(0,max); }
+function cleanBlocks(b){
+  var out = {}; b = (b && typeof b === 'object') ? b : {};
+  ITEMS.forEach(function(it){
+    var arr = Array.isArray(b[it.id]) ? b[it.id].slice(0,12) : [];
+    out[it.id] = arr.map(function(e){ e = (e && typeof e === 'object') ? e : {}; return { t:str(e.t,120), u:str(e.u,2000), q:safeImg(e.q) }; });
+  });
+  return out;
+}
+function readEmbedded(){
+  try { var o = JSON.parse(document.getElementById('mp-data').textContent || '{}'); return (o && typeof o === 'object') ? o : {}; }
+  catch (e) { return {}; }
+}
+var EMB = readEmbedded();
+var IS_STUDENT = EMB.student === true;
+var DATA = { saved: +EMB.saved || 0, blocks: cleanBlocks(EMB.blocks) };
+if (!IS_STUDENT) {
+  try {
+    var draft = JSON.parse(lsGet(LS_DATA) || 'null');
+    if (draft && (+draft.saved || 0) > DATA.saved) DATA = { saved: +draft.saved, blocks: cleanBlocks(draft.blocks) };
+  } catch (e) {}
+}
+var persistTimer = null;
+function persist(){
+  DATA.saved = Date.now();
+  clearTimeout(persistTimer);
+  persistTimer = setTimeout(function(){ lsSet(LS_DATA, JSON.stringify(DATA)); }, 250);
+}
+
+/* ================= HELPERS ================= */
+function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= SOUND ================= */
+var muted = lsGet(LS_MUTE) === '1', actx = null;
+function ctx(){ if (muted) return null; try { if (!actx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; actx = new C(); } if (actx.state === 'suspended') actx.resume(); return actx; } catch (e) { return null; } }
+function note(f, start, dur, type, vol){
+  var c = ctx(); if (!c) return;
+  var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + start;
+  o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+}
+function sndHappy(){ note(523.25,0,.16,'triangle'); note(659.25,.09,.16,'triangle'); note(783.99,.18,.26,'triangle'); }
+function sndLow(){ var c = ctx(); if (!c) return; var o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
+  o.type = 'sawtooth'; o.frequency.setValueAtTime(190,t); o.frequency.exponentialRampToValueAtTime(95,t+.35);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.12,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.38);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.42); }
+function sndFanfare(){ [[392,0,.14],[523.25,.13,.14],[659.25,.26,.14],[783.99,.39,.3],[659.25,.66,.12],[783.99,.78,.5]].forEach(function(n){ note(n[0],n[1],n[2],'square',.09); note(n[0]*2,n[1],n[2],'triangle',.05); }); }
+function sndTrophy(){ sndFanfare(); [[1046.5,1.35,.2],[1318.5,1.5,.2],[1568,1.65,.6]].forEach(function(n){ note(n[0],n[1],n[2],'triangle',.12); }); }
+
+/* ================= FX ================= */
+function burst(target){
+  if (REDUCED) return;
+  var r = target.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  var em = ['🎉','⭐','✨','👏','💯','🌟','✅','🥳'];
+  for (var i = 0; i < 10; i++) {
+    var s = el('span','burst', em[i % em.length]);
+    var ang = Math.random() * Math.PI * 2, dist = 50 + Math.random() * 70;
+    s.style.left = (x - 11) + 'px'; s.style.top = (y - 14) + 'px';
+    s.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px'); s.style.setProperty('--dy', Math.round(Math.sin(ang) * dist - 30) + 'px');
+    document.body.appendChild(s); (function(n){ setTimeout(function(){ n.remove(); }, 950); })(s);
+  }
+}
+function confetti(colors){
+  if (REDUCED) return;
+  var n = 130, w = window.innerWidth;
+  for (var i = 0; i < n; i++) {
+    var p = el('i','confetti');
+    p.style.left = Math.round(Math.random() * w) + 'px';
+    p.style.background = colors[i % colors.length];
+    p.style.setProperty('--dx', Math.round((Math.random() - .5) * 220) + 'px');
+    p.style.setProperty('--rot', Math.round(360 + Math.random() * 720) + 'deg');
+    p.style.animationDuration = (2.2 + Math.random() * 1.8).toFixed(2) + 's';
+    p.style.animationDelay = (Math.random() * .5).toFixed(2) + 's';
+    document.body.appendChild(p); (function(q){ setTimeout(function(){ q.remove(); }, 4600); })(p);
+  }
+}
+var toastTimer = null;
+function toast(msg, stay){
+  var t = document.getElementById('toast'); if (t) t.remove();
+  t = el('div'); t.id = 'toast'; t.setAttribute('role','status');
+  t.appendChild(document.createTextNode(msg));
+  var b = el('button', null, 'OK'); b.type = 'button'; b.onclick = function(){ t.remove(); }; t.appendChild(b);
+  document.body.appendChild(t);
+  clearTimeout(toastTimer); if (!stay) toastTimer = setTimeout(function(){ if (t.parentNode) t.remove(); }, 4200);
+}
+var UCOL = {5:'#4f46e5',6:'#059669',7:'#ea580c',8:'#9333ea'};
+
+/* ================= SCORE ================= */
+var score = { total:0, done:0, unit:{} };
+function updateScore(){
+  document.getElementById('scoreLbl').textContent = 'Score ' + score.done + ' / ' + score.total + ' ✓';
+  var pct = score.total ? Math.round(score.done / score.total * 100) : 0;
+  document.getElementById('prog').style.width = pct + '%';
+  document.getElementById('progWrap').setAttribute('aria-valuenow', pct);
+  UNITS.forEach(function(u){
+    var s = score.unit[u.n], tab = document.querySelector('.tab[data-u="' + u.n + '"]');
+    if (!tab) return;
+    tab.querySelector('small').textContent = s.done + '/' + s.total;
+    tab.classList.toggle('done', s.done === s.total && s.total > 0);
+  });
+}
+
+/* ================= RENDER ================= */
+var content = document.getElementById('content');
+var tabsBox = document.getElementById('tabs');
+
+UNITS.forEach(function(u){
+  score.unit[u.n] = { total:0, done:0 };
+  var tb = el('button','tab','<b>Unit ' + u.n + '</b><small>0/0</small>');
+  tb.type = 'button'; tb.dataset.u = u.n; tb.setAttribute('aria-label','Go to Unit ' + u.n + ': ' + u.title);
+  tb.onclick = function(){ var s = document.getElementById('unit' + u.n); if (s) s.scrollIntoView({behavior: REDUCED ? 'auto' : 'smooth', block:'start'}); };
+  tabsBox.appendChild(tb);
+
+  var sec = el('section','unit'); sec.id = 'unit' + u.n; sec.dataset.u = u.n;
+  var its = ITEMS.filter(function(it){ return it.unit === u.n; });
+  its.forEach(function(it, idx){ sec.appendChild(renderCard(it, idx === 0 ? u : null)); });
+  var xlb = el('div','xl'); xlb.setAttribute('data-xl','u' + u.n); xlb.hidden = true; sec.appendChild(xlb);
+  content.appendChild(sec);
+});
+
+function renderCard(it, unitForBanner){
+  var card = el('article','card'); card.id = it.id;
+  var head = el('div','head');
+  if (unitForBanner) {
+    head.appendChild(el('div','banner','<span class="num">' + unitForBanner.n + '</span><div><h2>Unit ' + unitForBanner.n + ' · ' + unitForBanner.title + '</h2><p>' + unitForBanner.blurb + '</p></div><span class="ico" aria-hidden="true">' + unitForBanner.ico + '</span>'));
+  }
+  head.appendChild(el('div','tagrow','<span class="tag">Unit ' + it.unit + ' · Lesson ' + it.lesson + '</span>' + (it.focus ? '<span class="tag focus">⭐ Exam focus</span>' : '')));
+  head.appendChild(el('h3', null, it.title));
+  head.appendChild(el('p','obj', it.obj));
+  head.appendChild(el('div','rule','<h4>📘 Rule in a nutshell</h4>' + it.rule));
+  card.appendChild(head);
+
+  var vwrap = el('div','visuals'); vwrap.innerHTML = it.visual; card.appendChild(vwrap);
+
+  card.appendChild(el('div','tips',
+    '<div class="tip"><h5>💡 Exam tip</h5><p>' + it.tip + '</p></div>' +
+    '<div class="mis"><h5>❌ → ✅ Common mistake</h5><p>❌ <span class="bad">' + it.bad + '</span></p><p>✅ <span class="good">' + it.good + '</span></p></div>'));
+
+  var quiz = el('div','quiz');
+  var qh = el('h4', null, '✍️ Check yourself <small>(' + it.qs.length + ' questions)</small>');
+  var rows = [], i = 0;
+  while (i < it.qs.length) {
+    var row = el('div','qrow');
+    if (isWide(it.qs[i])) { row.classList.add('one'); row.appendChild(renderQ(it, i, true)); i++; }
+    else {
+      row.appendChild(renderQ(it, i, false)); i++;
+      if (i < it.qs.length && !isWide(it.qs[i])) { row.appendChild(renderQ(it, i, false)); i++; }
+    }
+    rows.push(row);
+  }
+  var start = el('div','qstart'); start.appendChild(qh); start.appendChild(rows[0]); quiz.appendChild(start);
+  for (var r = 1; r < rows.length; r++) quiz.appendChild(rows[r]);
+  card.appendChild(quiz);
+
+  var pr = el('div','practice'); pr.dataset.id = it.id;
+  card.appendChild(pr);
+  return card;
+}
+
+function maxLen(qd){ return Math.max.apply(null, qd.o.map(function(t){ return t.length; })); }
+function isWide(qd){ return maxLen(qd) > 34; }
+function renderQ(it, qi, wide){
+  var qd = it.qs[qi], unitN = it.unit;
+  score.total++; score.unit[unitN].total++;
+  var box = el('div','qitem');
+  var top = el('div','qtop');
+  top.appendChild(el('span','qn','Q' + (qi + 1)));
+  var qt = el('div','qtext'); qt.textContent = qd.q; top.appendChild(qt);
+  var hb = el('button','hint-btn','a hint'); hb.type = 'button'; hb.setAttribute('aria-expanded','false');
+  top.appendChild(hb); box.appendChild(top);
+  var hint = el('p','hint'); hint.setAttribute('dir','rtl'); hint.setAttribute('lang','ar'); hint.textContent = qd.h; hint.hidden = true;
+  box.appendChild(hint);
+  hb.onclick = function(){ hint.hidden = !hint.hidden; hb.setAttribute('aria-expanded', String(!hint.hidden)); };
+  var opts = el('div','opts');
+  var order = shuffle(qd.o.map(function(t, k){ return { t:t, ok:k === 0 }; }));
+  var solved = false;
+  order.forEach(function(o, k){
+    var b = el('button','opt'); b.type = 'button';
+    var L = el('span','L', 'abcd'.charAt(k) + ')'); var tx = el('span'); tx.textContent = o.t;
+    b.appendChild(L); b.appendChild(tx);
+    b.onclick = function(){
+      if (solved || b.disabled) return;
+      if (o.ok) {
+        solved = true; b.classList.add('correct'); box.classList.add('solved');
+        Array.prototype.forEach.call(opts.children, function(x){ x.disabled = true; });
+        sndHappy(); burst(b);
+        score.done++; score.unit[unitN].done++; updateScore();
+        var su = score.unit[unitN];
+        if (score.done === score.total) {
+          setTimeout(function(){ sndTrophy(); confetti(['#4f46e5','#059669','#ea580c','#9333ea','#facc15']); toast('🏆 100%! Every question in every unit is correct. You’re exam-ready – well done!', true); }, 350);
+        } else if (su.done === su.total) {
+          setTimeout(function(){ sndFanfare(); confetti([UCOL[unitN],'#facc15','#ffffff','#22c55e']); toast('🎊 Unit ' + unitN + ' complete – ' + su.done + '/' + su.total + ' correct!'); }, 350);
+        }
+      } else {
+        b.classList.add('wrong'); b.disabled = true; sndLow();
+      }
+    };
+    opts.appendChild(b);
+  });
+  box.appendChild(opts);
+  return box;
+}
+
+/* ================= MORE PRACTICE ================= */
+function hasContent(e){ return !!(safeUrl(e.u) || safeImg(e.q)); }
+function renderPractice(id){
+  var host = document.querySelector('.practice[data-id="' + id + '"]'); if (!host) return;
+  host.innerHTML = '';
+  if (isTeacher()) host.appendChild(renderEditor(id));
+  var view = el('div','pview'); host.appendChild(view);
+  renderView(id, view);
+}
+function renderView(id, view){
+  view = view || document.querySelector('.practice[data-id="' + id + '"] .pview'); if (!view) return;
+  var host = view.parentNode, arr = DATA.blocks[id] || [];
+  var valid = arr.filter(hasContent);
+  var editing = document.body.classList.contains('editing') && isTeacher();
+  host.hidden = !editing && valid.length === 0;
+  view.innerHTML = '';
+  host.classList.toggle('empty', valid.length === 0);
+  if (editing) view.appendChild(el('p','pprev', valid.length ? 'Preview – what students will see:' : 'Nothing added yet – this block stays hidden for students until you add a link or a QR code.'));
+  view.appendChild(el('h4', 'ph', '🔗 More practice — games &amp; video'));
+  if (!valid.length) return;
+  var tiles = el('div','ptiles');
+  valid.forEach(function(e, i){
+    var url = safeUrl(e.u), qr = safeImg(e.q), title = e.t.trim() || ('Practice ' + (i + 1));
+    var tile = el('div','ptile');
+    if (url) { var a = el('a','pbtn'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; var pbt = el('span','pbt'); pbt.textContent = title; a.appendChild(pbt); tile.appendChild(a); }
+    var pt = el('span','ptitle' + (url ? ' print-only' : '')); pt.textContent = title; tile.appendChild(pt);
+    if (qr) { var im = el('img','qrimg'); im.src = qr; im.alt = 'QR code: ' + title; tile.appendChild(im); }
+    else if (url) { var pu = el('span','purl print-only'); pu.textContent = url; tile.appendChild(pu); }
+    tiles.appendChild(tile);
+  });
+  view.appendChild(tiles);
+}
+function renderEditor(id){
+  var arr = DATA.blocks[id];
+  if (!arr.length) arr.push({ t:'', u:'', q:'' });
+  var ed = el('div','pedit');
+  var cnt = el('label','cnt','<span>🔗 More practice — number of buttons:</span> ');
+  var num = el('input'); num.type = 'number'; num.min = 0; num.max = 12; num.step = 1; num.value = arr.length;
+  num.onchange = function(){
+    var n = Math.max(0, Math.min(12, parseInt(num.value, 10) || 0));
+    while (arr.length < n) arr.push({ t:'', u:'', q:'' });
+    arr.length = n; persist(); renderPractice(id);
+  };
+  cnt.appendChild(num); ed.appendChild(cnt);
+  arr.forEach(function(e, i){
+    var row = el('div','prow');
+    row.appendChild(el('b', 'pnum', (i + 1) + '.'));
+    var ti = el('input'); ti.type = 'text'; ti.placeholder = 'Button title (e.g. Past perfect quiz)'; ti.maxLength = 120; ti.value = e.t;
+    ti.oninput = function(){ e.t = ti.value; persist(); renderView(id); };
+    var ui = el('input'); ui.type = 'url'; ui.placeholder = 'https://… (link)'; ui.value = e.u;
+    var warn = el('span','warn');
+    function checkUrl(){ warn.textContent = (e.u.trim() && !safeUrl(e.u)) ? '⚠️ Only http:// or https:// links are allowed – this link will not be shown.' : ''; }
+    ui.oninput = function(){ e.u = ui.value.slice(0,2000); persist(); checkUrl(); renderView(id); };
+    row.appendChild(ti); row.appendChild(ui);
+    var qc = el('div','qctl');
+    if (e.q) { var th = el('img'); th.src = e.q; th.alt = 'QR'; qc.appendChild(th); }
+    var fl = el('label','file', '<span>📷 ' + (e.q ? 'Change QR image' : 'Add QR image') + '</span>'); var fi = el('input'); fi.type = 'file'; fi.accept = 'image/*';
+    fi.onchange = function(){ var f = fi.files && fi.files[0]; if (!f) return; resizeImage(f, function(d){ if (d) { e.q = d; persist(); renderPractice(id); } else { warn.textContent = '⚠️ That file could not be read as an image.'; } }); };
+    fl.appendChild(fi); qc.appendChild(fl);
+    if (e.q) { var rm = el('button', null, 'Remove QR'); rm.type = 'button'; rm.onclick = function(){ e.q = ''; persist(); renderPractice(id); }; qc.appendChild(rm); }
+    row.appendChild(qc); row.appendChild(warn); checkUrl();
+    ed.appendChild(row);
+  });
+  return ed;
+}
+function resizeImage(file, cb){
+  if (!/^image\//.test(file.type)) { cb(''); return; }
+  var fr = new FileReader();
+  fr.onerror = function(){ cb(''); };
+  fr.onload = function(){
+    var img = new Image();
+    img.onerror = function(){ cb(''); };
+    img.onload = function(){
+      try {
+        var max = 320, s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        var w = Math.max(1, Math.round(img.naturalWidth * s)), h = Math.max(1, Math.round(img.naturalHeight * s));
+        var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+        var g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,w,h); g.imageSmoothingEnabled = s === 1 ? false : true; g.drawImage(img, 0, 0, w, h);
+        var d = cv.toDataURL('image/png');
+        if (d.length > 600000) d = cv.toDataURL('image/jpeg', 0.85);
+        cb(safeImg(d));
+      } catch (err) { cb(''); }
+    };
+    img.src = fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+
+/* ================= TEACHER TOOLBAR & SAVING ================= */
+function isTeacher(){ return !IS_STUDENT || location.hash === '#teacher'; }
+var toolbar = document.getElementById('toolbar'), editToggle = document.getElementById('editToggle');
+function applyMode(){
+  var t = isTeacher();
+  toolbar.hidden = !t;
+  if (!t) { editToggle.checked = false; document.body.classList.remove('editing'); }
+  else if (!IS_STUDENT && !applyMode.done) { editToggle.checked = true; document.body.classList.add('editing'); }
+  applyMode.done = true;
+  ITEMS.forEach(function(it){ renderPractice(it.id); });
+  measureNav();
+}
+editToggle.onchange = function(){ document.body.classList.toggle('editing', editToggle.checked); ITEMS.forEach(function(it){ renderPractice(it.id); }); };
+window.addEventListener('hashchange', applyMode);
+
+function buildCopy(student){
+  var payload = { v:1, student:!!student, saved: DATA.saved || Date.now(), blocks: cleanBlocks(DATA.blocks) };
+  var json = JSON.stringify(payload).replace(/</g,'\\u003c').split(String.fromCharCode(0x2028)).join('\\u2028').split(String.fromCharCode(0x2029)).join('\\u2029');
+  var doc = new DOMParser().parseFromString(PRISTINE, 'text/html');
+  var node = doc.getElementById('mp-data');
+  node.textContent = json;
+  var xn = doc.getElementById('xl-data'); if (xn && window.__XL) { var xj = window.__XL.json(student); if (xj) xn.textContent = xj; }
+  return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+}
+function download(student){
+  var html = buildCopy(student);
+  var blob = new Blob([html], { type:'text/html;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = student ? 'Eng202_Grammar_in_a_Nutshell_STUDENT.html' : 'Eng202_Grammar_in_a_Nutshell_MASTER.html';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  toast(student ? '📦 Student copy saved – teacher tools are hidden in it (add #teacher to the address to show them).' : '📦 Master copy saved with all your links and QR codes.');
+}
+document.getElementById('saveStudent').onclick = function(){ download(true); };
+document.getElementById('saveMaster').onclick = function(){ download(false); };
+document.getElementById('printBtn').onclick = function(){ window.print(); };
+
+/* ================= NAV: active tab, sticky height, mute ================= */
+var nav = document.getElementById('stickyNav');
+function measureNav(){ var h = nav.offsetHeight || 96; document.documentElement.style.setProperty('--navH', h + 'px'); }
+if (window.ResizeObserver) new ResizeObserver(measureNav).observe(nav);
+window.addEventListener('resize', measureNav);
+var secs = Array.prototype.slice.call(document.querySelectorAll('.unit'));
+var ticking = false;
+function setActive(){
+  ticking = false;
+  var y = (nav.getBoundingClientRect().bottom || 0) + 24, cur = null;
+  secs.forEach(function(s){ if (s.getBoundingClientRect().top <= y) cur = s; });
+  if (!cur) cur = secs[0];
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = secs[secs.length - 1];
+  Array.prototype.forEach.call(tabsBox.children, function(t){ t.classList.toggle('active', cur && t.dataset.u === cur.dataset.u); });
+}
+window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(setActive); } }, { passive:true });
+
+var muteBtn = document.getElementById('mute');
+function paintMute(){ muteBtn.textContent = muted ? '🔇' : '🔊'; muteBtn.setAttribute('aria-pressed', String(muted)); muteBtn.title = muted ? 'Sound is off' : 'Sound is on'; }
+muteBtn.onclick = function(){ muted = !muted; lsSet(LS_MUTE, muted ? '1' : '0'); paintMute(); if (!muted) sndHappy(); };
+paintMute();
+
+applyMode();
+updateScore();
+setActive();
+})();
+</script></body></html>
